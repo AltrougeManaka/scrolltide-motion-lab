@@ -1,0 +1,224 @@
+.kaleido-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 91, 55, 0.045), transparent 58%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.kaleido-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kaleido-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kaleido-group-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.kaleido-palette-pills {
+  flex-wrap: wrap;
+}
+
+.kaleido-palette-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.kaleido-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.22),
+    0 0 8px currentColor;
+}
+
+.kaleido-stage-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: #06070a;
+  overflow: hidden;
+  box-shadow:
+    0 32px 96px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.kaleido-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 640px);
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #0d1017 0%, #06070a 72%, #040507 100%);
+}
+
+.kaleido-stage.drawing {
+  cursor: none;
+}
+
+.kaleido-canvas,
+.kaleido-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kaleido-overlay {
+  pointer-events: none;
+}
+
+.kaleido-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kaleido-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-primary);
+}
+
+.kaleido-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+}
+
+.kaleido-live-dot.paused {
+  background: var(--ink-muted);
+  box-shadow: none;
+}
+
+.kaleido-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(11, 13, 18, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.kaleido-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.kaleido-slider-val {
+  min-width: 34px;
+  text-align: right;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kaleido-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kaleido-btn-active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.44);
+  color: #a7f3d0;
+}
+
+.kaleido-btn-exported {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.46);
+  color: #bae6fd;
+}
+
+.kaleido-btn-danger {
+  color: var(--ink-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kaleido-btn-danger:hover {
+    color: #fca5a5;
+    border-color: rgba(255, 91, 55, 0.38);
+    background: rgba(255, 91, 55, 0.1);
+  }
+}
+
+.kaleido-hint-row {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 720px) {
+  .kaleido-stage {
+    height: 410px;
+  }
+
+  .kaleido-dock {
+    padding: 12px;
+  }
+
+  .kaleido-actions {
+    width: 100%;
+  }
+
+  .kaleido-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

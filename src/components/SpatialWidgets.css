@@ -1,0 +1,851 @@
+.spatial-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 91, 55, 0.065), transparent 44%),
+    radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.055), transparent 46%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.spatial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.spatial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.spatial-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.spatial-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spatial-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.spatial-card-title {
+  margin: 6px 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.spatial-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.spatial-telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.spatial-telemetry-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-vermilion);
+  box-shadow: 0 0 10px rgba(255, 91, 55, 0.75);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 1. macOS Magnetic Magnification Dock                                       */
+/* -------------------------------------------------------------------------- */
+
+.dock-stage {
+  position: relative;
+  min-height: 256px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 100%, rgba(255, 91, 55, 0.08), transparent 58%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #07080b;
+  background-size: auto, 32px 32px, 32px 32px, auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 108px 20px 28px;
+  overflow: visible;
+}
+
+.dock-stage-hint {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.macos-dock-tray {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 22px 14px;
+  border-radius: 24px;
+  border: 1px solid var(--border-medium);
+  background: linear-gradient(180deg, rgba(24, 28, 36, 0.82) 0%, rgba(11, 13, 18, 0.92) 100%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  touch-action: pan-y;
+}
+
+.macos-dock-tray::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  pointer-events: none;
+}
+
+.macos-dock-slot {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.macos-dock-tooltip-anchor {
+  position: absolute;
+  bottom: calc(100% + 58px);
+  left: 50%;
+  pointer-events: none;
+  z-index: 30;
+  will-change: transform;
+}
+
+.macos-dock-tooltip {
+  display: inline-block;
+  transform: translate3d(-50%, 6px, 0) scale(0.95);
+  transform-origin: bottom center;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-medium);
+  background: rgba(14, 16, 20, 0.96);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.macos-dock-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: rgba(14, 16, 20, 0.96);
+  border-right: 1px solid var(--border-medium);
+  border-bottom: 1px solid var(--border-medium);
+  transform: translate(-50%, -4px) rotate(45deg);
+}
+
+.macos-dock-tooltip.visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.macos-dock-tooltip.instant {
+  transition-duration: 0ms;
+}
+
+.macos-dock-item {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(36, 41, 52, 0.95) 0%, rgba(18, 21, 28, 0.98) 100%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  color: var(--ink-primary);
+  transform-origin: bottom center;
+  will-change: transform;
+  transition:
+    border-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.macos-dock-item.accent-vermilion {
+  background: linear-gradient(155deg, rgba(255, 91, 55, 0.3), rgba(24, 16, 16, 0.96) 72%);
+  border-color: rgba(255, 91, 55, 0.42);
+  color: #ff7d60;
+}
+
+.macos-dock-item.accent-cyan {
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.28), rgba(14, 22, 30, 0.96) 72%);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #67d3ff;
+}
+
+.macos-dock-item.accent-amber {
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.28), rgba(26, 20, 12, 0.96) 72%);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fbbf24;
+}
+
+.macos-dock-item.accent-emerald {
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.28), rgba(12, 24, 20, 0.96) 72%);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.macos-dock-item.accent-silver {
+  background: linear-gradient(155deg, rgba(244, 245, 247, 0.24), rgba(20, 23, 30, 0.96) 72%);
+  border-color: rgba(244, 245, 247, 0.34);
+  color: var(--ink-primary);
+}
+
+.macos-dock-item:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 3px;
+}
+
+.macos-dock-dot {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  transform: translateX(-50%) scale(0.8);
+  opacity: 0.4;
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease,
+    transform 180ms var(--ease-out);
+  pointer-events: none;
+}
+
+.macos-dock-dot.active {
+  background: var(--accent-vermilion);
+  opacity: 1;
+  transform: translateX(-50%) scale(1.15);
+  box-shadow: 0 0 8px rgba(255, 91, 55, 0.85);
+}
+
+.macos-dock-divider {
+  width: 1px;
+  height: 36px;
+  align-self: center;
+  background: var(--border-medium);
+  margin-inline: 2px;
+  flex-shrink: 0;
+}
+
+.dock-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Sonner 3D Stacked Toast Deck                                            */
+/* -------------------------------------------------------------------------- */
+
+.toast-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast-stage {
+  position: relative;
+  height: 420px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.06), transparent 56%),
+    #07080b;
+  overflow: hidden;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.toast-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  z-index: 4;
+}
+
+.toast-stage-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 16, 20, 0.84);
+}
+
+.toast-deck-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.toast-deck-stack {
+  position: relative;
+  width: min(410px, 100%);
+  height: 70px;
+  perspective: 900px;
+}
+
+.toast-deck-stack.expanded {
+  height: 360px;
+}
+
+.toast-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.sonner-toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-medium);
+  background: rgba(18, 21, 28, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+  transition:
+    transform 400ms var(--ease-out),
+    opacity 320ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+/* Invisible hover bridge between expanded toasts per Sonner principle */
+.sonner-toast::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+}
+
+.sonner-toast[data-mounted='false'] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.95);
+}
+
+.sonner-toast.variant-success {
+  border-color: rgba(16, 185, 129, 0.34);
+}
+
+.sonner-toast.variant-warning {
+  border-color: rgba(245, 158, 11, 0.38);
+}
+
+.sonner-toast.variant-loading {
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+.sonner-toast-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sonner-toast-icon.variant-success {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--accent-emerald);
+}
+
+.sonner-toast-icon.variant-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-amber);
+}
+
+.sonner-toast-icon.variant-loading {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-cyan);
+}
+
+.sonner-toast-spin {
+  animation: spatialSpin 680ms linear infinite;
+}
+
+@keyframes spatialSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sonner-toast-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.sonner-toast-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sonner-toast-meta {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sonner-toast-dismiss {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    transform 140ms var(--ease-out),
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.sonner-toast-dismiss:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sonner-toast-dismiss:hover {
+    color: var(--ink-primary);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-subtle);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Raycast Instant Ctrl+K Command Palette Card & Modal                     */
+/* -------------------------------------------------------------------------- */
+
+.cmd-launcher-stage {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(255, 91, 55, 0.09), transparent 55%),
+    #07080b;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.cmd-fake-trigger {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1px solid var(--border-medium);
+  background: rgba(16, 19, 25, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-secondary);
+  text-align: left;
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.cmd-fake-trigger:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cmd-fake-trigger:hover {
+    border-color: rgba(255, 91, 55, 0.45);
+    background: rgba(22, 26, 34, 0.95);
+    color: var(--ink-primary);
+  }
+}
+
+.cmd-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cmd-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.cmd-quick-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmd-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cmd-principle-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cmd-principle-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-vermilion);
+  letter-spacing: 0.04em;
+}
+
+.cmd-principle-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.cmd-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Global Modal Overlay — intentionally ZERO animation lag (Raycast principle) */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(4, 5, 8, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(56px, 12vh, 132px) 16px 24px;
+}
+
+.cmd-dialog {
+  width: min(640px, 100%);
+  max-height: min(520px, calc(100vh - 96px));
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  background: #0d1016;
+  box-shadow:
+    0 32px 96px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--ink-primary);
+}
+
+.cmd-input:focus-visible {
+  outline: none;
+}
+
+.cmd-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.cmd-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmd-item {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  color: var(--ink-secondary);
+}
+
+.cmd-item.active {
+  background: rgba(255, 91, 55, 0.14);
+  border-color: rgba(255, 91, 55, 0.36);
+  color: var(--ink-primary);
+}
+
+.cmd-item-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cmd-item-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.cmd-item.active .cmd-item-code {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #08090c;
+}
+
+.cmd-item-text {
+  min-width: 0;
+}
+
+.cmd-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-sub {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cmd-item-cat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-muted);
+}
+
+.cmd-item.active .cmd-item-cat {
+  color: var(--ink-primary);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cmd-empty {
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.cmd-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.015);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.cmd-footer-hints {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cmd-footer-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (max-width: 960px) {
+  .spatial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .macos-dock-tray {
+    gap: 8px;
+    padding: 10px 12px 12px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .macos-dock-slot,
+  .macos-dock-item {
+    width: 44px;
+    height: 44px;
+  }
+}

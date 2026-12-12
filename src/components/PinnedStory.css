@@ -1,0 +1,209 @@
+.story-track {
+  position: relative;
+  height: 320vh;
+  border-top: 1px solid var(--border-subtle);
+  background: radial-gradient(circle at 75% 40%, rgba(255, 91, 55, 0.06), transparent 45%),
+    var(--bg-void);
+}
+
+.story-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.story-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.story-chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  transition:
+    transform 150ms var(--ease-out),
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.story-chapter-pill:active {
+  transform: scale(0.97);
+}
+
+.story-chapter-pill.active {
+  color: var(--ink-primary);
+  border-color: rgba(255, 91, 55, 0.45);
+  background: rgba(255, 91, 55, 0.1);
+}
+
+.story-manifesto {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+  color: var(--ink-primary);
+}
+
+.story-word {
+  display: inline-block;
+  will-change: opacity, transform;
+}
+
+.story-chapter-note {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.story-chapter-note-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.story-chapter-note-desc {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.story-telemetry {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.telemetry-cell {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.telemetry-value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+/* Right Stage: Scrubbed 3D Procedural Viewport */
+.story-stage-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  max-height: 76vh;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.08), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--border-medium);
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+.story-stage-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.story-stage-hud-top,
+.story-stage-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  pointer-events: none;
+}
+
+.story-stage-hud-top {
+  top: 14px;
+}
+
+.story-stage-hud-bottom {
+  bottom: 14px;
+}
+
+.story-rail {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 120px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.story-rail-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-vermilion), var(--accent-cyan));
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+@media (max-width: 960px) {
+  .story-track {
+    height: auto;
+    padding-block: 80px;
+  }
+
+  .story-sticky {
+    position: relative;
+    height: auto;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-stage-frame {
+    aspect-ratio: 4 / 3;
+    max-height: 440px;
+  }
+}

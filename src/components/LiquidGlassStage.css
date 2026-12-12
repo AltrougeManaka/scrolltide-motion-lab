@@ -1,0 +1,73 @@
+.glass-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background: linear-gradient(180deg, #07080a 0%, #0a0c11 100%);
+  scroll-margin-top: 24px;
+}
+
+.glass-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.glass-text-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.glass-input {
+  width: 210px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-primary);
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.glass-input:focus {
+  border-color: var(--accent-vermilion);
+}
+
+.glass-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 620px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  overflow: hidden;
+  background: #0a0c10;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.6);
+}
+
+.glass-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.glass-footer {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}

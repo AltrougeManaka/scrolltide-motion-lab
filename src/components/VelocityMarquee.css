@@ -1,0 +1,129 @@
+.marquee-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(72px, 9vw, 112px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #090b0f 0%, #07080a 100%);
+}
+
+.marquee-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-block: 36px 56px;
+}
+
+.marquee-band {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: 16px;
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-chunk {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+  white-space: nowrap;
+  font-size: clamp(28px, 4.4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.marquee-chunk.secondary {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(244, 245, 247, 0.72);
+}
+
+.marquee-sep {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-vermilion);
+  letter-spacing: 0.1em;
+}
+
+/* Optical Curtain Clip-Path Gallery */
+.curtain-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.curtain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.curtain-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.curtain-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 780ms var(--ease-in-out);
+}
+
+.curtain-card.revealed .curtain-viewport {
+  clip-path: inset(0 0 0 0);
+}
+
+.curtain-artwork {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform: scale(1.1);
+  transition: transform 920ms var(--ease-out);
+}
+
+.curtain-card.revealed .curtain-artwork {
+  transform: scale(1);
+}
+
+.curtain-body {
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.curtain-body h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.curtain-body p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .curtain-grid {
+    grid-template-columns: 1fr;
+  }
+}

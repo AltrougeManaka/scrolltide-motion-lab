@@ -1,0 +1,189 @@
+.specimen-frame {
+  position: relative;
+}
+
+.specimen-code-fab-wrap {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.specimen-code-fab-wrap.is-hero {
+  top: 78px;
+}
+
+.specimen-code-fab-inner {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.specimen-code-fab {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 12, 16, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.specimen-code-fab:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .specimen-code-fab:hover {
+    border-color: rgba(255, 91, 55, 0.65);
+    background: rgba(20, 23, 30, 0.92);
+  }
+}
+
+/* AI Agent Code Reference Modal */
+.agent-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(4, 5, 8, 0.78);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.agent-modal {
+  width: min(960px, 100%);
+  max-height: 86vh;
+  border-radius: 20px;
+  border: 1px solid var(--border-medium);
+  background: #0b0d12;
+  box-shadow: 0 32px 100px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: agentModalIn 180ms var(--ease-out) both;
+}
+
+@keyframes agentModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.agent-modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.agent-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.agent-modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.agent-modal-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.agent-modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #0e1117;
+}
+
+.agent-tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agent-tab-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.agent-tab-btn.active {
+  background: rgba(255, 91, 55, 0.16);
+  border-color: rgba(255, 91, 55, 0.48);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.agent-modal-body {
+  flex: 1;
+  overflow: auto;
+  background: #07080b;
+  position: relative;
+}
+
+.agent-code-pre {
+  margin: 0;
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.62;
+  color: #d6dde8;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.agent-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}

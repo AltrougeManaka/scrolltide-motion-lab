@@ -1,0 +1,183 @@
+.spring-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background: var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.spring-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 20px;
+}
+
+.spring-panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.spring-arena {
+  position: relative;
+  height: 290px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 91, 55, 0.08), transparent 62%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    #08090d;
+  background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.spring-tether-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spring-puck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  margin-top: -32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ff5b37 52%, #9a2410 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 32px rgba(255, 91, 55, 0.45),
+    inset 0 2px 6px rgba(255, 255, 255, 0.6);
+  cursor: grab;
+  will-change: transform;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #090a0d;
+}
+
+.spring-puck:active {
+  cursor: grabbing;
+}
+
+.spring-osc-canvas {
+  width: 100%;
+  height: 196px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #08090d;
+  display: block;
+}
+
+.spring-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.spring-slider-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.spring-slider-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-primary);
+}
+
+.spring-slider-box input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent-vermilion);
+}
+
+/* 4-Track Easing Race */
+.race-card {
+  margin-top: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  padding: 20px 24px;
+}
+
+.race-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.race-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.race-row {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.race-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.race-lane {
+  position: relative;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: #08090d;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.race-runner {
+  width: 48px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  will-change: transform;
+}
+
+@media (max-width: 920px) {
+  .spring-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spring-sliders-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .race-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
