@@ -1,0 +1,268 @@
+.rc3d-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.95fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.rc3d-stage {
+  position: relative;
+  min-height: 510px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.045), transparent 62%),
+    linear-gradient(180deg, #0c0e13 0%, #07080b 100%);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  user-select: none;
+}
+
+.rc3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 510px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.rc3d-canvas:active {
+  cursor: grabbing;
+}
+
+.rc3d-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.rc3d-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.rc3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 13, 18, 0.78);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.rc3d-chip strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.rc3d-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+}
+
+.rc3d-status-dot[data-busy='true'] {
+  background: var(--accent-amber);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.85);
+}
+
+.rc3d-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: rgba(11, 13, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.rc3d-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 13, 18, 0.78);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+}
+
+.rc3d-seq-tag {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink-primary);
+}
+
+.rc3d-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.rc3d-panel-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rc3d-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: 0.04em;
+}
+
+.rc3d-panel-title .mono {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.rc3d-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.rc3d-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.rc3d-action-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-strong);
+}
+
+.rc3d-action-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.rc3d-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.rc3d-action-primary {
+  background: rgba(255, 91, 55, 0.16);
+  border-color: rgba(255, 91, 55, 0.45);
+}
+
+.rc3d-action-primary:hover:not(:disabled) {
+  background: rgba(255, 91, 55, 0.25);
+  border-color: rgba(255, 91, 55, 0.72);
+}
+
+.rc3d-action-accent {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.rc3d-action-accent:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(16, 185, 129, 0.68);
+}
+
+.rc3d-face-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc3d-face-row {
+  display: grid;
+  grid-template-columns: 10px 1fr 78px;
+  align-items: center;
+  gap: 8px;
+}
+
+.rc3d-face-swatch {
+  width: 10px;
+  height: 24px;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
+}
+
+.rc3d-face-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.rc3d-face-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-medium);
+}
+
+.rc3d-face-btn:active {
+  transform: scale(0.96);
+}
+
+.rc3d-face-prime {
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 920px) {
+  .rc3d-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .rc3d-stage,
+  .rc3d-canvas {
+    min-height: 440px;
+  }
+}

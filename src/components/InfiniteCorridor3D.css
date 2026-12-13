@@ -1,0 +1,215 @@
+.ic3d-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ic3d-stage {
+  position: relative;
+  height: 510px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: #06070a;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ic3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ic3d-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ic3d-hud-bottom {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  pointer-events: none;
+}
+
+.ic3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 11, 16, 0.74);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.ic3d-stage-light .ic3d-chip {
+  background: rgba(248, 246, 241, 0.84);
+  border-color: rgba(24, 28, 36, 0.14);
+  color: #363c48;
+}
+
+.ic3d-stage-light .ic3d-chip strong {
+  color: #111318;
+}
+
+.ic3d-chip strong {
+  color: var(--ink-primary);
+}
+
+.ic3d-chip-sub {
+  font-size: 10.5px;
+  opacity: 0.7;
+}
+
+.ic3d-boost-tag {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 91, 55, 0.24);
+  color: var(--accent-vermilion);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.ic3d-hint {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 11, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.ic3d-stage-light .ic3d-hint {
+  background: rgba(248, 246, 241, 0.82);
+  border-color: rgba(24, 28, 36, 0.14);
+  color: #424956;
+}
+
+.ic3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.ic3d-theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ic3d-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.ic3d-pill:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ic3d-pill.active {
+  color: var(--ink-primary);
+  background: rgba(255, 91, 55, 0.18);
+  border-color: rgba(255, 91, 55, 0.52);
+  font-weight: 600;
+}
+
+.ic3d-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ic3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.ic3d-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.ic3d-btn.active {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.ic3d-btn:active {
+  transform: scale(0.96);
+}
+
+.ic3d-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.ic3d-slider-label {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.ic3d-slider-label strong {
+  color: var(--ink-primary);
+}
+
+.ic3d-slider {
+  width: 110px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .ic3d-stage {
+    height: 420px;
+  }
+}

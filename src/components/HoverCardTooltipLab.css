@@ -1,0 +1,811 @@
+/* ==========================================================================
+   Specimen: HoverCardTooltipLab (prefix: hcard-)
+   Smart warmup tooltips, glass hover cards, 3D specular cards & floating rows
+   ========================================================================== */
+
+.hcard-section {
+  background: radial-gradient(
+      840px 360px at 18% 0%,
+      rgba(255, 91, 55, 0.045),
+      transparent 65%
+    ),
+    radial-gradient(
+      820px 380px at 84% 100%,
+      rgba(56, 189, 248, 0.045),
+      transparent 65%
+    ),
+    var(--bg-void);
+}
+
+.hcard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hcard-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(16, 19, 25, 0.94), rgba(11, 13, 18, 0.96));
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  min-height: 360px;
+}
+
+.hcard-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hcard-panel-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.hcard-panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.hcard-mini-pill {
+  font-size: 10.5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hcard-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1. Shared Warmup Delay Smart Tooltips
+   ========================================================================== */
+
+.hcard-warmup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.hcard-warmup-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  transition: background-color 160ms ease;
+}
+
+.hcard-warmup-badge.is-warming {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-amber);
+}
+
+.hcard-warmup-badge.is-warming .hcard-warmup-dot {
+  background: var(--accent-amber);
+}
+
+.hcard-warmup-badge.is-warm {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.13);
+  color: var(--accent-emerald);
+}
+
+.hcard-warmup-badge.is-warm .hcard-warmup-dot {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+}
+
+.hcard-tooltip-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 12px 6px;
+}
+
+.hcard-stage-guide {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  text-align: center;
+  max-width: 410px;
+}
+
+.hcard-stage-guide code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink-primary);
+}
+
+.hcard-dock-wrap {
+  position: relative;
+  padding-top: 48px;
+}
+
+.hcard-smart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: rgba(18, 21, 29, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: bottom center;
+  /* Cold enter / exit */
+  transition:
+    opacity 120ms var(--ease-out),
+    transform 140ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.hcard-smart-tooltip.is-open {
+  opacity: 1;
+}
+
+/* Once warm, gliding horizontally slides smoothly while text & opacity switch with 0ms lag */
+.hcard-smart-tooltip.is-instant.is-open {
+  transition:
+    opacity 0ms linear,
+    transform 180ms var(--ease-out);
+}
+
+.hcard-tt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.hcard-tt-sub {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.hcard-tt-kbd {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-cyan);
+}
+
+.hcard-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 15px;
+  border: 1px solid var(--border-medium);
+  background: rgba(11, 13, 18, 0.9);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.hcard-dock-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.hcard-dock-btn:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hcard-dock-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink-primary);
+  }
+}
+
+.hcard-dock-btn.is-selected {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-cyan);
+}
+
+.hcard-dock-readout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.hcard-dock-readout strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   2. Rich Liquid Glass Hover Preview Card
+   ========================================================================== */
+
+.hcard-editorial-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.hcard-editorial-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink-secondary);
+}
+
+.hcard-entity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  margin-inline: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  vertical-align: baseline;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.hcard-entity-pill:active {
+  transform: scale(0.97);
+}
+
+.hcard-pill-cyan {
+  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(56, 189, 248, 0.11);
+  color: var(--accent-cyan);
+}
+
+.hcard-pill-emerald {
+  border-color: rgba(16, 185, 129, 0.36);
+  background: rgba(16, 185, 129, 0.11);
+  color: var(--accent-emerald);
+}
+
+.hcard-pill-vermilion {
+  border-color: rgba(255, 91, 55, 0.38);
+  background: rgba(255, 91, 55, 0.12);
+  color: var(--accent-vermilion);
+}
+
+.hcard-entity-pill.active {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hcard-preview-popover {
+  position: absolute;
+  z-index: 20;
+  width: min(286px, calc(100% - 16px));
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 18, 25, 0.92);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  opacity: 0;
+  /* Exit faster than enter */
+  transition:
+    opacity 120ms var(--ease-out),
+    transform 120ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.hcard-preview-popover.is-top {
+  transform: translate3d(-50%, calc(-100% + 4px), 0) scale(0.95);
+}
+
+.hcard-preview-popover.is-bottom {
+  transform: translate3d(-50%, -4px, 0) scale(0.95);
+}
+
+.hcard-preview-popover.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity 190ms var(--ease-out),
+    transform 190ms var(--ease-out);
+}
+
+.hcard-preview-popover.is-top.is-open {
+  transform: translate3d(-50%, -100%, 0) scale(1);
+}
+
+.hcard-preview-popover.is-bottom.is-open {
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.hcard-preview-rim {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+}
+
+.hcard-preview-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hcard-preview-cat {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  margin-bottom: 3px;
+}
+
+.hcard-preview-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.hcard-preview-curve {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.hcard-tone-cyan {
+  color: var(--accent-cyan);
+}
+
+.hcard-tone-emerald {
+  color: var(--accent-emerald);
+}
+
+.hcard-tone-vermilion {
+  color: var(--accent-vermilion);
+}
+
+.hcard-preview-desc {
+  margin: 0 0 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.hcard-preview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hcard-preview-metric {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hcard-preview-metric span {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.hcard-preview-metric strong {
+  font-size: 12px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   3. 3D Specular Glass Cards
+   ========================================================================== */
+
+.hcard-3d-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.hcard-3d-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(160deg, rgba(24, 28, 37, 0.92), rgba(11, 13, 18, 0.96));
+  padding: 18px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: default;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+/* Illuminated 1px border overlay using CSS mask-composite */
+.hcard-3d-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 220ms ease;
+}
+
+.hcard-3d-sheen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.hcard-3d-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transform: translateZ(14px);
+}
+
+.hcard-3d-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-muted);
+}
+
+.hcard-3d-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.hcard-3d-icon {
+  color: var(--ink-secondary);
+}
+
+.hcard-3d-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.hcard-3d-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.hcard-3d-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   4. Editorial Floating Preview Rows
+   ========================================================================== */
+
+.hcard-float-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 236px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.hcard-float-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.hcard-float-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.hcard-float-row:last-child {
+  border-bottom: none;
+}
+
+.hcard-float-row.is-active {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.hcard-float-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hcard-float-index {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hcard-float-row.is-active .hcard-float-index {
+  color: var(--accent-vermilion);
+}
+
+.hcard-float-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.hcard-float-cat {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.hcard-float-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hcard-float-arrow {
+  color: var(--ink-muted);
+  transition:
+    transform 160ms var(--ease-out),
+    color 160ms ease;
+}
+
+.hcard-float-row.is-active .hcard-float-arrow {
+  color: var(--ink-primary);
+  transform: translate3d(2px, -2px, 0);
+}
+
+/* Velocity-tilted floating thumbnail card */
+.hcard-float-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  width: 192px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(13, 16, 22, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.hcard-float-thumb.is-visible {
+  opacity: 1;
+}
+
+.hcard-thumb-canvas {
+  height: 76px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hcard-thumb-vermilion {
+  background: radial-gradient(circle at 80% 10%, rgba(255, 91, 55, 0.34), rgba(14, 16, 22, 0.95) 75%);
+}
+
+.hcard-thumb-cyan {
+  background: radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.34), rgba(14, 16, 22, 0.95) 75%);
+}
+
+.hcard-thumb-emerald {
+  background: radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.34), rgba(14, 16, 22, 0.95) 75%);
+}
+
+.hcard-thumb-amber {
+  background: radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.34), rgba(14, 16, 22, 0.95) 75%);
+}
+
+.hcard-thumb-chrome {
+  display: flex;
+  gap: 4px;
+}
+
+.hcard-thumb-chrome span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.hcard-thumb-schematic {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hcard-thumb-bar-lg {
+  width: 68%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hcard-thumb-bar-sm {
+  width: 44%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hcard-thumb-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.hcard-thumb-cards span {
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hcard-thumb-meta {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hcard-thumb-meta strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.hcard-thumb-meta span {
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 960px) {
+  .hcard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hcard-3d-grid {
+    grid-template-columns: 1fr;
+  }
+}

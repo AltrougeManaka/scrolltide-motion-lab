@@ -1,0 +1,373 @@
+.pd3d-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pd3d-stage {
+  position: relative;
+  min-height: 540px;
+  padding: 58px 24px 66px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.08), transparent 62%),
+    linear-gradient(180deg, #0b0d13 0%, #07080b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.pd3d-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.pd3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 17, 0.78);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.pd3d-chip strong {
+  color: var(--ink-primary);
+}
+
+.pd3d-chip-muted {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.pd3d-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.pd3d-viewport {
+  width: min(680px, 92%);
+  aspect-ratio: 16 / 9.2;
+  perspective: 1150px;
+  perspective-origin: 50% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd3d-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.pd3d-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    box-shadow 240ms ease,
+    border-color 240ms ease,
+    opacity 240ms ease;
+  border: 1px solid transparent;
+}
+
+.pd3d-exploded .pd3d-layer {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.pd3d-layer.pd3d-layer-focus {
+  border-color: rgba(255, 91, 55, 0.85) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 91, 55, 0.35),
+    0 24px 60px rgba(255, 91, 55, 0.22) !important;
+}
+
+.pd3d-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pd3d-l0 {
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.65);
+}
+
+.pd3d-l4 {
+  overflow: visible;
+}
+
+.pd3d-mote {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+  opacity: 0.82;
+  animation-name: pd3d-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes pd3d-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0) scale(1.2);
+    opacity: 0.95;
+  }
+}
+
+.pd3d-l5 {
+  overflow: visible;
+}
+
+.pd3d-proscenium {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 14px solid rgba(11, 13, 18, 0.92);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 24px 64px rgba(0, 0, 0, 0.48);
+}
+
+.pd3d-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(255, 255, 255, 0.45);
+  border-style: solid;
+  border-width: 0;
+}
+
+.pd3d-c-tl {
+  top: 8px;
+  left: 8px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.pd3d-c-tr {
+  top: 8px;
+  right: 8px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.pd3d-c-bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.pd3d-c-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.pd3d-plaque {
+  position: absolute;
+  left: 16px;
+  bottom: -12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: #0d1016;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.pd3d-depth-strip {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  z-index: 6;
+}
+
+.pd3d-depth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 13, 18, 0.8);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.pd3d-depth-pill:hover,
+.pd3d-depth-pill.active {
+  border-color: rgba(255, 91, 55, 0.6);
+  background: rgba(255, 91, 55, 0.16);
+  color: var(--ink-primary);
+}
+
+.pd3d-depth-code {
+  color: var(--accent-vermilion);
+  font-weight: 600;
+}
+
+.pd3d-depth-z {
+  color: var(--ink-muted);
+  font-size: 10.5px;
+}
+
+.pd3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.pd3d-scene-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pd3d-scene-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.pd3d-scene-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pd3d-scene-btn.active {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-strong);
+  font-weight: 600;
+}
+
+.pd3d-scene-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.pd3d-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pd3d-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.pd3d-slider-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pd3d-slider-label strong {
+  color: var(--ink-primary);
+}
+
+.pd3d-slider {
+  width: 118px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.pd3d-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+
+.pd3d-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.pd3d-toggle-btn.active {
+  border-color: rgba(56, 189, 248, 0.52);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.pd3d-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 720px) {
+  .pd3d-stage {
+    min-height: 440px;
+    padding: 64px 12px 92px;
+  }
+}

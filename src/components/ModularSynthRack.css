@@ -1,0 +1,646 @@
+.msr-section {
+  background: radial-gradient(circle at 74% 12%, rgba(56, 189, 248, 0.055), transparent 54%);
+}
+
+.msr-skiff {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: linear-gradient(180deg, #12151c 0%, #0b0d12 100%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  padding: clamp(16px, 2.4vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Top Preset & Status Strip */
+.msr-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.msr-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.msr-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease,
+    transform 130ms var(--ease-out);
+}
+
+.msr-preset-btn small {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.msr-preset-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msr-preset-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-medium);
+    background: rgba(255, 255, 255, 0.07);
+  }
+}
+
+.msr-preset-btn.active {
+  color: var(--ink-primary);
+  border-color: rgba(255, 91, 55, 0.55);
+  background: rgba(255, 91, 55, 0.16);
+}
+
+.msr-clear-btn {
+  color: #fca5a5;
+}
+
+.msr-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.msr-route-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+}
+
+.msr-route-badge.ok {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+}
+
+.msr-route-badge.warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.13);
+  color: #fcd34d;
+}
+
+.msr-pending-hint {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+/* Eurorack Stage & Mounting Rails */
+.msr-rack-stage {
+  position: relative;
+  border-radius: 14px;
+  border: 2px solid #242934;
+  background: #080a0e;
+  overflow: hidden;
+  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.72);
+}
+
+.msr-rail {
+  height: 10px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #2d3340 0%, #191d25 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.75);
+}
+
+.msr-rail.bottom {
+  border-bottom: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.75);
+}
+
+.msr-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  background: #06070a;
+}
+
+.msr-module {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #1a1e27 0%, #13161e 100%);
+  padding: 12px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 316px;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  border-right: 1px solid rgba(0, 0, 0, 0.55);
+}
+
+.msr-mod-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.msr-screw {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9ca6b8, #2b303a);
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.msr-screw::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.65);
+  transform: rotate(-28deg);
+}
+
+.msr-mod-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+}
+
+.msr-mod-sub {
+  text-align: center;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* VCO Wave Selector */
+.msr-wave-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.msr-wave-pill {
+  padding: 5px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.msr-wave-pill.active {
+  color: var(--ink-primary);
+  border-color: rgba(255, 91, 55, 0.58);
+  background: rgba(255, 91, 55, 0.18);
+}
+
+/* LFO LED Strip */
+.msr-lfo-led-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 10px;
+  color: var(--ink-secondary);
+}
+
+.msr-lfo-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.2);
+  transition: background-color 80ms ease, box-shadow 80ms ease;
+}
+
+.msr-lfo-led.lit {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+/* Output Oscilloscope Window */
+.msr-scope-frame {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.85);
+  background: #050b08;
+}
+
+.msr-scope-canvas {
+  width: 100%;
+  height: 78px;
+  display: block;
+}
+
+/* Rotary Knobs */
+.msr-knobs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  justify-items: center;
+}
+
+.msr-knob-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+.msr-knob-dial {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #0d1016 58%, transparent 59%),
+    conic-gradient(from 225deg, rgba(255, 255, 255, 0.2) 0deg 270deg, transparent 270deg 360deg);
+  padding: 5px;
+  cursor: ns-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.msr-knob-cap {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #3f4656 0%, #1c2029 68%, #12151b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+
+.msr-knob-pointer {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 2.5px;
+  height: 11px;
+  border-radius: 99px;
+  background: var(--knob-accent, #ff5b37);
+  box-shadow: 0 0 6px var(--knob-accent, #ff5b37);
+  transform: translateX(-50%);
+}
+
+.msr-knob-label {
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.msr-knob-val {
+  font-size: 10px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Jack Sockets Bay */
+.msr-jacks-bay {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  justify-items: center;
+}
+
+.msr-jacks-bay.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.msr-jacks-bay.one-col {
+  grid-template-columns: 1fr;
+}
+
+.msr-jack-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.msr-jack-socket {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0b0d12;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  position: relative;
+  z-index: 4;
+  transition: transform 120ms var(--ease-out), border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.msr-jack-socket.dir-out {
+  border-color: rgba(255, 91, 55, 0.55);
+}
+
+.msr-jack-socket.sig-cv.dir-out {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.msr-jack-socket.plugged {
+  border-color: var(--plug-color, #ff5b37);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--plug-color, #ff5b37) 45%, transparent);
+}
+
+.msr-jack-socket.pending {
+  border-color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.65);
+  transform: scale(1.1);
+}
+
+.msr-jack-socket.compatible {
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.72);
+  animation: msr-jack-pulse 900ms ease-in-out infinite alternate;
+}
+
+@keyframes msr-jack-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.msr-jack-nut {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d2dae7, #687285 68%, #2a303b);
+  display: grid;
+  place-items: center;
+}
+
+.msr-jack-hole {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #050608;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.msr-jack-label {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+/* SVG Catenary Cables Overlay */
+.msr-cables-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+
+.msr-cable-group {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.msr-cable-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.msr-cable-shadow {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 7;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.msr-cable-body {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  opacity: 0.92;
+  transition: stroke-width 140ms ease, opacity 140ms ease;
+}
+
+.msr-cable-glint {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.msr-cable-group:hover .msr-cable-body {
+  stroke-width: 6.2;
+  opacity: 1;
+}
+
+.msr-cable-preview {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+/* Bottom 8-Key Tactile Keyboard Dock */
+.msr-keyboard-dock {
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msr-kbd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.msr-kbd-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.msr-kbd-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msr-hold-btn,
+.msr-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.msr-hold-btn.active {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+.msr-hold-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.msr-hold-btn.active .msr-hold-dot {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.msr-keys-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+
+.msr-pitch-key {
+  height: 70px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #212632 0%, #14171f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 5px 12px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 6px 10px;
+  color: var(--ink-primary);
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 90ms var(--ease-out), border-color 120ms ease, box-shadow 120ms ease,
+    background 120ms ease;
+}
+
+.msr-pitch-key strong {
+  font-size: 13px;
+}
+
+.msr-pitch-key small {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.msr-key-led {
+  width: 14px;
+  height: 3.5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msr-pitch-key:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.msr-pitch-key.pressed {
+  transform: translateY(2px) scale(0.97);
+  border-color: rgba(255, 91, 55, 0.72);
+  background: linear-gradient(180deg, rgba(255, 91, 55, 0.25) 0%, rgba(255, 91, 55, 0.1) 100%);
+  box-shadow: 0 0 20px rgba(255, 91, 55, 0.28);
+}
+
+.msr-pitch-key.pressed .msr-key-led {
+  background: #ff5b37;
+  box-shadow: 0 0 10px #ff5b37;
+}
+
+@media (max-width: 1020px) {
+  .msr-modules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .msr-modules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .msr-keys-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

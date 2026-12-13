@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   compensateScrollShift,
   scrollMetrics,
@@ -11,7 +11,47 @@ interface ViewportMountProps {
   minHeight?: number;
   initialMounted?: boolean;
   onMountChange?: (id: string, mounted: boolean) => void;
-  children: ReactNode;
+  render: () => ReactNode;
+}
+
+type VisibilityHandler = (isIntersecting: boolean) => void;
+
+const mountHandlers = new Map<Element, VisibilityHandler>();
+const unmountHandlers = new Map<Element, VisibilityHandler>();
+
+let sharedMountIO: IntersectionObserver | null = null;
+let sharedUnmountIO: IntersectionObserver | null = null;
+
+function getSharedMountIO(): IntersectionObserver {
+  if (!sharedMountIO) {
+    sharedMountIO = new IntersectionObserver(
+      (entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          const cb = mountHandlers.get(entry.target);
+          cb?.(entry.isIntersecting);
+        }
+      },
+      { rootMargin: '120px 0px 120px 0px', threshold: 0.001 }
+    );
+  }
+  return sharedMountIO;
+}
+
+function getSharedUnmountIO(): IntersectionObserver {
+  if (!sharedUnmountIO) {
+    sharedUnmountIO = new IntersectionObserver(
+      (entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          const cb = unmountHandlers.get(entry.target);
+          cb?.(entry.isIntersecting);
+        }
+      },
+      { rootMargin: '240px 0px 240px 0px', threshold: 0.001 }
+    );
+  }
+  return sharedUnmountIO;
 }
 
 /**
@@ -24,13 +64,19 @@ function releaseSubtreeGpu(root: HTMLElement | null) {
   const canvases = root.querySelectorAll('canvas');
   canvases.forEach((canvas) => {
     if (canvas.width > 0 && canvas.height > 0) {
-      let is2D = false;
+      let ctx2d: CanvasRenderingContext2D | null = null;
       try {
-        is2D = canvas.getContext('2d') !== null;
+        ctx2d = canvas.getContext('2d');
       } catch {
-        is2D = false;
+        ctx2d = null;
       }
-      if (!is2D) {
+      if (ctx2d) {
+        try {
+          ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        } catch {
+          // Ignore
+        }
+      } else {
         try {
           const gl =
             (canvas.getContext('webgl2') as WebGL2RenderingContext | null) ||
@@ -48,20 +94,19 @@ function releaseSubtreeGpu(root: HTMLElement | null) {
 
 /**
  * Zero-jump, zero-memory-leak viewport virtualizer:
- * - Hysteresis thresholds: mount within 220px of viewport (debounced, deferred while
- *   flick-scrolling fast), unmount + release GPU memory once >520px away.
- * - Pre-paint `useLayoutEffect` scroll compensation: if mounting above the viewport
- *   changes section height, shifts scrollY + Lenis coordinates by exact delta so
- *   on-screen content never jumps by even 1px.
- * - Locks exact measured height before unmounting so scrollbar geometry stays rock solid.
+ * - Uses 2 shared singleton IntersectionObservers for all 90 specimens (instead of 180 observers).
+ * - Strict hysteresis: mount within 120px of viewport (deferred during fast flick),
+ *   unmount + reclaim GPU memory once >240px away so at most 1–2 specimens are ever active.
+ * - Lazy `render()` callback + React.memo guarantees unmounted specimens pay 0 JSX cost.
+ * - Offscreen placeholders use `contain: strict` + `content-visibility: auto`.
  */
-export function ViewportMount({
+export const ViewportMount = memo(function ViewportMount({
   id,
   title,
   minHeight = 960,
   initialMounted = false,
   onMountChange,
-  children,
+  render,
 }: ViewportMountProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(initialMounted);
@@ -96,8 +141,6 @@ export function ViewportMount({
       const sameViewportWidth = vw === lastViewportWidthRef.current;
       lastViewportWidthRef.current = vw;
 
-      // If this specimen sits above the top edge of the viewport, its height delta
-      // directly pushes visible content downward; compensate synchronously before paint.
       if (sameViewportWidth && rect.top < 0) {
         compensateScrollShift(delta);
       } else {
@@ -106,7 +149,7 @@ export function ViewportMount({
     }
   }, [mounted]);
 
-  // Continue tracking dynamic height adjustments while mounted (e.g. font/layout settle)
+  // Continue tracking dynamic height adjustments while mounted
   useEffect(() => {
     if (!mounted) return;
     const el = hostRef.current;
@@ -145,7 +188,7 @@ export function ViewportMount({
     return () => onMountChange?.(id, false);
   }, [id, mounted, onMountChange]);
 
-  // Hysteresis dual-observer: mount at 220px (with fast-scroll defer), unmount at 520px
+  // Shared dual-observer hysteresis: mount at 120px, unmount + free GPU at 240px
   useEffect(() => {
     const el = hostRef.current;
     if (!el) return;
@@ -166,10 +209,9 @@ export function ViewportMount({
         mountTimer = null;
         if (!isNearMountZone || mountedRef.current) return;
 
-        // If user is mid-flick at very high velocity or flying via Ctrl+K jump,
-        // wait one brief beat so we don't hitch WebGL/Canvas on flyby specimens.
-        if (scrollMetrics.isJumping || Math.abs(scrollMetrics.velocity) > 36) {
-          scheduleMount(65);
+        // Defer mounting while user is flick-scrolling fast or mid-jump
+        if (scrollMetrics.isJumping || Math.abs(scrollMetrics.velocity) > 28) {
+          scheduleMount(75);
           return;
         }
 
@@ -183,49 +225,46 @@ export function ViewportMount({
       }, delayMs);
     };
 
-    const mountIO = new IntersectionObserver(
-      (entries) => {
-        const intersecting = entries[0]?.isIntersecting ?? false;
-        isNearMountZone = intersecting;
-        if (intersecting) {
-          if (!mountedRef.current && mountTimer === null) {
-            scheduleMount(75);
-          }
-        } else {
-          cancelPendingMount();
+    const onMountZone: VisibilityHandler = (intersecting) => {
+      isNearMountZone = intersecting;
+      if (intersecting) {
+        if (!mountedRef.current && mountTimer === null) {
+          scheduleMount(65);
         }
-      },
-      { rootMargin: '220px 0px 220px 0px', threshold: 0.001 }
-    );
+      } else {
+        cancelPendingMount();
+      }
+    };
 
-    const unmountIO = new IntersectionObserver(
-      (entries) => {
-        const withinKeepZone = entries[0]?.isIntersecting ?? false;
-        if (!withinKeepZone) {
-          isNearMountZone = false;
-          cancelPendingMount();
-          if (mountedRef.current && hostRef.current) {
-            // Capture exact rendered height right before unmounting so delta === 0
-            const exactH = Math.round(hostRef.current.getBoundingClientRect().height);
-            if (exactH > 120) {
-              prevHeightRef.current = exactH;
-              setLockedHeight(exactH);
-            }
-            releaseSubtreeGpu(hostRef.current);
-            setMounted(false);
+    const onKeepZone: VisibilityHandler = (withinKeepZone) => {
+      if (!withinKeepZone) {
+        isNearMountZone = false;
+        cancelPendingMount();
+        if (mountedRef.current && hostRef.current) {
+          const exactH = Math.round(hostRef.current.getBoundingClientRect().height);
+          if (exactH > 120) {
+            prevHeightRef.current = exactH;
+            setLockedHeight(exactH);
           }
+          releaseSubtreeGpu(hostRef.current);
+          setMounted(false);
         }
-      },
-      { rootMargin: '520px 0px 520px 0px', threshold: 0.001 }
-    );
+      }
+    };
 
-    mountIO.observe(el);
-    unmountIO.observe(el);
+    const mIO = getSharedMountIO();
+    const uIO = getSharedUnmountIO();
+    mountHandlers.set(el, onMountZone);
+    unmountHandlers.set(el, onKeepZone);
+    mIO.observe(el);
+    uIO.observe(el);
 
     return () => {
       cancelPendingMount();
-      mountIO.disconnect();
-      unmountIO.disconnect();
+      mountHandlers.delete(el);
+      unmountHandlers.delete(el);
+      mIO.unobserve(el);
+      uIO.unobserve(el);
     };
   }, []);
 
@@ -234,15 +273,24 @@ export function ViewportMount({
       ref={hostRef}
       id={mounted ? undefined : id}
       data-specimen-host={id}
-      style={{
-        contain: 'layout style',
-        overflowAnchor: 'none',
-        minHeight: mounted ? undefined : lockedHeight,
-        height: mounted ? undefined : lockedHeight,
-      }}
+      style={
+        mounted
+          ? {
+              contain: 'layout style',
+              overflowAnchor: 'none',
+            }
+          : {
+              contain: 'strict',
+              contentVisibility: 'auto',
+              containIntrinsicSize: `auto ${lockedHeight}px`,
+              overflowAnchor: 'none',
+              minHeight: lockedHeight,
+              height: lockedHeight,
+            }
+      }
     >
       {mounted ? (
-        children
+        render()
       ) : (
         <div
           style={{
@@ -254,7 +302,7 @@ export function ViewportMount({
             color: 'var(--ink-muted)',
             fontFamily: 'var(--font-mono)',
             fontSize: 12,
-            scrollMarginTop: 24,
+            scrollMarginTop: 104,
           }}
         >
           <span>已释放显存休眠 · 停留即瞬间唤醒：{title}</span>
@@ -262,4 +310,4 @@ export function ViewportMount({
       )}
     </div>
   );
-}
+});

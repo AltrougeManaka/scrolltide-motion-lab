@@ -52,6 +52,7 @@ export function scrollToSection(target: string | number) {
 
     activeLenis.scrollTo(resolved, {
       duration: 1.05,
+      offset: target === '#shaders' || target === 0 ? 0 : -100,
       onComplete: () => {
         clearJumpFlag();
         // Re-align once cleanly in case target specimen mounted right at arrival
@@ -59,9 +60,10 @@ export function scrollToSection(target: string | number) {
           const finalEl = resolveScrollTarget(target);
           if (finalEl instanceof HTMLElement) {
             const top = finalEl.getBoundingClientRect().top;
-            if (Math.abs(top) > 12) {
+            const desiredTop = target === '#shaders' ? 0 : 100;
+            if (Math.abs(top - desiredTop) > 12) {
               activeLenis.dimensions.resize();
-              activeLenis.scrollTo(finalEl, { immediate: true, force: true });
+              activeLenis.scrollTo(finalEl, { immediate: true, force: true, offset: -desiredTop });
             }
           }
         }
@@ -83,6 +85,24 @@ export function scrollToSection(target: string | number) {
  */
 export function syncLenisDimensions() {
   activeLenis?.dimensions.resize();
+}
+
+/**
+ * Immediately snap scroll to top (used when switching specimen categories)
+ * and sync Lenis dimensions so scroll limits never drift.
+ */
+export function scrollImmediateTop() {
+  clearJumpFlag();
+  if (activeLenis) {
+    activeLenis.reset();
+    activeLenis.dimensions.resize();
+    activeLenis.scrollTo(0, { immediate: true, force: true });
+    window.requestAnimationFrame(() => {
+      activeLenis?.dimensions.resize();
+    });
+    return;
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 /**

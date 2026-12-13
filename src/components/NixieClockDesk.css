@@ -1,0 +1,691 @@
+.nixie-section {
+  background: radial-gradient(
+      820px 420px at 50% 18%,
+      rgba(255, 115, 24, 0.08),
+      transparent 72%
+    ),
+    var(--bg-void);
+}
+
+.nixie-stage {
+  --nixie-glow: 0.96;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(180deg, #0c0e13 0%, #07080b 100%);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+.nixie-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(14, 16, 22, 0.85);
+}
+
+.nixie-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nixie-mode-btn {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  gap: 6px;
+}
+
+.nixie-mode-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nixie-mode-btn.active {
+  border-color: rgba(255, 122, 26, 0.62);
+  background: rgba(255, 102, 20, 0.17);
+  color: #ffd5a8;
+  box-shadow: 0 0 18px rgba(255, 106, 20, 0.22);
+}
+
+.nixie-mode-sub {
+  font-size: 9.5px;
+  opacity: 0.65;
+}
+
+.nixie-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nixie-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(6, 8, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+/* Main Photorealistic Nixie Desk Stage */
+.nixie-hardware-stage {
+  position: relative;
+  padding: 54px 28px 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      640px 260px at 50% 44%,
+      rgba(255, 106, 20, calc(0.16 * var(--nixie-glow))),
+      transparent 74%
+    ),
+    radial-gradient(
+      900px 300px at 50% 100%,
+      rgba(16, 18, 24, 0.9),
+      transparent 70%
+    ),
+    #06070a;
+}
+
+.nixie-tubes-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 2px;
+}
+
+.nixie-tubes-row.is-alarm .nixie-wire-digit.is-active {
+  animation: nixie-alarm-pulse 0.65s ease-in-out infinite;
+}
+
+@keyframes nixie-alarm-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.32; }
+}
+
+.nixie-slot-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* Individual Soviet IN-14 Glass Tube */
+.nixie-tube {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 108px;
+}
+
+/* Glass top exhaust evacuation tip (pip) */
+.nixie-pip {
+  width: 12px;
+  height: 11px;
+  border-radius: 50% 50% 2px 2px / 70% 70% 10% 10%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(190, 205, 225, 0.14) 48%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: none;
+  margin-bottom: -2px;
+  z-index: 4;
+}
+
+/* Curved Borosilicate Glass Cylinder */
+.nixie-glass {
+  position: relative;
+  width: 100%;
+  height: 196px;
+  border-radius: 44px 44px 12px 12px / 34px 34px 10px 10%;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(36, 20, 12, 0.55) 0%,
+      rgba(12, 10, 14, 0.92) 70%,
+      rgba(6, 7, 10, 0.98) 100%
+    );
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 10px 24px rgba(255, 255, 255, 0.08),
+    inset 0 -16px 26px rgba(0, 0, 0, 0.85),
+    0 0 calc(28px * var(--nixie-glow)) rgba(255, 96, 16, calc(0.18 * var(--nixie-glow))),
+    0 18px 34px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  z-index: 3;
+}
+
+/* Fine Hexagonal Stainless-Steel Anode Mesh Overlay */
+.nixie-anode-mesh {
+  position: absolute;
+  inset: 14px 8px 24px;
+  border-radius: 26px 26px 6px 6px;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0.38;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20.8' viewBox='0 0 12 20.8'%3E%3Cpath d='M6 0L12 3.46V10.4L6 13.86L0 10.4V3.46Z M6 13.86V20.8' fill='none' stroke='%23d4d8e2' stroke-width='0.6'/%3E%3C/svg%3E");
+  background-size: 9px 15.6px;
+  mask-image: linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+/* Warm internal neon plasma cloud + subtle mercury violet edge */
+.nixie-plasma-cloud {
+  position: absolute;
+  inset: 18px 10px 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 118, 28, calc(0.36 * var(--nixie-glow))) 0%,
+    rgba(255, 62, 12, calc(0.18 * var(--nixie-glow))) 48%,
+    rgba(130, 88, 210, calc(0.06 * var(--nixie-glow))) 76%,
+    transparent 100%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Layered Wire Cathodes 0-9 */
+.nixie-cathode-stack {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 22px);
+  font-family: var(--font-mono);
+  user-select: none;
+}
+
+.nixie-wire-digit {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  font-size: 96px;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 75ms ease, color 75ms ease, text-shadow 75ms ease;
+}
+
+.nixie-wire-digit.is-unlit {
+  color: rgba(96, 86, 80, 0.14);
+  -webkit-text-stroke: 0.9px rgba(155, 140, 128, 0.13);
+  text-shadow: none;
+  pointer-events: none;
+}
+
+.nixie-wire-digit.is-active {
+  color: #fff0d4;
+  -webkit-text-stroke: 0.6px #ff9d3b;
+  opacity: calc(0.55 + 0.45 * var(--nixie-glow));
+  text-shadow:
+    0 0 3px #fff2d6,
+    0 0 calc(9px * var(--nixie-glow)) #ff8c24,
+    0 0 calc(20px * var(--nixie-glow)) #ff5500,
+    0 0 calc(36px * var(--nixie-glow)) rgba(255, 64, 0, 0.9),
+    0 0 calc(52px * var(--nixie-glow)) rgba(255, 42, 0, 0.55);
+  filter: brightness(calc(0.86 + 0.24 * var(--nixie-glow)));
+}
+
+/* Decimal point neon dot inside Tube 0 */
+.nixie-dp-dot {
+  position: absolute;
+  right: 13px;
+  bottom: 34px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(110, 95, 86, 0.25);
+  z-index: 22;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.nixie-dp-dot.is-lit {
+  background: #ffebd0;
+  box-shadow:
+    0 0 4px #ffebd0,
+    0 0 calc(10px * var(--nixie-glow)) #ff7b1c,
+    0 0 calc(22px * var(--nixie-glow)) #ff4500;
+}
+
+/* Specular Curved Glass Reflections */
+.nixie-glass-glint-l {
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  bottom: 28px;
+  width: 11px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  filter: blur(0.6px);
+  z-index: 28;
+  pointer-events: none;
+}
+
+.nixie-glass-glint-r {
+  position: absolute;
+  right: 9px;
+  top: 32px;
+  bottom: 36px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 228, 195, 0.2) 0%,
+    rgba(255, 180, 120, 0.05) 100%
+  );
+  z-index: 28;
+  pointer-events: none;
+}
+
+/* Ceramic Base Insulator & Metal Lead Pins inside Glass */
+.nixie-ceramic-base {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 22px;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(180deg, #2a282c 0%, #161519 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding-inline: 10px;
+  z-index: 24;
+}
+
+.nixie-ceramic-base span {
+  width: 2.5px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a88a68 0%, #4d3e30 100%);
+  opacity: 0.72;
+}
+
+/* Machined Anodized Tube Socket Ring */
+.nixie-socket {
+  width: 96px;
+  height: 14px;
+  margin-top: -4px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(
+    90deg,
+    #181b21 0%,
+    #343a46 28%,
+    #1b1f27 52%,
+    #2e333e 80%,
+    #111318 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+  z-index: 4;
+}
+
+/* Warm orange spill glow onto metal plinth */
+.nixie-deck-spill {
+  position: absolute;
+  bottom: -14px;
+  width: 116px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 110, 24, calc(0.42 * var(--nixie-glow))) 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* INS-1 Neon Colon Separator Bulbs */
+.nixie-colon-tube {
+  position: relative;
+  width: 24px;
+  height: 112px;
+  margin-bottom: 6px;
+  border-radius: 14px 14px 5px 5px;
+  background: linear-gradient(180deg, rgba(24, 22, 26, 0.78), rgba(10, 10, 14, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.06);
+}
+
+.nixie-colon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(110, 88, 76, 0.25);
+  transition: background-color 110ms ease, box-shadow 110ms ease;
+}
+
+.nixie-colon-tube.is-lit .nixie-colon-dot {
+  background: #ffefd6;
+  box-shadow:
+    0 0 4px #ffefd6,
+    0 0 calc(11px * var(--nixie-glow)) #ff801f,
+    0 0 calc(22px * var(--nixie-glow)) #ff4500;
+}
+
+.nixie-colon-socket {
+  position: absolute;
+  bottom: -7px;
+  width: 22px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1a1d24, #343945, #14171d);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Brushed Anodized Metal & Walnut Desk Base Plinth */
+.nixie-base-plinth {
+  position: relative;
+  width: min(840px, 100%);
+  margin-top: -2px;
+  border-radius: 10px 10px 16px 16px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #272b34 0%, #171a21 22%, #0e1015 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.nixie-base-walnut-strip {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #2a170c 0%, #5e361c 25%, #3d2211 60%, #241309 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.7);
+}
+
+.nixie-base-front {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 20px;
+}
+
+.nixie-base-engraving {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  color: rgba(206, 212, 224, 0.68);
+}
+
+.nixie-engraving-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 132, 38, 0.38);
+  color: #ffb673;
+  background: rgba(255, 112, 24, 0.1);
+  font-weight: 600;
+}
+
+.nixie-base-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.nixie-pilot-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff7a1a;
+  box-shadow: 0 0 10px rgba(255, 122, 26, 0.85);
+}
+
+.nixie-pilot-led.is-busy {
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+}
+
+/* Bottom Controls Deck */
+.nixie-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0e1016;
+}
+
+.nixie-left-actions,
+.nixie-right-actions,
+.nixie-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nixie-inline-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.nixie-primary-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ff6a1a 0%, #f59e0b 100%);
+  color: #0b0c10;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(255, 106, 26, 0.28);
+}
+
+.nixie-primary-btn.is-running {
+  background: linear-gradient(135deg, #10b981 0%, #38bdf8 100%);
+}
+
+.nixie-primary-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.nixie-preset-pill {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.nixie-preset-pill.active {
+  border-color: rgba(255, 122, 26, 0.55);
+  background: rgba(255, 112, 24, 0.16);
+  color: #ffd5a8;
+}
+
+.nixie-worldline-tag {
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(255, 112, 24, 0.1);
+  border: 1px solid rgba(255, 122, 26, 0.3);
+  color: #ffb878;
+}
+
+.nixie-ctrl-btn {
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+}
+
+.nixie-ctrl-btn:hover {
+  color: var(--ink-primary);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nixie-ctrl-btn.active,
+.nixie-ctrl-btn.is-sweeping {
+  border-color: rgba(255, 122, 26, 0.52);
+  background: rgba(255, 112, 24, 0.16);
+  color: #ffd5a8;
+}
+
+.nixie-spin {
+  animation: nixie-rot 0.7s linear infinite;
+}
+
+@keyframes nixie-rot {
+  to { transform: rotate(360deg); }
+}
+
+.nixie-dimmer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.nixie-dimmer input[type='range'] {
+  width: 82px;
+  accent-color: #ff7a1a;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .nixie-tubes-row {
+    gap: 8px;
+  }
+
+  .nixie-slot-wrap {
+    gap: 8px;
+  }
+
+  .nixie-tube {
+    width: 82px;
+  }
+
+  .nixie-glass {
+    height: 154px;
+    border-radius: 34px 34px 10px 10px / 28px 28px 8px 8px;
+  }
+
+  .nixie-wire-digit {
+    font-size: 74px;
+  }
+
+  .nixie-socket {
+    width: 74px;
+  }
+
+  .nixie-colon-tube {
+    width: 18px;
+    height: 88px;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .nixie-hardware-stage {
+    padding: 36px 12px 28px;
+  }
+
+  .nixie-tubes-row,
+  .nixie-slot-wrap {
+    gap: 5px;
+  }
+
+  .nixie-tube {
+    width: 48px;
+  }
+
+  .nixie-pip {
+    width: 8px;
+    height: 7px;
+  }
+
+  .nixie-glass {
+    height: 102px;
+    border-radius: 20px 20px 6px 6px;
+  }
+
+  .nixie-wire-digit {
+    font-size: 48px;
+  }
+
+  .nixie-socket {
+    width: 44px;
+    height: 10px;
+  }
+
+  .nixie-colon-tube {
+    width: 12px;
+    height: 60px;
+    gap: 12px;
+  }
+
+  .nixie-colon-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .nixie-dp-dot {
+    right: 6px;
+    bottom: 22px;
+    width: 5px;
+    height: 5px;
+  }
+}

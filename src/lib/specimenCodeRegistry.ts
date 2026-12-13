@@ -152,6 +152,156 @@ import MazePathfinderCss from '../components/MazePathfinder.css?raw';
 import FireworksShowTsx from '../components/FireworksShow.tsx?raw';
 import FireworksShowCss from '../components/FireworksShow.css?raw';
 
+import ParticleTextTsx from '../components/ParticleText.tsx?raw';
+import ParticleTextCss from '../components/ParticleText.css?raw';
+
+import LiquidChromeTextTsx from '../components/LiquidChromeText.tsx?raw';
+import LiquidChromeTextCss from '../components/LiquidChromeText.css?raw';
+
+import KineticCylinderTextTsx from '../components/KineticCylinderText.tsx?raw';
+import KineticCylinderTextCss from '../components/KineticCylinderText.css?raw';
+
+import GlitchHoloTextTsx from '../components/GlitchHoloText.tsx?raw';
+import GlitchHoloTextCss from '../components/GlitchHoloText.css?raw';
+
+import CalligraphyBrushTextTsx from '../components/CalligraphyBrushText.tsx?raw';
+import CalligraphyBrushTextCss from '../components/CalligraphyBrushText.css?raw';
+
+import GravityWordDropTsx from '../components/GravityWordDrop.tsx?raw';
+import GravityWordDropCss from '../components/GravityWordDrop.css?raw';
+
+import MagneticGlyphFieldTsx from '../components/MagneticGlyphField.tsx?raw';
+import MagneticGlyphFieldCss from '../components/MagneticGlyphField.css?raw';
+
+import NeonSignTextTsx from '../components/NeonSignText.tsx?raw';
+import NeonSignTextCss from '../components/NeonSignText.css?raw';
+
+import PathRibbonTextTsx from '../components/PathRibbonText.tsx?raw';
+import PathRibbonTextCss from '../components/PathRibbonText.css?raw';
+
+import SplitShutterTextTsx from '../components/SplitShutterText.tsx?raw';
+import SplitShutterTextCss from '../components/SplitShutterText.css?raw';
+
+import RubiksCube3DTsx from '../components/RubiksCube3D.tsx?raw';
+import RubiksCube3DCss from '../components/RubiksCube3D.css?raw';
+
+import InfiniteCorridor3DTsx from '../components/InfiniteCorridor3D.tsx?raw';
+import InfiniteCorridor3DCss from '../components/InfiniteCorridor3D.css?raw';
+
+import PolyhedronMorph3DTsx from '../components/PolyhedronMorph3D.tsx?raw';
+import PolyhedronMorph3DCss from '../components/PolyhedronMorph3D.css?raw';
+
+import ParallaxDiorama3DTsx from '../components/ParallaxDiorama3D.tsx?raw';
+import ParallaxDiorama3DCss from '../components/ParallaxDiorama3D.css?raw';
+
+import SolarSystem3DTsx from '../components/SolarSystem3D.tsx?raw';
+import SolarSystem3DCss from '../components/SolarSystem3D.css?raw';
+
+import DNAHelix3DTsx from '../components/DNAHelix3D.tsx?raw';
+import DNAHelix3DCss from '../components/DNAHelix3D.css?raw';
+
+import AuroraCurtainTsx from '../components/AuroraCurtain.tsx?raw';
+import AuroraCurtainCss from '../components/AuroraCurtain.css?raw';
+
+import SpirographArtTsx from '../components/SpirographArt.tsx?raw';
+import SpirographArtCss from '../components/SpirographArt.css?raw';
+
+import CellularAutomataTsx from '../components/CellularAutomata.tsx?raw';
+import CellularAutomataCss from '../components/CellularAutomata.css?raw';
+
+import DrumMachine808Tsx from '../components/DrumMachine808.tsx?raw';
+import DrumMachine808Css from '../components/DrumMachine808.css?raw';
+
+import VinylTurntableTsx from '../components/VinylTurntable.tsx?raw';
+import VinylTurntableCss from '../components/VinylTurntable.css?raw';
+
+import OscilloscopeXYTsx from '../components/OscilloscopeXY.tsx?raw';
+import OscilloscopeXYCss from '../components/OscilloscopeXY.css?raw';
+
+import ModularSynthRackTsx from '../components/ModularSynthRack.tsx?raw';
+import ModularSynthRackCss from '../components/ModularSynthRack.css?raw';
+
+import SpectrumEQDeskTsx from '../components/SpectrumEQDesk.tsx?raw';
+import SpectrumEQDeskCss from '../components/SpectrumEQDesk.css?raw';
+
+import ThereminFieldTsx from '../components/ThereminField.tsx?raw';
+import ThereminFieldCss from '../components/ThereminField.css?raw';
+
+import NixieClockDeskTsx from '../components/NixieClockDesk.tsx?raw';
+import NixieClockDeskCss from '../components/NixieClockDesk.css?raw';
+
+import PvCameraLyricsTsx from '../components/PvCameraLyrics.tsx?raw';
+import PvCameraLyricsCss from '../components/PvCameraLyrics.css?raw';
+
+import PvBeatSlamTextTsx from '../components/PvBeatSlamText.tsx?raw';
+import PvBeatSlamTextCss from '../components/PvBeatSlamText.css?raw';
+
+import PvVerticalLyricTsx from '../components/PvVerticalLyric.tsx?raw';
+import PvVerticalLyricCss from '../components/PvVerticalLyric.css?raw';
+
+import PvKaraokeWaveTsx from '../components/PvKaraokeWave.tsx?raw';
+import PvKaraokeWaveCss from '../components/PvKaraokeWave.css?raw';
+
+import PvTacticalWipeTsx from '../components/PvTacticalWipe.tsx?raw';
+import PvTacticalWipeCss from '../components/PvTacticalWipe.css?raw';
+
+import PvSlashFlashCutTsx from '../components/PvSlashFlashCut.tsx?raw';
+import PvSlashFlashCutCss from '../components/PvSlashFlashCut.css?raw';
+
+import PvZzzPopCutTsx from '../components/PvZzzPopCut.tsx?raw';
+import PvZzzPopCutCss from '../components/PvZzzPopCut.css?raw';
+
+import PvInkBlurMorphTsx from '../components/PvInkBlurMorph.tsx?raw';
+import PvInkBlurMorphCss from '../components/PvInkBlurMorph.css?raw';
+
+import PvMatchCutZoomTsx from '../components/PvMatchCutZoom.tsx?raw';
+import PvMatchCutZoomCss from '../components/PvMatchCutZoom.css?raw';
+
+import PvTacticalHudTsx from '../components/PvTacticalHud.tsx?raw';
+import PvTacticalHudCss from '../components/PvTacticalHud.css?raw';
+
+import PvCharacterCardTitleTsx from '../components/PvCharacterCardTitle.tsx?raw';
+import PvCharacterCardTitleCss from '../components/PvCharacterCardTitle.css?raw';
+
+import PvChapterTitleCardTsx from '../components/PvChapterTitleCard.tsx?raw';
+import PvChapterTitleCardCss from '../components/PvChapterTitleCard.css?raw';
+
+import LiquidGlassButtonsTsx from '../components/LiquidGlassButtons.tsx?raw';
+import LiquidGlassButtonsCss from '../components/LiquidGlassButtons.css?raw';
+
+import PrecisionSlidersTsx from '../components/PrecisionSliders.tsx?raw';
+import PrecisionSlidersCss from '../components/PrecisionSliders.css?raw';
+
+import SegmentedDropdownLabTsx from '../components/SegmentedDropdownLab.tsx?raw';
+import SegmentedDropdownLabCss from '../components/SegmentedDropdownLab.css?raw';
+
+import ToggleInputCraftTsx from '../components/ToggleInputCraft.tsx?raw';
+import ToggleInputCraftCss from '../components/ToggleInputCraft.css?raw';
+
+import GlassModalSheetTsx from '../components/GlassModalSheet.tsx?raw';
+import GlassModalSheetCss from '../components/GlassModalSheet.css?raw';
+
+import SkeletonShimmerLabTsx from '../components/SkeletonShimmerLab.tsx?raw';
+import SkeletonShimmerLabCss from '../components/SkeletonShimmerLab.css?raw';
+
+import HoverCardTooltipLabTsx from '../components/HoverCardTooltipLab.tsx?raw';
+import HoverCardTooltipLabCss from '../components/HoverCardTooltipLab.css?raw';
+
+import CommandPaletteBarTsx from '../components/CommandPaletteBar.tsx?raw';
+import CommandPaletteBarCss from '../components/CommandPaletteBar.css?raw';
+
+import AccordionTabCraftTsx from '../components/AccordionTabCraft.tsx?raw';
+import AccordionTabCraftCss from '../components/AccordionTabCraft.css?raw';
+
+import PrismCausticStageTsx from '../components/PrismCausticStage.tsx?raw';
+import PrismCausticStageCss from '../components/PrismCausticStage.css?raw';
+
+import IridescentRibbonTsx from '../components/IridescentRibbon.tsx?raw';
+import IridescentRibbonCss from '../components/IridescentRibbon.css?raw';
+
+import EditorialKineticGridTsx from '../components/EditorialKineticGrid.tsx?raw';
+import EditorialKineticGridCss from '../components/EditorialKineticGrid.css?raw';
+
 export interface SpecimenSourceBundle {
   componentName: string;
   fileName: string;
@@ -585,6 +735,406 @@ export const SPECIMEN_SOURCES: Record<string, SpecimenSourceBundle> = {
     dependencies: ['react', 'lucide-react'],
     tsx: FireworksShowTsx,
     css: FireworksShowCss,
+  },
+  particletext: {
+    componentName: 'ParticleText',
+    fileName: 'ParticleText.tsx',
+    cssFileName: 'ParticleText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ParticleTextTsx,
+    css: ParticleTextCss,
+  },
+  chrometext: {
+    componentName: 'LiquidChromeText',
+    fileName: 'LiquidChromeText.tsx',
+    cssFileName: 'LiquidChromeText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: LiquidChromeTextTsx,
+    css: LiquidChromeTextCss,
+  },
+  cylindertext: {
+    componentName: 'KineticCylinderText',
+    fileName: 'KineticCylinderText.tsx',
+    cssFileName: 'KineticCylinderText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: KineticCylinderTextTsx,
+    css: KineticCylinderTextCss,
+  },
+  glitchtext: {
+    componentName: 'GlitchHoloText',
+    fileName: 'GlitchHoloText.tsx',
+    cssFileName: 'GlitchHoloText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: GlitchHoloTextTsx,
+    css: GlitchHoloTextCss,
+  },
+  brushtext: {
+    componentName: 'CalligraphyBrushText',
+    fileName: 'CalligraphyBrushText.tsx',
+    cssFileName: 'CalligraphyBrushText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: CalligraphyBrushTextTsx,
+    css: CalligraphyBrushTextCss,
+  },
+  gravitytext: {
+    componentName: 'GravityWordDrop',
+    fileName: 'GravityWordDrop.tsx',
+    cssFileName: 'GravityWordDrop.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: GravityWordDropTsx,
+    css: GravityWordDropCss,
+  },
+  magnetictext: {
+    componentName: 'MagneticGlyphField',
+    fileName: 'MagneticGlyphField.tsx',
+    cssFileName: 'MagneticGlyphField.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: MagneticGlyphFieldTsx,
+    css: MagneticGlyphFieldCss,
+  },
+  neontext: {
+    componentName: 'NeonSignText',
+    fileName: 'NeonSignText.tsx',
+    cssFileName: 'NeonSignText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: NeonSignTextTsx,
+    css: NeonSignTextCss,
+  },
+  pathtext: {
+    componentName: 'PathRibbonText',
+    fileName: 'PathRibbonText.tsx',
+    cssFileName: 'PathRibbonText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PathRibbonTextTsx,
+    css: PathRibbonTextCss,
+  },
+  shuttertext: {
+    componentName: 'SplitShutterText',
+    fileName: 'SplitShutterText.tsx',
+    cssFileName: 'SplitShutterText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: SplitShutterTextTsx,
+    css: SplitShutterTextCss,
+  },
+  rubikscube: {
+    componentName: 'RubiksCube3D',
+    fileName: 'RubiksCube3D.tsx',
+    cssFileName: 'RubiksCube3D.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: RubiksCube3DTsx,
+    css: RubiksCube3DCss,
+  },
+  corridor3d: {
+    componentName: 'InfiniteCorridor3D',
+    fileName: 'InfiniteCorridor3D.tsx',
+    cssFileName: 'InfiniteCorridor3D.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: InfiniteCorridor3DTsx,
+    css: InfiniteCorridor3DCss,
+  },
+  polyhedron3d: {
+    componentName: 'PolyhedronMorph3D',
+    fileName: 'PolyhedronMorph3D.tsx',
+    cssFileName: 'PolyhedronMorph3D.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PolyhedronMorph3DTsx,
+    css: PolyhedronMorph3DCss,
+  },
+  diorama3d: {
+    componentName: 'ParallaxDiorama3D',
+    fileName: 'ParallaxDiorama3D.tsx',
+    cssFileName: 'ParallaxDiorama3D.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ParallaxDiorama3DTsx,
+    css: ParallaxDiorama3DCss,
+  },
+  solarsystem3d: {
+    componentName: 'SolarSystem3D',
+    fileName: 'SolarSystem3D.tsx',
+    cssFileName: 'SolarSystem3D.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: SolarSystem3DTsx,
+    css: SolarSystem3DCss,
+  },
+  dnahelix3d: {
+    componentName: 'DNAHelix3D',
+    fileName: 'DNAHelix3D.tsx',
+    cssFileName: 'DNAHelix3D.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: DNAHelix3DTsx,
+    css: DNAHelix3DCss,
+  },
+  aurora: {
+    componentName: 'AuroraCurtain',
+    fileName: 'AuroraCurtain.tsx',
+    cssFileName: 'AuroraCurtain.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: AuroraCurtainTsx,
+    css: AuroraCurtainCss,
+  },
+  spirograph: {
+    componentName: 'SpirographArt',
+    fileName: 'SpirographArt.tsx',
+    cssFileName: 'SpirographArt.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: SpirographArtTsx,
+    css: SpirographArtCss,
+  },
+  automata: {
+    componentName: 'CellularAutomata',
+    fileName: 'CellularAutomata.tsx',
+    cssFileName: 'CellularAutomata.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: CellularAutomataTsx,
+    css: CellularAutomataCss,
+  },
+  drummachine: {
+    componentName: 'DrumMachine808',
+    fileName: 'DrumMachine808.tsx',
+    cssFileName: 'DrumMachine808.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: DrumMachine808Tsx,
+    css: DrumMachine808Css,
+  },
+  turntable: {
+    componentName: 'VinylTurntable',
+    fileName: 'VinylTurntable.tsx',
+    cssFileName: 'VinylTurntable.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: VinylTurntableTsx,
+    css: VinylTurntableCss,
+  },
+  oscilloscope: {
+    componentName: 'OscilloscopeXY',
+    fileName: 'OscilloscopeXY.tsx',
+    cssFileName: 'OscilloscopeXY.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: OscilloscopeXYTsx,
+    css: OscilloscopeXYCss,
+  },
+  modularrack: {
+    componentName: 'ModularSynthRack',
+    fileName: 'ModularSynthRack.tsx',
+    cssFileName: 'ModularSynthRack.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ModularSynthRackTsx,
+    css: ModularSynthRackCss,
+  },
+  spectrumdesk: {
+    componentName: 'SpectrumEQDesk',
+    fileName: 'SpectrumEQDesk.tsx',
+    cssFileName: 'SpectrumEQDesk.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: SpectrumEQDeskTsx,
+    css: SpectrumEQDeskCss,
+  },
+  theremin: {
+    componentName: 'ThereminField',
+    fileName: 'ThereminField.tsx',
+    cssFileName: 'ThereminField.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ThereminFieldTsx,
+    css: ThereminFieldCss,
+  },
+  nixieclock: {
+    componentName: 'NixieClockDesk',
+    fileName: 'NixieClockDesk.tsx',
+    cssFileName: 'NixieClockDesk.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: NixieClockDeskTsx,
+    css: NixieClockDeskCss,
+  },
+  pvcamera: {
+    componentName: 'PvCameraLyrics',
+    fileName: 'PvCameraLyrics.tsx',
+    cssFileName: 'PvCameraLyrics.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvCameraLyricsTsx,
+    css: PvCameraLyricsCss,
+  },
+  pvbeatslam: {
+    componentName: 'PvBeatSlamText',
+    fileName: 'PvBeatSlamText.tsx',
+    cssFileName: 'PvBeatSlamText.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvBeatSlamTextTsx,
+    css: PvBeatSlamTextCss,
+  },
+  pvvertical: {
+    componentName: 'PvVerticalLyric',
+    fileName: 'PvVerticalLyric.tsx',
+    cssFileName: 'PvVerticalLyric.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvVerticalLyricTsx,
+    css: PvVerticalLyricCss,
+  },
+  pvkaraoke: {
+    componentName: 'PvKaraokeWave',
+    fileName: 'PvKaraokeWave.tsx',
+    cssFileName: 'PvKaraokeWave.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvKaraokeWaveTsx,
+    css: PvKaraokeWaveCss,
+  },
+  pvtacticalwipe: {
+    componentName: 'PvTacticalWipe',
+    fileName: 'PvTacticalWipe.tsx',
+    cssFileName: 'PvTacticalWipe.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvTacticalWipeTsx,
+    css: PvTacticalWipeCss,
+  },
+  pvslashcut: {
+    componentName: 'PvSlashFlashCut',
+    fileName: 'PvSlashFlashCut.tsx',
+    cssFileName: 'PvSlashFlashCut.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvSlashFlashCutTsx,
+    css: PvSlashFlashCutCss,
+  },
+  pvzzzcut: {
+    componentName: 'PvZzzPopCut',
+    fileName: 'PvZzzPopCut.tsx',
+    cssFileName: 'PvZzzPopCut.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvZzzPopCutTsx,
+    css: PvZzzPopCutCss,
+  },
+  pvinkmorph: {
+    componentName: 'PvInkBlurMorph',
+    fileName: 'PvInkBlurMorph.tsx',
+    cssFileName: 'PvInkBlurMorph.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvInkBlurMorphTsx,
+    css: PvInkBlurMorphCss,
+  },
+  pvmatchcut: {
+    componentName: 'PvMatchCutZoom',
+    fileName: 'PvMatchCutZoom.tsx',
+    cssFileName: 'PvMatchCutZoom.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvMatchCutZoomTsx,
+    css: PvMatchCutZoomCss,
+  },
+  pvtacticalhud: {
+    componentName: 'PvTacticalHud',
+    fileName: 'PvTacticalHud.tsx',
+    cssFileName: 'PvTacticalHud.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvTacticalHudTsx,
+    css: PvTacticalHudCss,
+  },
+  pvchartitle: {
+    componentName: 'PvCharacterCardTitle',
+    fileName: 'PvCharacterCardTitle.tsx',
+    cssFileName: 'PvCharacterCardTitle.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvCharacterCardTitleTsx,
+    css: PvCharacterCardTitleCss,
+  },
+  pvchapter: {
+    componentName: 'PvChapterTitleCard',
+    fileName: 'PvChapterTitleCard.tsx',
+    cssFileName: 'PvChapterTitleCard.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PvChapterTitleCardTsx,
+    css: PvChapterTitleCardCss,
+  },
+  glassbuttons: {
+    componentName: 'LiquidGlassButtons',
+    fileName: 'LiquidGlassButtons.tsx',
+    cssFileName: 'LiquidGlassButtons.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: LiquidGlassButtonsTsx,
+    css: LiquidGlassButtonsCss,
+  },
+  precisionsliders: {
+    componentName: 'PrecisionSliders',
+    fileName: 'PrecisionSliders.tsx',
+    cssFileName: 'PrecisionSliders.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PrecisionSlidersTsx,
+    css: PrecisionSlidersCss,
+  },
+  dropdownlab: {
+    componentName: 'SegmentedDropdownLab',
+    fileName: 'SegmentedDropdownLab.tsx',
+    cssFileName: 'SegmentedDropdownLab.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: SegmentedDropdownLabTsx,
+    css: SegmentedDropdownLabCss,
+  },
+  toggleinput: {
+    componentName: 'ToggleInputCraft',
+    fileName: 'ToggleInputCraft.tsx',
+    cssFileName: 'ToggleInputCraft.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ToggleInputCraftTsx,
+    css: ToggleInputCraftCss,
+  },
+  glassmodal: {
+    componentName: 'GlassModalSheet',
+    fileName: 'GlassModalSheet.tsx',
+    cssFileName: 'GlassModalSheet.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: GlassModalSheetTsx,
+    css: GlassModalSheetCss,
+  },
+  skeletonlab: {
+    componentName: 'SkeletonShimmerLab',
+    fileName: 'SkeletonShimmerLab.tsx',
+    cssFileName: 'SkeletonShimmerLab.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: SkeletonShimmerLabTsx,
+    css: SkeletonShimmerLabCss,
+  },
+  hovercardlab: {
+    componentName: 'HoverCardTooltipLab',
+    fileName: 'HoverCardTooltipLab.tsx',
+    cssFileName: 'HoverCardTooltipLab.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: HoverCardTooltipLabTsx,
+    css: HoverCardTooltipLabCss,
+  },
+  commandbar: {
+    componentName: 'CommandPaletteBar',
+    fileName: 'CommandPaletteBar.tsx',
+    cssFileName: 'CommandPaletteBar.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: CommandPaletteBarTsx,
+    css: CommandPaletteBarCss,
+  },
+  accordiontab: {
+    componentName: 'AccordionTabCraft',
+    fileName: 'AccordionTabCraft.tsx',
+    cssFileName: 'AccordionTabCraft.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: AccordionTabCraftTsx,
+    css: AccordionTabCraftCss,
+  },
+  prismcaustic: {
+    componentName: 'PrismCausticStage',
+    fileName: 'PrismCausticStage.tsx',
+    cssFileName: 'PrismCausticStage.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PrismCausticStageTsx,
+    css: PrismCausticStageCss,
+  },
+  iridescent: {
+    componentName: 'IridescentRibbon',
+    fileName: 'IridescentRibbon.tsx',
+    cssFileName: 'IridescentRibbon.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: IridescentRibbonTsx,
+    css: IridescentRibbonCss,
+  },
+  editorialgrid: {
+    componentName: 'EditorialKineticGrid',
+    fileName: 'EditorialKineticGrid.tsx',
+    cssFileName: 'EditorialKineticGrid.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: EditorialKineticGridTsx,
+    css: EditorialKineticGridCss,
   },
 };
 

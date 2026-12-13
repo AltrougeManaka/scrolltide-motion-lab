@@ -1,0 +1,244 @@
+.pm3d-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pm3d-stage {
+  position: relative;
+  height: 510px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.03), transparent 65%),
+    linear-gradient(180deg, #0b0d12 0%, #07080b 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.pm3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pm3d-canvas:active {
+  cursor: grabbing;
+}
+
+.pm3d-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.pm3d-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.pm3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 17, 0.78);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.pm3d-chip strong {
+  color: var(--ink-primary);
+}
+
+.pm3d-sub {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.pm3d-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 17, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pm3d-explode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 91, 55, 0.18);
+  border: 1px solid rgba(255, 91, 55, 0.45);
+  color: var(--accent-vermilion);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.pm3d-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.pm3d-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pm3d-row-split {
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pm3d-style-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pm3d-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.pm3d-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pm3d-pill {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.pm3d-pill:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pm3d-pill:active {
+  transform: scale(0.96);
+}
+
+.pm3d-pill.active {
+  color: var(--ink-primary);
+  background: rgba(255, 91, 55, 0.18);
+  border-color: rgba(255, 91, 55, 0.52);
+  font-weight: 600;
+}
+
+.pm3d-pill-style.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.52);
+}
+
+.pm3d-right-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pm3d-slider-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+}
+
+.pm3d-slider-text {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.pm3d-slider-text strong {
+  color: var(--ink-primary);
+}
+
+.pm3d-slider {
+  width: 128px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.pm3d-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+
+.pm3d-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.pm3d-tool-btn.active {
+  border-color: rgba(16, 185, 129, 0.48);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.pm3d-tool-btn:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 720px) {
+  .pm3d-stage {
+    height: 430px;
+  }
+}

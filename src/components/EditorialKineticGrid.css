@@ -1,0 +1,617 @@
+.edgrid-section {
+  position: relative;
+}
+
+/* ==========================================
+   Top Studio Control Deck
+   ========================================== */
+.edgrid-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(16, 19, 25, 0.92), rgba(10, 12, 16, 0.96));
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
+}
+
+.edgrid-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.edgrid-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 360px;
+}
+
+.edgrid-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.44);
+  border: 1px solid var(--border-medium);
+  flex: 1 1 220px;
+  min-width: 180px;
+  transition: border-color 180ms ease;
+}
+
+.edgrid-input-wrap:focus-within {
+  border-color: var(--accent-vermilion);
+}
+
+.edgrid-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-primary);
+  letter-spacing: 0.03em;
+}
+
+.edgrid-input-wrap input:focus-visible {
+  outline: none;
+}
+
+.edgrid-preset-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.edgrid-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+
+.edgrid-chip:active {
+  transform: scale(0.96);
+}
+
+.edgrid-chip:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-medium);
+}
+
+.edgrid-chip.is-active {
+  color: var(--ink-primary);
+  background: rgba(255, 91, 55, 0.16);
+  border-color: rgba(255, 91, 55, 0.48);
+}
+
+.edgrid-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.edgrid-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.48);
+  border: 1px solid var(--border-subtle);
+}
+
+.edgrid-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 160ms ease, background-color 180ms ease;
+}
+
+.edgrid-theme-btn.is-active {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.edgrid-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle);
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out);
+}
+
+.edgrid-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.edgrid-toggle-btn.is-active {
+  color: var(--ink-primary);
+  background: rgba(255, 91, 55, 0.16);
+  border-color: rgba(255, 91, 55, 0.5);
+}
+
+.edgrid-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent-vermilion);
+  border: 1px solid var(--accent-vermilion);
+  transition: background-color 160ms ease, transform 140ms var(--ease-out);
+}
+
+.edgrid-replay-btn:hover {
+  background: #ff6f4f;
+}
+
+.edgrid-replay-btn:active {
+  transform: scale(0.96);
+}
+
+.edgrid-sliders-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 700px) {
+  .edgrid-sliders-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edgrid-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.edgrid-slider-label {
+  white-space: nowrap;
+  min-width: 96px;
+}
+
+.edgrid-slider input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.edgrid-slider-val {
+  min-width: 52px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   Swiss Editorial Poster Stage
+   ========================================== */
+.edgrid-poster {
+  --ed-bg: #08090c;
+  --ed-surface: #0e1015;
+  --ed-ink: #f4f5f7;
+  --ed-ink-soft: #969eae;
+  --ed-ink-faint: #5b6270;
+  --ed-rule: rgba(255, 255, 255, 0.12);
+  --ed-grid-line: rgba(255, 255, 255, 0.035);
+  --ed-accent: #ff5b37;
+  --ed-inv-bg: #f4f5f7;
+  --ed-inv-ink: #090a0d;
+
+  position: relative;
+  border-radius: var(--radius-lg);
+  background-color: var(--ed-bg);
+  color: var(--ed-ink);
+  border: 1px solid var(--ed-rule);
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.54);
+  transition:
+    background-color 320ms var(--ease-out),
+    color 320ms var(--ease-out),
+    border-color 320ms var(--ease-out);
+}
+
+/* Warm Alabaster Swiss Archival Paper Theme */
+.edgrid-poster[data-paper='alabaster'] {
+  --ed-bg: #f3efe6;
+  --ed-surface: #ebe5d8;
+  --ed-ink: #121316;
+  --ed-ink-soft: #4e5158;
+  --ed-ink-faint: #7b7d82;
+  --ed-rule: rgba(18, 19, 22, 0.16);
+  --ed-grid-line: rgba(18, 19, 22, 0.055);
+  --ed-accent: #dd361c;
+  --ed-inv-bg: #121316;
+  --ed-inv-ink: #f3efe6;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.38);
+}
+
+/* 12-column Swiss hairline grid background */
+.edgrid-poster-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to right,
+    var(--ed-grid-line) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+  z-index: 0;
+}
+
+.edgrid-poster-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top Swiss Colophon Strip */
+.edgrid-meta-strip {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 12px;
+  padding: 16px 26px;
+  border-bottom: 1px solid var(--ed-rule);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ed-ink-soft);
+}
+
+@media (max-width: 720px) {
+  .edgrid-meta-strip {
+    grid-template-columns: 1fr;
+    padding: 14px 18px;
+  }
+}
+
+.edgrid-meta-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edgrid-meta-cell--center {
+  justify-content: center;
+}
+
+.edgrid-meta-cell--right {
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .edgrid-meta-cell--center,
+  .edgrid-meta-cell--right {
+    justify-content: flex-start;
+  }
+}
+
+.edgrid-red-square {
+  width: 8px;
+  height: 8px;
+  background: var(--ed-accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   Giant Swiss Display Headline Stage
+   ========================================== */
+.edgrid-hero {
+  position: relative;
+  padding: clamp(32px, 5vw, 56px) 26px clamp(28px, 4.4vw, 48px);
+  border-bottom: 1px solid var(--ed-rule);
+  overflow: hidden;
+}
+
+@media (max-width: 720px) {
+  .edgrid-hero {
+    padding: 28px 18px;
+  }
+}
+
+.edgrid-hero-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ed-ink-faint);
+}
+
+.edgrid-hero-headline {
+  margin: 0;
+  font-size: clamp(38px, 6.4vw, 90px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: var(--edgrid-leading, 0.96);
+  text-transform: uppercase;
+  word-break: break-word;
+  transform: skewX(var(--edgrid-skew, 0deg));
+  transform-origin: left center;
+  transition: line-height 120ms ease, transform 120ms ease;
+}
+
+.edgrid-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+.edgrid-char {
+  display: inline-block;
+  will-change: transform, margin;
+  transform: translate3d(0, var(--char-lift, 0px), 0);
+  margin-inline: var(--char-kern, 0px);
+  animation: edgrid-char-rise 620ms var(--ease-out) both;
+  animation-delay: calc(var(--char-i, 0) * 26ms);
+}
+
+.edgrid-char--space {
+  width: 0.28em;
+}
+
+.edgrid-char--accent {
+  color: var(--ed-accent);
+}
+
+@keyframes edgrid-char-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, var(--char-lift, 0px), 0);
+  }
+}
+
+.edgrid-hero-subgrid {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--ed-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ed-ink-soft);
+}
+
+.edgrid-hero-subgrid strong {
+  color: var(--ed-ink);
+  font-weight: 600;
+}
+
+/* ==========================================
+   Interactive Multi-Row Typographic Index
+   ========================================== */
+.edgrid-index {
+  display: flex;
+  flex-direction: column;
+}
+
+.edgrid-row {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--ed-rule);
+  overflow: hidden;
+  cursor: pointer;
+  animation: edgrid-row-reveal 520ms var(--ease-out) both;
+  animation-delay: calc(140ms + var(--row-i, 0) * 60ms);
+}
+
+.edgrid-row:last-child {
+  border-bottom: none;
+}
+
+@keyframes edgrid-row-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.edgrid-row-layer {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1.35fr) minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 26px;
+}
+
+@media (max-width: 820px) {
+  .edgrid-row-layer {
+    grid-template-columns: 52px minmax(0, 1fr) 70px;
+    padding: 16px 18px;
+  }
+  .edgrid-row-marquee-col {
+    display: none;
+  }
+}
+
+/* High-contrast inverted sweep overlay using clip-path: inset(...) */
+.edgrid-row-layer--inv {
+  position: absolute;
+  inset: 0;
+  background: var(--ed-inv-bg);
+  color: var(--ed-inv-ink);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 300ms var(--ease-out);
+  pointer-events: none;
+}
+
+.edgrid-row:hover .edgrid-row-layer--inv,
+.edgrid-row:focus-visible .edgrid-row-layer--inv,
+.edgrid-row.is-pinned .edgrid-row-layer--inv {
+  clip-path: inset(0% 0 0 0);
+}
+
+.edgrid-row-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ed-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edgrid-row-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.edgrid-row-en {
+  font-size: clamp(19px, 2.3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  transition: letter-spacing 320ms var(--ease-out);
+}
+
+/* Micro-kerning breathing expansion on hover/pin */
+.edgrid-row:hover .edgrid-row-en,
+.edgrid-row:focus-visible .edgrid-row-en,
+.edgrid-row.is-pinned .edgrid-row-en {
+  letter-spacing: 0.065em;
+}
+
+.edgrid-row-zh {
+  font-size: 12.5px;
+  opacity: 0.72;
+}
+
+.edgrid-row-marquee-col {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.edgrid-row-static-spec {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ed-ink-faint);
+}
+
+.edgrid-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: edgrid-marquee-scroll 9s linear infinite;
+}
+
+@keyframes edgrid-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.edgrid-row-year {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Bottom Colophon Inspector */
+.edgrid-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 26px;
+  border-top: 1px solid var(--ed-rule);
+  background: var(--ed-surface);
+  font-size: 12px;
+  color: var(--ed-ink-soft);
+  transition: background-color 320ms var(--ease-out);
+}
+
+@media (max-width: 720px) {
+  .edgrid-colophon {
+    padding: 14px 18px;
+  }
+}
+
+.edgrid-colophon-accent {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ed-accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgrid-char,
+  .edgrid-row,
+  .edgrid-marquee-track {
+    animation: none;
+  }
+  .edgrid-row-layer--inv,
+  .edgrid-row-en {
+    transition-duration: 0.01ms;
+  }
+}

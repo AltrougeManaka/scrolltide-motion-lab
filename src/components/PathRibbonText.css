@@ -1,0 +1,421 @@
+.pathrib-section {
+  background: linear-gradient(180deg, #07080c 0%, var(--bg-void) 100%);
+}
+
+.pathrib-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pathrib-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pathrib-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.pathrib-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.pathrib-pill:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pathrib-pill:hover {
+    color: var(--ink-primary);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.pathrib-pill.active {
+  background: var(--accent-vermilion);
+  color: #08090c;
+  font-weight: 700;
+}
+
+.pathrib-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pathrib-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.pathrib-slider-wrap input[type='range'] {
+  width: 84px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.pathrib-slider-val {
+  min-width: 28px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--ink-primary);
+}
+
+.pathrib-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition:
+    transform 140ms var(--ease-out),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.pathrib-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pathrib-toggle-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.pathrib-toggle-btn.is-active {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--ink-primary);
+}
+
+.pathrib-input-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.pathrib-input-wrap {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  background: #080a0e;
+  transition: border-color 160ms ease;
+}
+
+.pathrib-input-wrap:focus-within {
+  border-color: var(--accent-vermilion);
+}
+
+.pathrib-input-icon {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.pathrib-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.pathrib-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pathrib-preset-btn {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  transition:
+    transform 140ms var(--ease-out),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.pathrib-preset-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pathrib-preset-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-medium);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.pathrib-preset-btn.active {
+  border-color: rgba(255, 91, 55, 0.5);
+  background: rgba(255, 91, 55, 0.14);
+  color: var(--ink-primary);
+}
+
+.pathrib-stage {
+  position: relative;
+  height: clamp(440px, 56vh, 520px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 50%, rgba(56, 189, 248, 0.06), transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #07090d;
+  background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+.pathrib-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 2;
+}
+
+.pathrib-corner--tl {
+  top: 16px;
+  left: 16px;
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.pathrib-corner--tr {
+  top: 16px;
+  right: 16px;
+  border-top: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+.pathrib-corner--bl {
+  bottom: 16px;
+  left: 16px;
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.pathrib-corner--br {
+  bottom: 16px;
+  right: 16px;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+.pathrib-stage-top {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--ink-muted);
+  z-index: 3;
+}
+
+.pathrib-live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-secondary);
+}
+
+.pathrib-live-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+.pathrib-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  touch-action: none;
+}
+
+.pathrib-svg.is-dragging {
+  cursor: grabbing;
+}
+
+.pathrib-spine-guide {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 6;
+}
+
+.pathrib-svg-text {
+  font-family: var(--font-sans);
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.16));
+}
+
+.pathrib-svg-text--spiral {
+  font-size: 23px;
+  letter-spacing: 0.06em;
+}
+
+.pathrib-svg-text--infinity {
+  font-size: 27px;
+  letter-spacing: 0.07em;
+}
+
+.pathrib-tangent-line {
+  stroke: rgba(255, 91, 55, 0.5);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 4;
+  pointer-events: none;
+}
+
+.pathrib-handle {
+  cursor: grab;
+}
+
+.pathrib-handle:active {
+  cursor: grabbing;
+}
+
+.pathrib-handle-halo {
+  fill: rgba(255, 91, 55, 0.16);
+  stroke: rgba(255, 91, 55, 0.65);
+  stroke-width: 1.2;
+  transition: r 150ms ease;
+}
+
+.pathrib-handle.is-ctrl .pathrib-handle-halo {
+  fill: rgba(56, 189, 248, 0.16);
+  stroke: rgba(56, 189, 248, 0.7);
+}
+
+.pathrib-handle-core {
+  fill: #ff5b37;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.pathrib-handle.is-ctrl .pathrib-handle-core {
+  fill: #38bdf8;
+}
+
+.pathrib-handle.is-active .pathrib-handle-halo {
+  fill: rgba(255, 255, 255, 0.24);
+  stroke: #ffffff;
+}
+
+.pathrib-handle-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: rgba(244, 245, 247, 0.78);
+  pointer-events: none;
+}
+
+.pathrib-stage-hud {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  z-index: 3;
+}
+
+.pathrib-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 16, 20, 0.82);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 720px) {
+  .pathrib-stage {
+    height: 390px;
+  }
+
+  .pathrib-stage-top {
+    font-size: 10px;
+  }
+}

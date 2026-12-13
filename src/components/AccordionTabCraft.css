@@ -1,0 +1,849 @@
+.acctab-section {
+  position: relative;
+}
+
+.acctab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .acctab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shared Studio Card */
+.acctab-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(16, 19, 25, 0.94), rgba(10, 12, 16, 0.97));
+  border: 1px solid var(--border-subtle);
+  padding: 22px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.acctab-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.acctab-card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-vermilion);
+  margin-bottom: 4px;
+}
+
+.acctab-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+/* Compact Mode Switch */
+.acctab-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+
+.acctab-seg-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 160ms ease, background-color 180ms ease, transform 140ms var(--ease-out);
+}
+
+.acctab-seg-btn:active {
+  transform: scale(0.96);
+}
+
+.acctab-seg-btn.is-active {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.acctab-badge-mono {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.acctab-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+
+/* ==========================================
+   1. Zero-Jump CSS Grid 0fr -> 1fr Accordion
+   ========================================== */
+.acctab-acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.acctab-acc-item {
+  position: relative;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.024);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.acctab-acc-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2.5px;
+  border-radius: 999px;
+  background: var(--accent-vermilion);
+  opacity: 0;
+  transform: scaleY(0.3);
+  transition: opacity 220ms ease, transform 280ms var(--ease-out);
+}
+
+.acctab-acc-item.is-open {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--border-medium);
+}
+
+.acctab-acc-item.is-open::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.acctab-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px 13px 16px;
+  text-align: left;
+  color: var(--ink-primary);
+}
+
+.acctab-acc-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.acctab-acc-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.acctab-acc-item.is-open .acctab-acc-idx {
+  color: var(--accent-vermilion);
+}
+
+.acctab-acc-q {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.acctab-acc-plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  transition:
+    transform 300ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.acctab-acc-item.is-open .acctab-acc-plus {
+  transform: rotate(45deg);
+  background: rgba(255, 91, 55, 0.16);
+  border-color: rgba(255, 91, 55, 0.45);
+  color: var(--accent-vermilion);
+}
+
+/* The 0fr -> 1fr Zero-Jump Core */
+.acctab-acc-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--ease-out);
+}
+
+.acctab-acc-item.is-open .acctab-acc-collapse {
+  grid-template-rows: 1fr;
+}
+
+.acctab-acc-inner {
+  overflow: hidden;
+}
+
+.acctab-acc-body {
+  padding: 0 16px 14px 40px;
+  font-size: 12.8px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 240ms ease,
+    transform 300ms var(--ease-out);
+}
+
+.acctab-acc-item.is-open .acctab-acc-body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.acctab-acc-code {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-cyan);
+}
+
+/* ==========================================
+   2. Animated File Explorer Tree
+   ========================================== */
+.acctab-tree-shell {
+  border-radius: 14px;
+  background: rgba(6, 8, 11, 0.72);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.acctab-tree-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.acctab-tree-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.acctab-tree-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.acctab-tree-body {
+  padding: 10px 10px 12px;
+}
+
+.acctab-tree-branch {
+  position: relative;
+}
+
+.acctab-tree-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 12.8px;
+  color: var(--ink-secondary);
+  text-align: left;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.acctab-tree-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--ink-primary);
+}
+
+.acctab-tree-row.is-selected {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--ink-primary);
+  box-shadow: inset 2px 0 0 var(--accent-cyan);
+}
+
+.acctab-tree-chevron {
+  display: inline-flex;
+  color: var(--ink-muted);
+  transition: transform 240ms var(--ease-out), color 160ms ease;
+  flex-shrink: 0;
+}
+
+.acctab-tree-chevron.is-open {
+  transform: rotate(90deg);
+  color: var(--ink-primary);
+}
+
+.acctab-tree-folder-icon {
+  color: var(--accent-amber);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.acctab-tree-file-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.acctab-tree-file-dot[data-ext='tsx'] {
+  background: var(--accent-cyan);
+}
+
+.acctab-tree-file-dot[data-ext='css'] {
+  background: var(--accent-amber);
+}
+
+.acctab-tree-file-dot[data-ext='ts'] {
+  background: var(--accent-vermilion);
+}
+
+.acctab-tree-file-dot[data-ext='json'] {
+  background: var(--accent-emerald);
+}
+
+.acctab-tree-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acctab-tree-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* Smooth subtree collapse + indent guide hover highlight */
+.acctab-tree-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-out);
+}
+
+.acctab-tree-collapse.is-open {
+  grid-template-rows: 1fr;
+}
+
+.acctab-tree-children-clip {
+  overflow: hidden;
+}
+
+.acctab-tree-children {
+  position: relative;
+  margin-left: 15px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 180ms ease;
+}
+
+.acctab-tree-branch:hover > .acctab-tree-collapse > .acctab-tree-children-clip > .acctab-tree-children {
+  border-left-color: rgba(255, 91, 55, 0.55);
+}
+
+.acctab-tree-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================
+   3. Directional Multi-Step Wizard
+   ========================================== */
+.acctab-stepper-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-top: 2px;
+}
+
+.acctab-stepper-rail {
+  position: absolute;
+  top: 16px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.acctab-stepper-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-vermilion), var(--accent-amber), var(--accent-emerald));
+  transition: transform 380ms var(--ease-out);
+}
+
+.acctab-step-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.acctab-step-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: #14171f;
+  border: 1px solid var(--border-medium);
+  color: var(--ink-muted);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms var(--ease-out),
+    box-shadow 220ms ease;
+}
+
+.acctab-step-node.is-current .acctab-step-circle {
+  background: rgba(255, 91, 55, 0.16);
+  border-color: var(--accent-vermilion);
+  color: var(--ink-primary);
+  box-shadow: 0 0 0 4px rgba(255, 91, 55, 0.14);
+  transform: scale(1.06);
+}
+
+.acctab-step-node.is-done .acctab-step-circle {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: #06140f;
+}
+
+.acctab-check-pop {
+  animation: acctab-check-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes acctab-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-25deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.16) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.acctab-step-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  transition: color 180ms ease;
+}
+
+.acctab-step-node.is-current .acctab-step-label,
+.acctab-step-node.is-done .acctab-step-label {
+  color: var(--ink-primary);
+}
+
+/* Auto-height ResizeObserver stage */
+.acctab-autoheight-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  transition: height 340ms var(--ease-out);
+}
+
+.acctab-wizard-pane {
+  padding: 16px;
+}
+
+.acctab-wizard-pane--next {
+  animation: acctab-slide-from-right 300ms var(--ease-out);
+}
+
+.acctab-wizard-pane--prev {
+  animation: acctab-slide-from-left 300ms var(--ease-out);
+}
+
+@keyframes acctab-slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes acctab-slide-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.acctab-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .acctab-preset-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.acctab-preset-opt {
+  padding: 11px 10px;
+  border-radius: 11px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 150ms var(--ease-out);
+}
+
+.acctab-preset-opt:hover {
+  border-color: var(--border-medium);
+}
+
+.acctab-preset-opt.is-selected {
+  background: rgba(255, 91, 55, 0.12);
+  border-color: rgba(255, 91, 55, 0.55);
+}
+
+.acctab-preset-opt strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  margin-bottom: 3px;
+}
+
+.acctab-preset-opt span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.acctab-param-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acctab-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.acctab-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.acctab-slider-row input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.acctab-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.acctab-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(16, 185, 129, 0.07);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+.acctab-deploy-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acctab-deploy-cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent-cyan);
+}
+
+.acctab-wizard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  gap: 10px;
+}
+
+.acctab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-primary);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 140ms var(--ease-out),
+    opacity 160ms ease;
+}
+
+.acctab-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.acctab-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.acctab-btn--primary {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #fff;
+}
+
+.acctab-btn--primary:hover:not(:disabled) {
+  background: #ff6e4e;
+}
+
+/* ==========================================
+   4. Auto-Height Smooth Tab Panel
+   ========================================== */
+.acctab-tabbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+}
+
+.acctab-tab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.07));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  transition: transform 280ms var(--ease-out), width 280ms var(--ease-out);
+}
+
+.acctab-tab-btn {
+  position: relative;
+  z-index: 1;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  border-radius: 9px;
+  transition: color 160ms ease;
+}
+
+.acctab-tab-btn.is-active {
+  color: var(--ink-primary);
+}
+
+.acctab-tabpanel-inner {
+  padding: 16px;
+  animation: acctab-fade-up 240ms var(--ease-out);
+}
+
+@keyframes acctab-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.acctab-tab-lead {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.acctab-metric-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.acctab-metric-chip {
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  color: var(--ink-primary);
+}
+
+.acctab-spec-table {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.acctab-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.acctab-spec-row span:first-child {
+  color: var(--ink-muted);
+}
+
+.acctab-spec-row span:last-child {
+  font-family: var(--font-mono);
+  color: var(--ink-primary);
+}
+
+.acctab-full-notes {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acctab-acc-collapse,
+  .acctab-tree-collapse,
+  .acctab-autoheight-box,
+  .acctab-tab-indicator,
+  .acctab-stepper-fill,
+  .acctab-wizard-pane--next,
+  .acctab-wizard-pane--prev,
+  .acctab-tabpanel-inner,
+  .acctab-check-pop {
+    animation: none;
+    transition-duration: 0.01ms;
+  }
+}

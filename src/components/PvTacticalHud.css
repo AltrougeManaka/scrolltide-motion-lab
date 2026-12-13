@@ -1,0 +1,663 @@
+/* Specimen 88 — PvTacticalHud (prefix: pvhud-) */
+
+.pvhud-section {
+  position: relative;
+}
+
+.pvhud-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Top Tactical Control Bar */
+.pvhud-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.pvhud-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pvhud-skin-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.pvhud-skin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.pvhud-skin-pill:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pvhud-skin-pill:active {
+  transform: scale(0.97);
+}
+
+.pvhud-skin-pill.active {
+  color: #090b0f;
+  background: var(--skin-accent, #ff7a18);
+  font-weight: 700;
+}
+
+.pvhud-skin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--skin-accent, #ff7a18);
+  box-shadow: 0 0 8px var(--skin-accent, #ff7a18);
+}
+
+.pvhud-skin-pill.active .pvhud-skin-dot {
+  background: #090b0f;
+  box-shadow: none;
+}
+
+.pvhud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.pvhud-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-strong);
+}
+
+.pvhud-btn:active {
+  transform: scale(0.97);
+}
+
+.pvhud-btn.cruise-on {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #93e2ff;
+}
+
+.pvhud-btn.warning-on {
+  background: rgba(255, 42, 74, 0.22);
+  border-color: rgba(255, 42, 74, 0.72);
+  color: #ff7e92;
+  box-shadow: 0 0 22px rgba(255, 42, 74, 0.28);
+}
+
+/* =========================================================
+   16:9 Tactical Visor Viewport
+   ========================================================= */
+.pvhud-visor {
+  --pvhud-accent: #ff7a18;
+  --pvhud-accent-soft: rgba(255, 122, 24, 0.22);
+  --pvhud-ink: #f4f6f8;
+  --pvhud-ink-dim: rgba(226, 232, 240, 0.68);
+  --pvhud-border: rgba(255, 122, 24, 0.34);
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 480px;
+  max-height: 650px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #06080b;
+  border: 1px solid var(--border-medium);
+  box-shadow:
+    0 26px 76px rgba(0, 0, 0, 0.65),
+    inset 0 0 60px rgba(0, 0, 0, 0.68);
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+}
+
+.pvhud-visor[data-skin='endfield'] {
+  --pvhud-accent: #ff7a18;
+  --pvhud-accent-soft: rgba(255, 122, 24, 0.24);
+  --pvhud-border: rgba(255, 122, 24, 0.38);
+}
+
+.pvhud-visor[data-skin='nikke'] {
+  --pvhud-accent: #38e8ff;
+  --pvhud-accent-soft: rgba(56, 232, 255, 0.22);
+  --pvhud-border: rgba(56, 232, 255, 0.4);
+}
+
+.pvhud-visor[data-skin='rhodes'] {
+  --pvhud-accent: #64b5ff;
+  --pvhud-accent-soft: rgba(100, 181, 255, 0.22);
+  --pvhud-border: rgba(100, 181, 255, 0.4);
+}
+
+.pvhud-visor[data-warning='true'] {
+  --pvhud-accent: #ff2e4c;
+  --pvhud-accent-soft: rgba(255, 46, 76, 0.28);
+  --pvhud-border: rgba(255, 46, 76, 0.62);
+  border-color: rgba(255, 46, 76, 0.56);
+}
+
+.pvhud-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Optical Visor Curved Glass & Vignette */
+.pvhud-visor-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 82% 78% at 50% 50%, transparent 48%, rgba(3, 5, 8, 0.72) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Corner Visor Optical Brackets */
+.pvhud-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0.78;
+}
+
+.pvhud-corner::before,
+.pvhud-corner::after {
+  content: '';
+  position: absolute;
+  background: var(--pvhud-accent);
+}
+
+.pvhud-corner::before {
+  width: 100%;
+  height: 2px;
+}
+
+.pvhud-corner::after {
+  width: 2px;
+  height: 100%;
+}
+
+.pvhud-corner.tl {
+  top: 14px;
+  left: 14px;
+}
+
+.pvhud-corner.tr {
+  top: 14px;
+  right: 14px;
+  transform: scaleX(-1);
+}
+
+.pvhud-corner.bl {
+  bottom: 14px;
+  left: 14px;
+  transform: scaleY(-1);
+}
+
+.pvhud-corner.br {
+  bottom: 14px;
+  right: 14px;
+  transform: scale(-1, -1);
+}
+
+/* =========================================================
+   Top Sliding Compass Degree Tape
+   ========================================================= */
+.pvhud-compass-wrap {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 60%);
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.pvhud-compass-tape-shell {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(6, 9, 14, 0.72);
+  border: 1px solid var(--pvhud-border);
+  backdrop-filter: blur(8px);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.pvhud-compass-track {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  will-change: transform;
+}
+
+.pvhud-compass-tick {
+  width: 36px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 3px;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--pvhud-ink-dim);
+}
+
+.pvhud-compass-tick.cardinal {
+  color: var(--pvhud-accent);
+  font-weight: 800;
+  font-size: 10.5px;
+}
+
+.pvhud-compass-line {
+  width: 1px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.pvhud-compass-tick.cardinal .pvhud-compass-line {
+  height: 9px;
+  width: 1.5px;
+  background: var(--pvhud-accent);
+}
+
+.pvhud-compass-carrot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--pvhud-accent);
+}
+
+.pvhud-heading-pill {
+  padding: 2px 10px;
+  border-radius: 3px;
+  background: rgba(6, 9, 14, 0.84);
+  border: 1px solid var(--pvhud-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pvhud-accent);
+}
+
+/* =========================================================
+   Left & Right Tactical Telemetry Columns
+   ========================================================= */
+.pvhud-side-col {
+  position: absolute;
+  top: 56px;
+  bottom: 48px;
+  width: 172px;
+  z-index: 9;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pvhud-side-col.left {
+  left: 20px;
+}
+
+.pvhud-side-col.right {
+  right: 20px;
+  align-items: flex-end;
+}
+
+.pvhud-module {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 5px;
+  background: rgba(7, 10, 15, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 2px solid var(--pvhud-accent);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pvhud-side-col.right .pvhud-module {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 2px solid var(--pvhud-accent);
+}
+
+.pvhud-mod-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--pvhud-ink-dim);
+}
+
+.pvhud-mod-val {
+  color: var(--pvhud-accent);
+  font-weight: 700;
+}
+
+.pvhud-wave-svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+/* Coordinate Grid Ticks */
+.pvhud-coord-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--pvhud-ink);
+}
+
+.pvhud-coord-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.pvhud-coord-key {
+  color: var(--pvhud-ink-dim);
+}
+
+/* Segmented Armor / Energy Bars */
+.pvhud-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pvhud-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pvhud-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--pvhud-ink-dim);
+}
+
+.pvhud-seg-track {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  height: 7px;
+}
+
+.pvhud-seg {
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.pvhud-seg.filled {
+  background: var(--pvhud-accent);
+  box-shadow: 0 0 6px var(--pvhud-accent-soft);
+}
+
+/* Industrial Barcode Strip */
+.pvhud-barcode-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pvhud-barcode-bars {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 20px;
+  opacity: 0.85;
+}
+
+.pvhud-barcode-bars span {
+  background: var(--pvhud-ink);
+  border-radius: 0.5px;
+}
+
+.pvhud-barcode-serial {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--pvhud-ink-dim);
+  text-align: right;
+}
+
+/* Bottom Visor Action Hint */
+.pvhud-visor-footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 12px;
+  z-index: 9;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--pvhud-ink-dim);
+}
+
+.pvhud-footer-chip {
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(6, 9, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================================
+   WARNING MODE — Crimson Hazard Chevrons & Broadcast Banner
+   ========================================================= */
+.pvhud-hazard-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11px;
+  z-index: 16;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 46, 76, 0.86) 0px,
+    rgba(255, 46, 76, 0.86) 12px,
+    rgba(16, 4, 8, 0.92) 12px,
+    rgba(16, 4, 8, 0.92) 24px
+  );
+  background-size: 34px 34px;
+  animation: pvhud-chevron-scroll 0.9s linear infinite;
+}
+
+.pvhud-hazard-strip.top {
+  top: 0;
+}
+
+.pvhud-hazard-strip.bottom {
+  bottom: 0;
+  animation-direction: reverse;
+}
+
+@keyframes pvhud-chevron-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 34px 0;
+  }
+}
+
+.pvhud-warning-banner {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  pointer-events: none;
+  padding: 7px 22px;
+  background: rgba(34, 6, 12, 0.88);
+  border: 1px solid rgba(255, 46, 76, 0.85);
+  box-shadow:
+    0 0 32px rgba(255, 46, 76, 0.36),
+    inset 0 0 18px rgba(255, 46, 76, 0.18);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: pvhud-warning-pulse 0.85s ease-in-out infinite;
+}
+
+.pvhud-warning-main {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #ff4764;
+  white-space: nowrap;
+}
+
+.pvhud-warning-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #ffd3da;
+  letter-spacing: 0.08em;
+}
+
+@keyframes pvhud-warning-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translateX(-50%) scale(1.015);
+  }
+}
+
+/* Bottom Status Strip Outside Visor */
+.pvhud-telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.pvhud-strip-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.pvhud-strip-val {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .pvhud-side-col {
+    width: 142px;
+  }
+}
+
+@media (max-width: 720px) {
+  .pvhud-visor {
+    aspect-ratio: auto;
+    min-height: 440px;
+  }
+
+  .pvhud-side-col {
+    display: none;
+  }
+
+  .pvhud-compass-wrap {
+    width: 82%;
+  }
+}

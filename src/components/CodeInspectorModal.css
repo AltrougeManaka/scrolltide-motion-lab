@@ -4,7 +4,7 @@
 
 .specimen-code-fab-wrap {
   position: absolute;
-  top: 26px;
+  top: 112px;
   left: 0;
   right: 0;
   z-index: 25;
@@ -12,12 +12,38 @@
 }
 
 .specimen-code-fab-wrap.is-hero {
-  top: 78px;
+  top: 112px;
 }
 
 .specimen-code-fab-inner {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 8px;
+}
+
+.specimen-group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--group-accent, #ff5b37) 35%, rgba(255, 255, 255, 0.1));
+  background: rgba(10, 12, 16, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.specimen-group-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--group-accent, #ff5b37);
+  box-shadow: 0 0 8px var(--group-accent, #ff5b37);
 }
 
 .specimen-code-fab {

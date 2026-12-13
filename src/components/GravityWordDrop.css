@@ -1,0 +1,335 @@
+.gwdrop-section {
+  background: linear-gradient(180deg, var(--bg-void) 0%, #090b10 100%);
+}
+
+.gwdrop-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gwdrop-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.gwdrop-input-group {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  gap: 10px;
+}
+
+.gwdrop-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  background: #080a0e;
+  transition: border-color 160ms ease;
+}
+
+.gwdrop-input-wrap:focus-within {
+  border-color: var(--accent-vermilion);
+}
+
+.gwdrop-input-icon {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.gwdrop-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.gwdrop-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.gwdrop-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-vermilion);
+  color: #08090c;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.gwdrop-primary-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gwdrop-primary-btn:hover {
+    background: #ff704f;
+    box-shadow: 0 8px 24px rgba(255, 91, 55, 0.34);
+  }
+}
+
+.gwdrop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gwdrop-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.gwdrop-action-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gwdrop-action-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.gwdrop-action-btn.is-active {
+  color: #071219;
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.32);
+}
+
+.gwdrop-action-btn--quake.is-pulsing {
+  border-color: var(--accent-vermilion);
+  background: rgba(255, 91, 55, 0.2);
+  color: var(--ink-primary);
+}
+
+.gwdrop-action-btn--danger:hover {
+  border-color: rgba(255, 91, 55, 0.5);
+  color: #ff8266;
+}
+
+.gwdrop-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gwdrop-preset-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  margin-right: 4px;
+}
+
+.gwdrop-preset-chip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  transition:
+    transform 140ms var(--ease-out),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.gwdrop-preset-chip:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gwdrop-preset-chip:hover {
+    color: var(--ink-primary);
+    border-color: rgba(255, 91, 55, 0.45);
+    background: rgba(255, 91, 55, 0.12);
+  }
+}
+
+.gwdrop-stage {
+  position: relative;
+  height: clamp(440px, 56vh, 540px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 20%, rgba(255, 91, 55, 0.07), transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #07090d;
+  background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.56);
+  transition: border-color 240ms ease;
+}
+
+.gwdrop-stage.is-zerog {
+  border-color: rgba(56, 189, 248, 0.38);
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 50%, rgba(56, 189, 248, 0.09), transparent 74%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    #06090f;
+  background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+}
+
+.gwdrop-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.gwdrop-canvas:active {
+  cursor: grabbing;
+}
+
+.gwdrop-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.42;
+  z-index: 2;
+}
+
+.gwdrop-corner--tl {
+  top: 16px;
+  left: 16px;
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.gwdrop-corner--tr {
+  top: 16px;
+  right: 16px;
+  border-top: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+.gwdrop-corner--bl {
+  bottom: 16px;
+  left: 16px;
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.gwdrop-corner--br {
+  bottom: 16px;
+  right: 16px;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+.gwdrop-stage-top {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--ink-muted);
+  z-index: 3;
+}
+
+.gwdrop-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-secondary);
+}
+
+.gwdrop-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-vermilion);
+  box-shadow: 0 0 10px rgba(255, 91, 55, 0.85);
+}
+
+.gwdrop-live-dot.is-cyan {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+.gwdrop-stage-hud {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  z-index: 3;
+}
+
+.gwdrop-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 16, 20, 0.82);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 720px) {
+  .gwdrop-stage {
+    height: 410px;
+  }
+
+  .gwdrop-stage-top {
+    font-size: 10px;
+  }
+}

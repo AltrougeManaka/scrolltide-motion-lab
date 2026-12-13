@@ -1,0 +1,216 @@
+.dna3d-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dna3d-stage {
+  position: relative;
+  height: 520px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: #06070a;
+  overflow: hidden;
+  user-select: none;
+}
+
+.dna3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dna3d-canvas:active {
+  cursor: grabbing;
+}
+
+.dna3d-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.dna3d-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  pointer-events: none;
+}
+
+.dna3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 18, 0.78);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+.dna3d-sub {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.dna3d-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 18, 0.78);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.dna3d-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dna3d-leg-item i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dna3d-hint {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 18, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.dna3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.dna3d-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dna3d-unzip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 91, 55, 0.45);
+  background: rgba(255, 91, 55, 0.16);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+
+.dna3d-unzip-btn:hover {
+  background: rgba(255, 91, 55, 0.25);
+  border-color: rgba(255, 91, 55, 0.72);
+}
+
+.dna3d-unzip-btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+}
+
+.dna3d-unzip-btn:active {
+  transform: scale(0.96);
+}
+
+.dna3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+
+.dna3d-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.dna3d-btn.active {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.dna3d-btn:active {
+  transform: scale(0.96);
+}
+
+.dna3d-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dna3d-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+}
+
+.dna3d-slider-label {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.dna3d-slider-label strong {
+  color: var(--ink-primary);
+}
+
+.dna3d-slider {
+  width: 106px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .dna3d-stage {
+    height: 440px;
+  }
+}

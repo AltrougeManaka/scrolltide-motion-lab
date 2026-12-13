@@ -1,0 +1,477 @@
+.neonsign-section {
+  background: linear-gradient(180deg, var(--bg-void) 0%, #07080c 100%);
+}
+
+.neonsign-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.neonsign-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.neonsign-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.neonsign-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.neonsign-pill:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neonsign-pill:hover {
+    color: var(--ink-primary);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.neonsign-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pill-accent, #ff3b5c);
+  box-shadow: 0 0 8px var(--pill-accent, #ff3b5c);
+}
+
+.neonsign-pill.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink-primary);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.neonsign-right-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.neonsign-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.neonsign-slider-wrap input[type='range'] {
+  width: 88px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.neonsign-slider-val {
+  min-width: 34px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--ink-primary);
+}
+
+.neonsign-ignite-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: #08090c;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.neonsign-ignite-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neonsign-ignite-btn:hover {
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16);
+  }
+}
+
+.neonsign-input-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.neonsign-input-wrap {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  background: #080a0e;
+  transition: border-color 160ms ease;
+}
+
+.neonsign-input-wrap:focus-within {
+  border-color: var(--accent-vermilion);
+}
+
+.neonsign-input-icon {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.neonsign-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.neonsign-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.neonsign-preset-btn {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  transition:
+    transform 140ms var(--ease-out),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.neonsign-preset-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neonsign-preset-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-medium);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.neonsign-preset-btn.active {
+  border-color: rgba(255, 91, 55, 0.5);
+  background: rgba(255, 91, 55, 0.14);
+  color: var(--ink-primary);
+}
+
+/* Realistic dark architectural masonry wall stage */
+.neonsign-stage {
+  position: relative;
+  min-height: clamp(440px, 56vh, 520px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: #06070a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(72px, 8vw, 96px) clamp(20px, 5vw, 56px);
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 110px rgba(0, 0, 0, 0.85),
+    0 30px 90px rgba(0, 0, 0, 0.65);
+}
+
+.neonsign-brick-wall {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: #0b0d12;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.18) 50%, rgba(0, 0, 0, 0.72) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.52) 2px, transparent 2px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.45) 2px, transparent 2px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 0);
+  background-size:
+    100% 100%,
+    100% 30px,
+    64px 30px,
+    64px 60px,
+    18px 18px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    32px 30px,
+    0 0;
+}
+
+.neonsign-wall-spill {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 46% 38% at 38% 50%, var(--spill-a, rgba(255, 45, 85, 0.34)), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 64% 50%, var(--spill-b, rgba(255, 45, 85, 0.34)), transparent 72%);
+  filter: blur(28px);
+  transition: opacity 90ms linear;
+}
+
+.neonsign-stage-top {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 11px;
+  color: rgba(244, 245, 247, 0.54);
+  z-index: 4;
+}
+
+.neonsign-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(244, 245, 247, 0.78);
+}
+
+/* Sign mounting steel rails */
+.neonsign-sign-frame {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px clamp(18px, 4vw, 44px);
+  max-width: 100%;
+}
+
+.neonsign-mount-rail {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #272c36 0%, #101319 60%, #050608 100%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.neonsign-mount-rail--top {
+  top: 22%;
+}
+
+.neonsign-mount-rail--bottom {
+  bottom: 22%;
+}
+
+.neonsign-tubes-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 12px);
+}
+
+.neonsign-space {
+  display: inline-block;
+  width: clamp(20px, 3vw, 40px);
+}
+
+.neonsign-tube {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 6px 5px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(48px, 8.6vw, 112px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  --tube-bright: 1;
+  transition: transform 150ms var(--ease-out);
+}
+
+.neonsign-tube:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neonsign-tube:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.neonsign-bracket {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 14px;
+  margin-left: -3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1b1f27, #394150, #161a22);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.neonsign-bracket--top {
+  top: 12%;
+}
+
+.neonsign-bracket--bot {
+  bottom: 12%;
+}
+
+/* Soft outer gas bloom layer behind tube */
+.neonsign-glyph-back {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  pointer-events: none;
+  opacity: var(--tube-bright);
+  text-shadow:
+    0 0 10px var(--neon-inner),
+    0 0 24px var(--neon-inner),
+    0 0 48px var(--neon-outer),
+    0 0 88px var(--neon-outer);
+}
+
+/* Glass tube core + hot filament */
+.neonsign-glyph-core {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  color: var(--neon-core);
+  -webkit-text-stroke: 1.5px var(--neon-inner);
+  text-shadow:
+    0 0 2px #ffffff,
+    0 0 8px var(--neon-inner),
+    0 0 18px var(--neon-inner),
+    0 12px 26px rgba(0, 0, 0, 0.85);
+  opacity: calc(0.14 + var(--tube-bright) * 0.86);
+  filter: brightness(calc(0.45 + var(--tube-bright) * 0.65));
+}
+
+/* Cold unlit smoked glass tube appearance */
+.neonsign-tube.is-cold .neonsign-glyph-back {
+  opacity: 0;
+  text-shadow: none;
+}
+
+.neonsign-tube.is-cold .neonsign-glyph-core {
+  color: rgba(34, 40, 52, 0.52);
+  -webkit-text-stroke: 1.6px rgba(175, 190, 215, 0.24);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 20px rgba(0, 0, 0, 0.88);
+  opacity: 1;
+  filter: none;
+}
+
+.neonsign-spark-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.neonsign-stage-hud {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  z-index: 4;
+}
+
+.neonsign-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 16, 0.82);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 720px) {
+  .neonsign-stage {
+    min-height: 390px;
+    padding: 64px 16px;
+  }
+
+  .neonsign-stage-top {
+    font-size: 10px;
+  }
+}

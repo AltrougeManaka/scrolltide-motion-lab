@@ -1,0 +1,974 @@
+/* ==========================================================================
+   Specimen: SkeletonShimmerLab (prefix: skel-)
+   High-craft async UI, diagonal GPU shimmer, upload queue & pull-to-refresh
+   ========================================================================== */
+
+.skel-section {
+  background: radial-gradient(
+      820px 380px at 82% 0%,
+      rgba(16, 185, 129, 0.045),
+      transparent 65%
+    ),
+    radial-gradient(
+      760px 360px at 14% 100%,
+      rgba(56, 189, 248, 0.045),
+      transparent 65%
+    ),
+    var(--bg-void);
+}
+
+.skel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skel-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(16, 19, 25, 0.94), rgba(11, 13, 18, 0.96));
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  min-height: 392px;
+}
+
+.skel-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.skel-panel-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.skel-panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.skel-panel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skel-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.skel-chip-btn:active {
+  transform: scale(0.96);
+}
+
+.skel-chip-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skel-chip-btn:hover:not(:disabled) {
+    color: var(--ink-primary);
+    border-color: var(--border-medium);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.skel-chip-btn.active {
+  color: var(--accent-cyan);
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.skel-chip-btn.is-primary {
+  color: var(--ink-primary);
+  border-color: var(--border-medium);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.skel-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.skel-panel-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   1. Adaptive Shimmer -> Loaded Morph
+   ========================================================================== */
+
+.skel-morph-stage {
+  position: relative;
+  min-height: 256px;
+}
+
+.skel-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  filter: blur(2.5px);
+  pointer-events: none;
+  transition:
+    opacity 240ms var(--ease-out),
+    filter 240ms var(--ease-out);
+}
+
+.skel-skeleton-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.skel-layer.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+  pointer-events: auto;
+}
+
+.skel-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 78px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.024);
+}
+
+.skel-bone-left,
+.skel-real-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.skel-bone-right,
+.skel-real-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* Pure GPU diagonal shimmer sweep via translated pseudo-element */
+.skel-bone {
+  position: relative;
+  display: block;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.065);
+  overflow: hidden;
+}
+
+.skel-bone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(255, 255, 255, 0.04) 56%,
+    transparent 74%
+  );
+  transform: translate3d(-110%, 0, 0);
+  animation: skelDiagonalSweep 1.35s var(--ease-in-out) infinite;
+  will-change: transform;
+}
+
+.skel-bone-pill {
+  width: 78px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+
+.skel-bone-title {
+  width: 72%;
+  height: 15px;
+}
+
+.skel-bone-sub {
+  width: 54%;
+  height: 12px;
+}
+
+.skel-bone-metric {
+  width: 56px;
+  height: 18px;
+}
+
+.skel-bone-delta {
+  width: 44px;
+  height: 12px;
+}
+
+@keyframes skelDiagonalSweep {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+/* Staggered hydration arrival */
+.skel-row-real {
+  opacity: 0;
+  transform: translate3d(0, 7px, 0);
+  animation: skelCardArrive 320ms var(--ease-out) forwards;
+}
+
+.skel-stagger-0 {
+  animation-delay: 0ms;
+}
+
+.skel-stagger-1 {
+  animation-delay: 55ms;
+}
+
+.skel-stagger-2 {
+  animation-delay: 95ms;
+}
+
+@keyframes skelCardArrive {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skel-badge {
+  align-self: flex-start;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.skel-real-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skel-real-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skel-real-metric {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.skel-real-delta {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.skel-accent-cyan {
+  color: var(--accent-cyan);
+}
+
+.skel-accent-emerald {
+  color: var(--accent-emerald);
+}
+
+.skel-accent-vermilion {
+  color: var(--accent-vermilion);
+}
+
+/* ==========================================================================
+   2. Concurrent Upload Queue
+   ========================================================================== */
+
+.skel-upload-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 256px;
+}
+
+.skel-upload-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 13px;
+  border: 1px dashed var(--border-medium);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  padding: 28px;
+}
+
+.skel-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.skel-upload-row.is-done {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.skel-file-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    transform 240ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.skel-file-badge.is-done {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--accent-emerald);
+  animation: skelCheckPop 280ms var(--ease-out);
+}
+
+@keyframes skelCheckPop {
+  0% {
+    transform: scale(0.86);
+  }
+  65% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.skel-upload-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skel-upload-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skel-upload-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skel-upload-meta {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.skel-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.skel-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-cyan), #60a5fa);
+  transition:
+    transform 90ms linear,
+    background-color 220ms ease;
+  will-change: transform;
+}
+
+.skel-progress-fill.is-done {
+  background: var(--accent-emerald);
+}
+
+.skel-progress-fill.is-paused {
+  background: var(--accent-amber);
+}
+
+.skel-upload-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.skel-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 130ms var(--ease-out),
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.skel-icon-btn:active {
+  transform: scale(0.93);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skel-icon-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-medium);
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .skel-icon-btn.is-danger:hover {
+    color: var(--accent-vermilion);
+    border-color: rgba(255, 91, 55, 0.4);
+    background: rgba(255, 91, 55, 0.12);
+  }
+}
+
+/* ==========================================================================
+   3. Elastic Pull-to-Refresh Container
+   ========================================================================== */
+
+.skel-pull-viewport {
+  position: relative;
+  min-height: 256px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: #090b0f;
+  overflow: hidden;
+}
+
+.skel-pull-indicator {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.skel-pull-ring-wrap {
+  display: grid;
+  place-items: center;
+}
+
+.skel-pull-ring-wrap.is-spinning svg {
+  animation: skelRotate360 720ms linear infinite;
+}
+
+.skel-pull-status {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.skel-pull-list {
+  position: relative;
+  z-index: 2;
+  min-height: 256px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(180deg, #10131a, #0c0e13);
+  border-radius: 13px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 360ms var(--ease-drawer);
+  will-change: transform;
+}
+
+.skel-pull-list.is-pulling {
+  cursor: grabbing;
+  transition: none;
+}
+
+.skel-pull-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-subtle);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.skel-feed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.028);
+}
+
+.skel-feed-row.is-fresh {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.09);
+  animation: skelFreshSlide 280ms var(--ease-out);
+}
+
+@keyframes skelFreshSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.skel-feed-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.skel-feed-tag {
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.skel-feed-row.is-fresh .skel-feed-tag {
+  background: rgba(16, 185, 129, 0.22);
+  color: var(--accent-emerald);
+}
+
+.skel-feed-title {
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skel-feed-time {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   4. AI Streaming, Presence Dots & Segmented Ring Loader
+   ========================================================================== */
+
+.skel-ai-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 256px;
+}
+
+.skel-ai-card {
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skel-ai-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skel-ai-phase-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.28);
+  gap: 2px;
+}
+
+.skel-phase-tab {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.skel-phase-tab.active {
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--ink-primary);
+}
+
+.skel-token-rate {
+  font-size: 10px;
+  color: var(--accent-cyan);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.skel-ai-output {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.skel-thinking-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skel-thinking-icon {
+  color: var(--accent-amber);
+  flex-shrink: 0;
+}
+
+/* Crisp metallic thinking shimmer text */
+.skel-shimmer-text {
+  font-size: 13px;
+  font-weight: 500;
+  background: linear-gradient(
+    90deg,
+    rgba(244, 245, 247, 0.42) 0%,
+    rgba(244, 245, 247, 0.98) 46%,
+    rgba(56, 189, 248, 0.95) 54%,
+    rgba(244, 245, 247, 0.42) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: skelTextShimmer 2.1s linear infinite;
+}
+
+@keyframes skelTextShimmer {
+  0% {
+    background-position: 110% 0;
+  }
+  100% {
+    background-position: -110% 0;
+  }
+}
+
+.skel-stream-copy {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.skel-caret {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: var(--accent-cyan);
+  animation: skelCaretBlink 760ms steps(2) infinite;
+}
+
+@keyframes skelCaretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Pulsing Presence Capsules */
+.skel-presence-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.skel-presence-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.024);
+  text-align: left;
+  transition:
+    transform 140ms var(--ease-out),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.skel-presence-pill:active {
+  transform: scale(0.97);
+}
+
+.skel-presence-pill.active {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.skel-pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skel-pulse-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  animation: skelRadarPulse 1.9s var(--ease-out) infinite;
+}
+
+.skel-dot-emerald {
+  background: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+.skel-dot-cyan {
+  background: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.skel-dot-amber {
+  background: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+@keyframes skelRadarPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.skel-presence-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.skel-presence-text strong {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skel-presence-text small {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+/* Segmented Ring & Activity Spinner */
+.skel-loaders-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+}
+
+.skel-ring-card,
+.skel-activity-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.024);
+}
+
+.skel-ring-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.skel-ring-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.skel-ring-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision Apple-style 8-tick activity spinner */
+.skel-ios-spinner {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.skel-ios-spinner span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.4px;
+  height: 7.5px;
+  margin-left: -1.2px;
+  margin-top: -3.75px;
+  border-radius: 2px;
+  background: var(--ink-primary);
+  animation: skelTickFade 800ms linear infinite;
+}
+
+@keyframes skelTickFade {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.skel-spin {
+  animation: skelRotate360 720ms linear infinite;
+}
+
+.skel-spin-once {
+  animation: skelRotate360 650ms var(--ease-out) infinite;
+}
+
+@keyframes skelRotate360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .skel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .skel-presence-row {
+    grid-template-columns: 1fr;
+  }
+  .skel-loaders-row {
+    grid-template-columns: 1fr;
+  }
+}
