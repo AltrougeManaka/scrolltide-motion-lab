@@ -15,8 +15,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .fireworks-pattern-pills {
@@ -27,7 +27,7 @@
 .fireworks-pattern-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   white-space: nowrap;
 }
 
@@ -48,6 +48,16 @@
   box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
 }
 
+.fireworks-swatch-crossette {
+  background: linear-gradient(135deg, #ffffff, #fbbf24);
+  box-shadow: 0 0 8px rgba(254, 240, 138, 0.9);
+}
+
+.fireworks-swatch-palm {
+  background: linear-gradient(135deg, #fde68a, #fb923c);
+  box-shadow: 0 0 8px rgba(251, 146, 60, 0.85);
+}
+
 .fireworks-swatch-saturn {
   background: linear-gradient(135deg, #34d399, #38bdf8);
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
@@ -58,8 +68,13 @@
   box-shadow: 0 0 8px rgba(255, 91, 55, 0.85);
 }
 
+.fireworks-swatch-butterfly {
+  background: linear-gradient(135deg, #e879f9, #38bdf8);
+  box-shadow: 0 0 8px rgba(232, 121, 249, 0.8);
+}
+
 .fireworks-swatch-mixed {
-  background: conic-gradient(from 0deg, #ff5b37, #fbbf24, #38bdf8, #10b981, #ff5b37);
+  background: conic-gradient(from 0deg, #ff5b37, #fbbf24, #38bdf8, #10b981, #e879f9, #ff5b37);
   box-shadow: 0 0 9px rgba(251, 191, 36, 0.78);
 }
 
@@ -75,6 +90,18 @@
   font-weight: 600;
 }
 
+.fireworks-pattern-pill.active-crossette {
+  background: rgba(254, 240, 138, 0.22);
+  color: #fefce8;
+  font-weight: 600;
+}
+
+.fireworks-pattern-pill.active-palm {
+  background: rgba(251, 146, 60, 0.24);
+  color: #ffedd5;
+  font-weight: 600;
+}
+
 .fireworks-pattern-pill.active-saturn {
   background: rgba(16, 185, 129, 0.22);
   color: #d1fae5;
@@ -87,10 +114,91 @@
   font-weight: 600;
 }
 
+.fireworks-pattern-pill.active-butterfly {
+  background: rgba(217, 70, 239, 0.22);
+  color: #fae8ff;
+  font-weight: 600;
+}
+
 .fireworks-pattern-pill.active-mixed {
   background: linear-gradient(135deg, rgba(255, 91, 55, 0.28), rgba(245, 158, 11, 0.26));
   color: #fef3c7;
   font-weight: 600;
+}
+
+/* Caliber & FX Sub-toolbar */
+.fireworks-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 16, 22, 0.78);
+}
+
+.fireworks-caliber-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.fireworks-caliber-label {
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.fireworks-caliber-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.fireworks-caliber-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.fireworks-caliber-btn:hover {
+  color: var(--ink-primary);
+}
+
+.fireworks-caliber-btn.active {
+  background: rgba(255, 91, 55, 0.22);
+  color: #ffd7c2;
+  font-weight: 600;
+}
+
+.fireworks-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.fireworks-slider-wrap input[type='range'] {
+  width: 96px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.fireworks-slider-val {
+  min-width: 38px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .fireworks-actions {
@@ -98,6 +206,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.fireworks-crackle-btn.on {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
 }
 
 .fireworks-auto-btn.on {
@@ -120,7 +234,7 @@
 .fireworks-stage {
   position: relative;
   width: 100%;
-  height: clamp(480px, 68vh, 660px);
+  height: clamp(500px, 70vh, 680px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-medium);
   background: #04070f;
@@ -210,6 +324,6 @@
   }
 
   .fireworks-stage {
-    height: 440px;
+    height: 450px;
   }
 }

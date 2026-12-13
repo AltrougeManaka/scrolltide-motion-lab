@@ -11,6 +11,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-anchor: none;
 }
 
 html.lenis,
@@ -28,6 +29,7 @@ body {
   background-color: var(--bg-void);
   color: var(--ink-primary);
   overflow-x: clip;
+  overflow-anchor: none;
   line-height: 1.5;
 }
 

@@ -204,6 +204,28 @@ function generateShapePositions(shape: ShapeId, count: number): Float32Array {
   return arr;
 }
 
+let cachedParticleGeometry: {
+  shapes: Record<ShapeId, Float32Array>;
+  seeds: Float32Array;
+} | null = null;
+
+function getCachedParticleGeometry() {
+  if (!cachedParticleGeometry) {
+    const seeds = new Float32Array(PARTICLE_COUNT * 3);
+    for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
+    cachedParticleGeometry = {
+      shapes: {
+        torus: generateShapePositions('torus', PARTICLE_COUNT),
+        dyson: generateShapePositions('dyson', PARTICLE_COUNT),
+        helix: generateShapePositions('helix', PARTICLE_COUNT),
+        lattice: generateShapePositions('lattice', PARTICLE_COUNT),
+      },
+      seeds,
+    };
+  }
+  return cachedParticleGeometry;
+}
+
 function compile(gl: WebGLRenderingContext, type: number, src: string) {
   const s = gl.createShader(type);
   if (!s) return null;
@@ -282,16 +304,8 @@ export function ParticleSculptor() {
     gl.deleteShader(fs);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
 
-    // Precompute all 4 sculpture clouds once
-    const shapeCache: Record<ShapeId, Float32Array> = {
-      torus: generateShapePositions('torus', PARTICLE_COUNT),
-      dyson: generateShapePositions('dyson', PARTICLE_COUNT),
-      helix: generateShapePositions('helix', PARTICLE_COUNT),
-      lattice: generateShapePositions('lattice', PARTICLE_COUNT),
-    };
-
-    const seeds = new Float32Array(PARTICLE_COUNT * 3);
-    for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
+    // Reuse module-cached particle clouds so scrolling back up mounts in ~0ms
+    const { shapes: shapeCache, seeds } = getCachedParticleGeometry();
 
     const bufA = gl.createBuffer();
     const bufB = gl.createBuffer();

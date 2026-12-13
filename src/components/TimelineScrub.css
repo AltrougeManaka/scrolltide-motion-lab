@@ -310,6 +310,119 @@
   color: var(--ink-primary);
 }
 
+.nle-btn.danger:not(:disabled) {
+  border-color: rgba(255, 91, 55, 0.35);
+  color: #fda4af;
+}
+
+.nle-btn.danger:not(:disabled):hover {
+  background: rgba(255, 91, 55, 0.18);
+  border-color: rgba(255, 91, 55, 0.65);
+  color: #ffe4e6;
+}
+
+.nle-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.nle-toolbar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+  margin-inline: 2px;
+}
+
+.nle-status-toast {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 91, 55, 0.16);
+  border: 1px solid rgba(255, 91, 55, 0.45);
+  color: #ffd7c2;
+  font-size: 11px;
+}
+
+/* Media Bin Strip for 1-click Clip Addition */
+.nle-media-bin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(10, 12, 17, 0.94);
+}
+
+.nle-media-bin-label {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.nle-media-bin-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.nle-media-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.nle-media-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.nle-media-tag.v1 {
+  background: rgba(255, 91, 55, 0.15);
+  color: var(--accent-vermilion);
+}
+
+.nle-media-tag.fx {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-amber);
+}
+
+.nle-media-tag.a1 {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-emerald);
+}
+
+.nle-add-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  transition: transform 130ms var(--ease-out), border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.nle-add-chip:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nle-add-chip:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
 .nle-timecode-display {
   display: inline-flex;
   align-items: center;
@@ -540,6 +653,44 @@
 .nle-clip.under-playhead {
   border-color: rgba(255, 255, 255, 0.56);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.nle-clip.selected {
+  z-index: 8;
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    0 8px 22px rgba(0, 0, 0, 0.5);
+}
+
+.nle-clip-del-btn {
+  position: absolute;
+  top: -7px;
+  right: 8px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #14171f;
+  border: 1px solid rgba(255, 91, 55, 0.65);
+  color: #ffb09c;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 130ms ease, transform 130ms var(--ease-out), background-color 130ms ease;
+}
+
+.nle-clip:hover .nle-clip-del-btn,
+.nle-clip.selected .nle-clip-del-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nle-clip-del-btn:hover {
+  background: var(--accent-vermilion);
+  color: #08090c;
+  transform: scale(1.1);
 }
 
 /* Clip color themes */

@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-block: 36px 56px;
+  margin-block: 36px 52px;
 }
 
 .marquee-band {
@@ -54,14 +54,54 @@
   letter-spacing: 0.1em;
 }
 
-/* Optical Curtain Clip-Path Gallery */
+/* Optical Curtain Clip-Path Interactive Lab */
 .curtain-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 14px;
   margin-bottom: 22px;
+}
+
+.curtain-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.curtain-head-kicker {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent-vermilion);
+}
+
+.curtain-head-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.curtain-head-sub code,
+.curtain-body code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-primary);
+}
+
+.curtain-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.curtain-mode-active {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
 }
 
 .curtain-grid {
@@ -76,6 +116,11 @@
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   overflow: hidden;
+  transition: border-color 180ms ease;
+}
+
+.curtain-card:hover {
+  border-color: var(--border-medium);
 }
 
 .curtain-viewport {
@@ -83,7 +128,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 780ms var(--ease-in-out);
+  transition: clip-path 720ms var(--ease-in-out);
 }
 
 .curtain-card.revealed .curtain-viewport {
@@ -91,38 +136,229 @@
 }
 
 .curtain-artwork {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: grid;
-  place-items: center;
   transform: scale(1.1);
-  transition: transform 920ms var(--ease-out);
+  transition: transform 860ms var(--ease-out);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .curtain-card.revealed .curtain-artwork {
   transform: scale(1);
 }
 
+.curtain-svg-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.curtain-stage-pill {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(7, 9, 13, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+  color: rgba(244, 245, 247, 0.88);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card 1: Split Curtain Comparison */
+.curtain-split-stage {
+  cursor: ew-resize;
+  touch-action: none;
+  background: #0a0d14;
+}
+
+.curtain-layer-wire,
+.curtain-layer-rendered {
+  position: absolute;
+  inset: 0;
+}
+
+.curtain-layer-rendered {
+  background: #0d0a0c;
+  will-change: clip-path;
+}
+
+.curtain-split-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 91, 55, 0.25), #ff5b37 50%, rgba(255, 91, 55, 0.25));
+  box-shadow: 0 0 14px rgba(255, 91, 55, 0.75);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.curtain-split-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0c0e13;
+  border: 1.5px solid #ff5b37;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+}
+
+/* Card 2: Stagger Timing Visualizer */
+.curtain-stagger-stage {
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 78% 24%, rgba(56, 189, 248, 0.2), transparent 55%),
+    #0a0e16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 22px 36px;
+}
+
+.curtain-stagger-bars {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.curtain-stagger-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.curtain-stagger-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--ink-secondary);
+}
+
+.curtain-stagger-track {
+  height: 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  padding: 2px;
+}
+
+.curtain-stagger-fill {
+  height: 100%;
+  border-radius: 99px;
+  clip-path: inset(0 100% 0 0 round 99px);
+  transition: clip-path 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.curtain-stagger-fill.open {
+  clip-path: inset(0 0% 0 0 round 99px);
+}
+
+/* Card 3: Radial Aperture Spotlight */
+.curtain-lens-stage {
+  cursor: crosshair;
+  background: #080b10;
+}
+
+.curtain-lens-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.curtain-lens-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.curtain-lens-reveal {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.curtain-lens-reveal.idle {
+  animation: curtain-lens-patrol 5.4s ease-in-out infinite;
+}
+
+@keyframes curtain-lens-patrol {
+  0%,
+  100% {
+    clip-path: circle(56px at 30% 42%);
+  }
+  50% {
+    clip-path: circle(64px at 72% 54%);
+  }
+}
+
+.curtain-lens-ring {
+  position: absolute;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(52, 211, 153, 0.8);
+  box-shadow:
+    0 0 24px rgba(52, 211, 153, 0.3),
+    inset 0 0 18px rgba(56, 189, 248, 0.2);
+  pointer-events: none;
+  z-index: 4;
+}
+
 .curtain-body {
-  padding: 16px 18px 18px;
+  padding: 15px 18px 18px;
   border-top: 1px solid var(--border-subtle);
+}
+
+.curtain-body-tag {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent-vermilion);
+  margin-bottom: 5px;
 }
 
 .curtain-body h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .curtain-body p {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .curtain-grid {
     grid-template-columns: 1fr;
   }

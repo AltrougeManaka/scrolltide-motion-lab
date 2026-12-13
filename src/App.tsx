@@ -70,9 +70,9 @@ const ALL_SPECIMENS: SpecimenMeta[] = [
   { id: 'morph', code: '05', title: '灵动岛形态演变 & 3D 全息金属卡', subtitle: '5 态弹簧灵动岛 / 全息衍射卡 / 机械翻牌器', category: '实用产品 UI', group: '实用UI', minHeight: 780 },
   { id: 'ascii', code: '06', title: '复古 CRT · 3D ASCII 字符矩阵', subtitle: '实时 Z-Buffer 甜甜圈 / 干涉波 / 字符雨', category: '复古终端', group: '艺术与生成', minHeight: 700 },
   { id: 'synth', code: '07', title: '交互式 Web Audio 声波合成器', subtitle: '五声音阶打击垫 · 实时极坐标与丝带频谱', category: '音频视觉', group: '音频与硬件', minHeight: 720 },
-  { id: 'story', code: '08', title: 'Pinned 滚动擦洗电影分镜', subtitle: 'Lenis 惯性滚动逐词点亮 + 240 帧 3D 擦洗', category: '滚动叙事', group: '滚动与3D', minHeight: 2400 },
+  { id: 'story', code: '08', title: 'Pinned 滚动擦洗电影分镜', subtitle: 'Lenis 惯性滚动逐词点亮 + 240 帧 3D 擦洗', category: '滚动叙事', group: '滚动与3D', minHeight: 2880 },
   { id: 'carousel', code: '09', title: '3D 空间动量海报轮播舞台', subtitle: '拖拽动量预测 · 弧形 / 360° 圆柱 / 叠卡', category: '3D 交互', group: '滚动与3D', minHeight: 740 },
-  { id: 'kinetic', code: '10', title: '滚动速度联动排版 & 光学幕布', subtitle: '速度感应斜切跑马灯 + Clip-Path 幕布揭示', category: '动态排版', group: '滚动与3D', minHeight: 760 },
+  { id: 'kinetic', code: '10', title: '滚动速度联动排版 & 光学幕布', subtitle: '速度感应斜切跑马灯 + 3大可互动 clip-path 光学遮罩台', category: '动态排版', group: '滚动与3D', minHeight: 960 },
   { id: 'micro', code: '11', title: '聚光灯微交互 Bento 实验室', subtitle: '跨卡 1px 聚光灯 / 零串色标签 / 长按确认', category: '微交互工艺', group: '实用UI', minHeight: 820 },
   { id: 'physics', code: '12', title: '2D 物理弹簧示波器 & 曲线竞速', subtitle: '可甩飞弹簧球 · 实时位移波形与 4 曲线对比', category: '物理曲线', group: '物理与流体', minHeight: 820 },
   { id: 'fluid', code: '13', title: '实时流体烟雾 & 东方水墨画板', subtitle: 'Stable Fluids 网格平流 · 宣纸水墨 / 霓虹', category: '流体模拟', group: '物理与流体', minHeight: 780 },
@@ -110,9 +110,9 @@ const ALL_SPECIMENS: SpecimenMeta[] = [
   { id: 'textlab', code: '45', title: '电影级动态排版与文字解码台', subtitle: '自定义输入文字 · 矩阵解码 / 3D 滚筒 / 聚光灯显影', category: '动态排版', group: '实用UI', minHeight: 740 },
   { id: 'morphblob', code: '46', title: '有机呼吸形变 SVG 液态雕塑', subtitle: 'Catmull-Rom 闭合样条果冻凹陷 + 一键复制 SVG', category: '矢量艺术', group: '艺术与生成', minHeight: 760 },
   { id: 'pricing', code: '47', title: '数字滚动 SaaS 智能定价表', subtitle: '月付/年付滑动切换 + 席位滑条数字丝滑插值滚动', category: '实用产品 UI', group: '实用UI', minHeight: 760 },
-  { id: 'timeline', code: '48', title: '多轨非线性视频剪辑时间轴', subtitle: '3 轨拖拽裁切片段 + 同步实时预览监看屏与电平表', category: '专业工具 UI', group: '实用UI', minHeight: 780 },
+  { id: 'timeline', code: '48', title: '多轨非线性视频剪辑时间轴', subtitle: '3 轨增删切移/拖拽磁性互换/撤销 + 实时合成监看屏', category: '专业工具 UI', group: '实用UI', minHeight: 960 },
   { id: 'maze', code: '49', title: '迷宫生成与 A* / BFS 寻路实验室', subtitle: '递归回溯迷宫 · 手绘障碍墙与 A* 启发寻路光波', category: '算法可视化', group: '物理与流体', minHeight: 780 },
-  { id: 'fireworks', code: '50', title: '终极庆典 · 物理重力烟花秀', subtitle: '菊花球 / 金色垂柳 / 星环 / 心形礼花与十连齐射', category: '压轴庆典', group: 'WebGL与光学', minHeight: 800 },
+  { id: 'fireworks', code: '50', title: '终极庆典 · 物理重力烟花秀', subtitle: '3–24寸尺玉口径 · 7种烟花/二次裂珠/三波16连齐射与海湾倒影', category: '压轴庆典', group: 'WebGL与光学', minHeight: 980 },
 ];
 
 const GROUPS: FilterGroup[] = ['全部', 'WebGL与光学', '物理与流体', '实用UI', '艺术与生成', '音频与硬件', '滚动与3D'];
@@ -464,7 +464,7 @@ export function App() {
               setCmdOpen(true);
             }}
             style={{ maxWidth: 210, overflow: 'hidden', textOverflow: 'ellipsis' }}
-            title="点击打开 30 标本快速目录"
+            title="点击打开 50 标本快速目录"
           >
             {activeItem.code} {activeItem.title}
           </button>
@@ -519,7 +519,7 @@ export function App() {
               key={item.id}
               id={item.id}
               title={`${item.code} ${item.title}`}
-              minHeight={item.minHeight ?? 760}
+              minHeight={item.id === 'story' ? 2880 : Math.max(960, item.minHeight ?? 960)}
               initialMounted={item.id === 'shaders'}
               onMountChange={handleMountChange}
             >
@@ -529,7 +529,7 @@ export function App() {
         )}
       </main>
 
-      <section className="gallery-atlas-bar" aria-label="全馆 30 标本分类切换目录">
+      <section className="gallery-atlas-bar" aria-label="全馆 50 标本分类切换目录">
         <div className="wrap">
           <div className="gallery-cat-row">
             <div>
@@ -613,14 +613,14 @@ export function App() {
               Scrolltide 终极交互动效实验室 · 50 标本终极典藏版
             </strong>
             <span style={{ marginLeft: 12 }}>
-              单展厅按需挂载 · 零后台显存堆积 · 任意处按 Ctrl+K 秒切标本
+              智能视口按需挂载 · 零后台显存堆积 · 任意处按 Ctrl+K 秒切标本
             </span>
           </div>
 
           <button
             type="button"
             className="dock-icon-btn"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => scrollToSection(0)}
           >
             <ArrowUp size={13} />
             返回顶部

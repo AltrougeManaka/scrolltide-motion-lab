@@ -1,40 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
+import { Columns2, Eye, Layers, RotateCcw, Sparkles } from 'lucide-react';
 import { scrollMetrics } from '../lib/useLenisScroll';
 import './VelocityMarquee.css';
 
-const CURTAIN_ITEMS = [
-  {
-    id: 'c1',
-    tag: 'MASK 01',
-    title: 'Optical Curtain Reveal',
-    desc: '通过 clip-path: inset() 与内部 1.1x -> 1.0x 缓动缩放联动，比简单 fade-in 更有镜头感。',
-    gradient: 'radial-gradient(circle at 28% 35%, rgba(255, 91, 55, 0.42), #0d1016 70%)',
-    accent: '#ff5b37',
-  },
-  {
-    id: 'c2',
-    tag: 'MASK 02',
-    title: 'Non-Uniform Stagger',
-    desc: '按照 0ms / 90ms / 160ms 非均匀错峰节奏依次展开，避免机械呆板的齐步入场。',
-    gradient: 'radial-gradient(circle at 72% 35%, rgba(56, 189, 248, 0.36), #0b1118 70%)',
-    accent: '#38bdf8',
-  },
-  {
-    id: 'c3',
-    tag: 'MASK 03',
-    title: 'Compositor Only',
-    desc: '全程只操作 clip-path 与 transform，零布局重排，滚动过程保持丝滑 60fps。',
-    gradient: 'radial-gradient(circle at 50% 65%, rgba(16, 185, 129, 0.34), #0a1211 70%)',
-    accent: '#10b981',
-  },
-];
+type StaggerMode = 'organic' | 'uniform';
 
 export function VelocityMarquee() {
   const trackARef = useRef<HTMLDivElement>(null);
   const trackBRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
+
   const [revealed, setRevealed] = useState(false);
+  const [staggerMode, setStaggerMode] = useState<StaggerMode>('organic');
+  const [splitPct, setSplitPct] = useState<number>(56);
+  const [draggingSplit, setDraggingSplit] = useState<boolean>(false);
+  const [lensPos, setLensPos] = useState<{ x: number; y: number; active: boolean }>({
+    x: 52,
+    y: 48,
+    active: false,
+  });
 
   // Scroll-velocity-reactive marquee loop
   useEffect(() => {
@@ -91,7 +76,7 @@ export function VelocityMarquee() {
           io.disconnect();
         }
       },
-      { threshold: 0.22 }
+      { threshold: 0.18 }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -99,8 +84,34 @@ export function VelocityMarquee() {
 
   const replayCurtain = () => {
     setRevealed(false);
-    window.setTimeout(() => setRevealed(true), 240);
+    window.setTimeout(() => setRevealed(true), 220);
   };
+
+  const toggleStaggerMode = () => {
+    setStaggerMode((prev) => (prev === 'organic' ? 'uniform' : 'organic'));
+    setRevealed(false);
+    window.setTimeout(() => setRevealed(true), 180);
+  };
+
+  const updateSplitFromPointer = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    setSplitPct(Math.max(8, Math.min(92, Math.round(pct))));
+  };
+
+  const handleLensMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+    setLensPos({
+      x: Math.max(4, Math.min(96, x)),
+      y: Math.max(6, Math.min(94, y)),
+      active: true,
+    });
+  };
+
+  const delays = staggerMode === 'organic' ? ['0ms', '110ms', '220ms'] : ['0ms', '0ms', '0ms'];
+  const barDelays = staggerMode === 'organic' ? [0, 95, 195] : [0, 0, 0];
 
   return (
     <section id="kinetic" className="marquee-section">
@@ -113,7 +124,8 @@ export function VelocityMarquee() {
             </h2>
           </div>
           <p className="specimen-desc">
-            快速上下滚动页面试试看：双排排版带会实时捕获 Lenis 滚动速度，加速冲刺并产生细微的光学斜切，停滚后按阻尼平滑回落。
+            上半区：快速上下滚动页面，双排排版带会实时捕获 Lenis 滚速加速冲刺并产生光学斜切；下半区：3 个可动手把玩的 CSS{' '}
+            <code>clip-path</code> 光学遮罩演示台。
           </p>
         </div>
       </div>
@@ -152,58 +164,261 @@ export function VelocityMarquee() {
 
       <div className="wrap" ref={galleryRef}>
         <div className="curtain-head">
-          <span className="mono" style={{ fontSize: 11, color: 'var(--ink-secondary)' }}>
-            光学幕布揭示 · CLIP-PATH INSET CURTAIN (0ms / 90ms / 160ms 非均匀错峰)
-          </span>
-          <button type="button" className="dock-icon-btn" onClick={replayCurtain}>
-            <RotateCcw size={13} />
-            重播幕布动画
-          </button>
+          <div className="curtain-head-copy">
+            <span className="mono curtain-head-kicker">
+              CSS CLIP-PATH 光学遮罩交互实验室 · 移动鼠标 / 拖拽直接体验
+            </span>
+            <span className="curtain-head-sub">
+              电影级网页不用生硬的淡入淡出，而是用 <code>clip-path</code> 像拉开相机快门幕布一样裁切显影。
+            </span>
+          </div>
+
+          <div className="curtain-head-actions">
+            <button
+              type="button"
+              className={`dock-icon-btn ${staggerMode === 'organic' ? 'curtain-mode-active' : ''}`}
+              onClick={toggleStaggerMode}
+              title="切换电影非均匀错峰与机械齐步入场对比"
+            >
+              <Layers size={13} />
+              节奏：{staggerMode === 'organic' ? '电影错峰 (0/110/220ms)' : '机械齐步 (0/0/0ms)'}
+            </button>
+
+            <button type="button" className="dock-icon-btn" onClick={replayCurtain}>
+              <RotateCcw size={13} />
+              重播三卡入场
+            </button>
+          </div>
         </div>
 
         <div className="curtain-grid">
-          {CURTAIN_ITEMS.map((item, idx) => {
-            const delay = idx === 0 ? '0ms' : idx === 1 ? '90ms' : '160ms';
-            return (
-              <article key={item.id} className={`curtain-card ${revealed ? 'revealed' : ''}`}>
-                <div className="curtain-viewport" style={{ transitionDelay: delay }}>
-                  <div
-                    className="curtain-artwork"
-                    style={{ background: item.gradient, transitionDelay: delay }}
-                  >
-                    <svg viewBox="0 0 260 160" width="84%" height="84%" aria-hidden="true">
-                      <rect
-                        x="18"
-                        y="18"
-                        width="224"
-                        height="124"
-                        rx="10"
+          {/* Card 1: Interactive Before/After Curtain Split using clip-path: inset() */}
+          <article className={`curtain-card ${revealed ? 'revealed' : ''}`}>
+            <div className="curtain-viewport" style={{ transitionDelay: delays[0] }}>
+              <div
+                className="curtain-artwork curtain-split-stage"
+                style={{ transitionDelay: delays[0] }}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  setDraggingSplit(true);
+                  updateSplitFromPointer(e);
+                }}
+                onPointerMove={(e) => {
+                  if (draggingSplit || e.pointerType === 'mouse') {
+                    updateSplitFromPointer(e);
+                  }
+                }}
+                onPointerUp={(e) => {
+                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                    e.currentTarget.releasePointerCapture(e.pointerId);
+                  }
+                  setDraggingSplit(false);
+                }}
+              >
+                {/* Bottom Layer: Cold Blueprint Wireframe */}
+                <div className="curtain-layer-wire">
+                  <svg viewBox="0 0 320 200" className="curtain-svg-fill" aria-hidden="true">
+                    <defs>
+                      <pattern id="vm-wire-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.14)" strokeWidth="0.8" />
+                      </pattern>
+                    </defs>
+                    <rect width="320" height="200" fill="url(#vm-wire-grid)" />
+                    <circle cx="160" cy="96" r="54" fill="none" stroke="rgba(148,163,184,0.45)" strokeDasharray="4 4" strokeWidth="1.2" />
+                    <polygon points="160,36 218,136 102,136" fill="none" stroke="rgba(148,163,184,0.55)" strokeWidth="1.2" />
+                    <line x1="60" y1="96" x2="260" y2="96" stroke="rgba(148,163,184,0.25)" strokeDasharray="3 4" />
+                    <text x="16" y="24" fill="rgba(148,163,184,0.75)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                      WIREFRAME · 线框蓝图
+                    </text>
+                  </svg>
+                </div>
+
+                {/* Top Layer: Luminous Finished Render clipped by inset() */}
+                <div
+                  className="curtain-layer-rendered"
+                  style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+                >
+                  <svg viewBox="0 0 320 200" className="curtain-svg-fill" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="vm-sun-glow" cx="50%" cy="48%" r="55%">
+                        <stop offset="0%" stopColor="rgba(255, 118, 72, 0.72)" />
+                        <stop offset="50%" stopColor="rgba(255, 91, 55, 0.22)" />
+                        <stop offset="100%" stopColor="rgba(10, 12, 18, 0)" />
+                      </radialGradient>
+                      <linearGradient id="vm-prism-grad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#ff5b37" />
+                        <stop offset="55%" stopColor="#f59e0b" />
+                        <stop offset="100%" stopColor="#fef08a" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="320" height="200" fill="url(#vm-sun-glow)" />
+                    <circle cx="160" cy="96" r="54" fill="rgba(255,91,55,0.14)" stroke="#ff7648" strokeWidth="1.8" />
+                    <polygon
+                      points="160,36 218,136 102,136"
+                      fill="url(#vm-prism-grad)"
+                      fillOpacity="0.28"
+                      stroke="url(#vm-prism-grad)"
+                      strokeWidth="2"
+                    />
+                    <circle cx="160" cy="96" r="10" fill="#fff7ed" />
+                    <text x="16" y="24" fill="#ffd7b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                      FINAL RENDER · 光学成品
+                    </text>
+                  </svg>
+                </div>
+
+                {/* Glowing curtain divider handle */}
+                <div className="curtain-split-line" style={{ left: `${splitPct}%` }}>
+                  <span className="curtain-split-knob">
+                    <Columns2 size={12} />
+                  </span>
+                </div>
+
+                <span className="curtain-stage-pill mono">
+                  clip-path: inset(0 {100 - splitPct}% 0 0)
+                </span>
+              </div>
+            </div>
+            <div className="curtain-body">
+              <div className="curtain-body-tag mono">01 · 幕布裁切对比</div>
+              <h3>左右滑开幕布 · Curtain Wipe</h3>
+              <p>
+                鼠标在画面上左右移动或拖拽：实时用 <code>clip-path: inset()</code> 拉开线框与光影成品的光学幕布，点“重播”还能看镜头推进显影。
+              </p>
+            </div>
+          </article>
+
+          {/* Card 2: Interactive Stagger Rhythm Visualizer */}
+          <article className={`curtain-card ${revealed ? 'revealed' : ''}`}>
+            <div className="curtain-viewport" style={{ transitionDelay: delays[1] }}>
+              <div
+                className="curtain-artwork curtain-stagger-stage"
+                style={{ transitionDelay: delays[1] }}
+                onClick={replayCurtain}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    replayCurtain();
+                  }
+                }}
+                title="点击重播三条光栅的错峰入场节奏"
+              >
+                <div className="curtain-stagger-bars">
+                  {[
+                    { label: 'LAYER A', color: '#38bdf8', width: '92%' },
+                    { label: 'LAYER B', color: '#818cf8', width: '78%' },
+                    { label: 'LAYER C', color: '#10b981', width: '86%' },
+                  ].map((bar, i) => (
+                    <div key={bar.label} className="curtain-stagger-row">
+                      <div className="curtain-stagger-meta mono">
+                        <span>{bar.label}</span>
+                        <span style={{ color: bar.color }}>+{barDelays[i]}ms</span>
+                      </div>
+                      <div className="curtain-stagger-track">
+                        <div
+                          className={`curtain-stagger-fill ${revealed ? 'open' : ''}`}
+                          style={{
+                            width: bar.width,
+                            background: `linear-gradient(90deg, ${bar.color}, rgba(255,255,255,0.85))`,
+                            transitionDelay: `${barDelays[i]}ms`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <span className="curtain-stage-pill mono">
+                  <Sparkles size={11} />
+                  {staggerMode === 'organic' ? '非均匀错峰 · 点击重播' : '机械齐步 · 点击切换对比'}
+                </span>
+              </div>
+            </div>
+            <div className="curtain-body">
+              <div className="curtain-body-tag mono">02 · 错峰入场节拍</div>
+              <h3>非均匀错峰节奏 · Stagger Timing</h3>
+              <p>
+                点击画面或右上角切换按钮：直观对比“机械同时弹出”与“0 / 95 / 195ms 电影感错峰依次拉开”的呼吸节奏差异。
+              </p>
+            </div>
+          </article>
+
+          {/* Card 3: Interactive Optical Aperture Spotlight using clip-path: circle() */}
+          <article className={`curtain-card ${revealed ? 'revealed' : ''}`}>
+            <div className="curtain-viewport" style={{ transitionDelay: delays[2] }}>
+              <div
+                className="curtain-artwork curtain-lens-stage"
+                style={{ transitionDelay: delays[2] }}
+                onPointerMove={handleLensMove}
+                onPointerLeave={() => setLensPos((p) => ({ ...p, active: false }))}
+              >
+                {/* Unlit dark film cover */}
+                <div className="curtain-lens-cover">
+                  <span className="mono curtain-lens-hint">
+                    <Eye size={13} />
+                    移动鼠标开启光学透视孔径
+                  </span>
+                </div>
+
+                {/* Revealed vibrant spectral grid clipped by circle() */}
+                <div
+                  className={`curtain-lens-reveal ${lensPos.active ? 'tracking' : 'idle'}`}
+                  style={
+                    lensPos.active
+                      ? { clipPath: `circle(68px at ${lensPos.x.toFixed(1)}% ${lensPos.y.toFixed(1)}%)` }
+                      : undefined
+                  }
+                >
+                  <svg viewBox="0 0 320 200" className="curtain-svg-fill" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="vm-spec-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#042f2e" />
+                        <stop offset="50%" stopColor="#0c4a6e" />
+                        <stop offset="100%" stopColor="#3b0764" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="320" height="200" fill="url(#vm-spec-bg)" />
+                    {[28, 56, 84, 112, 140, 168].map((y, idx) => (
+                      <path
+                        key={y}
+                        d={`M 0 ${y} Q 80 ${y - 24 + idx * 5}, 160 ${y} T 320 ${y}`}
                         fill="none"
-                        stroke="rgba(255,255,255,0.16)"
-                        strokeDasharray="4 5"
+                        stroke={idx % 2 === 0 ? '#34d399' : '#38bdf8'}
+                        strokeWidth="1.8"
+                        strokeOpacity="0.82"
                       />
-                      <circle cx="130" cy="80" r="42" fill="none" stroke={item.accent} strokeWidth="1.6" />
-                      <circle cx="130" cy="80" r="16" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
-                      <text
-                        x="130"
-                        y="84"
-                        textAnchor="middle"
-                        fill="#f4f5f7"
-                        fontSize="11"
-                        fontFamily="JetBrains Mono, monospace"
-                      >
-                        {item.tag}
-                      </text>
-                    </svg>
-                  </div>
+                    ))}
+                    <circle cx="160" cy="100" r="38" fill="none" stroke="#fde047" strokeWidth="1.4" strokeDasharray="3 3" />
+                    <text x="160" y="104" textAnchor="middle" fill="#ecfdf5" fontSize="11" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+                      GPU 120FPS · 0 REFLOW
+                    </text>
+                  </svg>
                 </div>
-                <div className="curtain-body">
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </div>
-              </article>
-            );
-          })}
+
+                {lensPos.active && (
+                  <div
+                    className="curtain-lens-ring"
+                    style={{ left: `${lensPos.x}%`, top: `${lensPos.y}%` }}
+                    aria-hidden="true"
+                  />
+                )}
+
+                <span className="curtain-stage-pill mono">
+                  {lensPos.active
+                    ? `circle(68px at ${Math.round(lensPos.x)}% ${Math.round(lensPos.y)}%)`
+                    : 'clip-path: circle() · 纯 GPU 合成层'}
+                </span>
+              </div>
+            </div>
+            <div className="curtain-body">
+              <div className="curtain-body-tag mono">03 · 圆形孔径探照</div>
+              <h3>光学孔径透视镜 · Radial Aperture</h3>
+              <p>
+                鼠标滑过即可用 <code>clip-path: circle()</code> 实时切开表层暗幕透视底层光谱波纹，全程只走 GPU 合成层，零布局重排。
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

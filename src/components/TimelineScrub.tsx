@@ -1,16 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import {
+  ArrowLeftRight,
   AudioWaveform,
+  Copy,
   Film,
   Pause,
   Play,
+  Plus,
   Repeat,
   RotateCcw,
   Scissors,
   SkipBack,
   Sparkles,
+  Trash2,
+  Undo2,
   Volume2,
+  X,
 } from 'lucide-react';
 import './TimelineScrub.css';
 
@@ -19,11 +25,14 @@ type ClipVisualKind =
   | 'nebula'
   | 'grid'
   | 'prism'
+  | 'eclipse'
   | 'glitch'
   | 'anamorphic'
   | 'reticle'
+  | 'vignette'
   | 'subpulse'
-  | 'syntharp';
+  | 'syntharp'
+  | 'crystal';
 
 type ClipTheme = 'vermilion' | 'cyan' | 'emerald' | 'amber' | 'ice';
 type DragMode = 'move' | 'trim-left' | 'trim-right';
@@ -39,6 +48,15 @@ interface TimelineClip {
   end: number;
 }
 
+interface ClipPreset {
+  track: TrackId;
+  title: string;
+  shortLabel: string;
+  kind: ClipVisualKind;
+  theme: ClipTheme;
+  defaultDuration: number;
+}
+
 interface ActiveDragState {
   clipId: string;
   track: TrackId;
@@ -49,6 +67,8 @@ interface ActiveDragState {
   origEnd: number;
   minBound: number;
   maxBound: number;
+  snapshotBeforeDrag: TimelineClip[];
+  didMutate: boolean;
 }
 
 interface ActiveLayerSnapshot {
@@ -59,7 +79,7 @@ interface ActiveLayerSnapshot {
 }
 
 const TOTAL_DURATION = 10;
-const MIN_CLIP_DURATION = 0.6;
+const MIN_CLIP_DURATION = 0.55;
 const RULER_TICKS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 const TRACK_DEFS: ReadonlyArray<{
@@ -73,10 +93,33 @@ const TRACK_DEFS: ReadonlyArray<{
   { id: 'a1', code: 'A1', name: 'A1 声效律动轨', sub: 'AUDIO REACTIVE' },
 ];
 
+const CLIP_LIBRARY: ReadonlyArray<ClipPreset> = [
+  // V1 Video Presets
+  { track: 'v1', title: '星云折射 · Nebula', shortLabel: '星云折射', kind: 'nebula', theme: 'vermilion', defaultDuration: 2.4 },
+  { track: 'v1', title: '深空网格 · Cyber Grid', shortLabel: '深空网格', kind: 'grid', theme: 'cyan', defaultDuration: 2.4 },
+  { track: 'v1', title: '极光光柱 · Prism Beam', shortLabel: '极光光柱', kind: 'prism', theme: 'emerald', defaultDuration: 2.4 },
+  { track: 'v1', title: '赛博日蚀 · Solar Eclipse', shortLabel: '赛博日蚀', kind: 'eclipse', theme: 'amber', defaultDuration: 2.4 },
+  // FX Effect Presets
+  { track: 'fx', title: '色散故障 · RGB Glitch', shortLabel: 'RGB 色散', kind: 'glitch', theme: 'amber', defaultDuration: 2.2 },
+  { track: 'fx', title: '宽幅光晕 · Anamorphic', shortLabel: '宽幅光晕', kind: 'anamorphic', theme: 'ice', defaultDuration: 2.2 },
+  { track: 'fx', title: '激光扫描 · HUD Reticle', shortLabel: '激光扫描', kind: 'reticle', theme: 'cyan', defaultDuration: 2.0 },
+  { track: 'fx', title: '胶片暗角 · Film Grain', shortLabel: '胶片暗角', kind: 'vignette', theme: 'vermilion', defaultDuration: 2.2 },
+  // A1 Audio Presets
+  { track: 'a1', title: '脉冲底鼓 · Sub Pulse', shortLabel: '脉冲底鼓', kind: 'subpulse', theme: 'emerald', defaultDuration: 2.8 },
+  { track: 'a1', title: '星尘琶音 · Synth Arp', shortLabel: '星尘琶音', kind: 'syntharp', theme: 'cyan', defaultDuration: 2.8 },
+  { track: 'a1', title: '晶体钟声 · Crystal Bell', shortLabel: '晶体钟声', kind: 'crystal', theme: 'ice', defaultDuration: 2.5 },
+];
+
 const WAVEFORM_BARS: ReadonlyArray<number> = [
   0.35, 0.72, 0.54, 0.92, 0.64, 0.42, 0.86, 0.98, 0.58, 0.44, 0.76, 0.9, 0.52,
   0.38, 0.82, 0.95, 0.62, 0.48, 0.84, 0.68, 0.4, 0.74, 0.88, 0.5,
 ];
+
+let clipUidCounter = 100;
+function nextClipId(prefix: string): string {
+  clipUidCounter += 1;
+  return `${prefix}-${clipUidCounter}`;
+}
 
 function createDefaultClips(): TimelineClip[] {
   return [
@@ -88,7 +131,7 @@ function createDefaultClips(): TimelineClip[] {
       kind: 'nebula',
       theme: 'vermilion',
       start: 0.0,
-      end: 3.4,
+      end: 3.2,
     },
     {
       id: 'v1-grid',
@@ -97,8 +140,8 @@ function createDefaultClips(): TimelineClip[] {
       shortLabel: '深空网格',
       kind: 'grid',
       theme: 'cyan',
-      start: 3.6,
-      end: 7.0,
+      start: 3.4,
+      end: 6.6,
     },
     {
       id: 'v1-prism',
@@ -107,7 +150,7 @@ function createDefaultClips(): TimelineClip[] {
       shortLabel: '极光光柱',
       kind: 'prism',
       theme: 'emerald',
-      start: 7.2,
+      start: 6.8,
       end: 9.8,
     },
     {
@@ -117,8 +160,8 @@ function createDefaultClips(): TimelineClip[] {
       shortLabel: 'RGB 色散',
       kind: 'glitch',
       theme: 'amber',
-      start: 1.6,
-      end: 4.4,
+      start: 1.4,
+      end: 4.2,
     },
     {
       id: 'fx-cinema',
@@ -127,8 +170,8 @@ function createDefaultClips(): TimelineClip[] {
       shortLabel: '宽幅光晕',
       kind: 'anamorphic',
       theme: 'ice',
-      start: 4.8,
-      end: 7.7,
+      start: 4.6,
+      end: 7.4,
     },
     {
       id: 'fx-reticle',
@@ -137,8 +180,8 @@ function createDefaultClips(): TimelineClip[] {
       shortLabel: '激光扫描',
       kind: 'reticle',
       theme: 'cyan',
-      start: 7.9,
-      end: 9.7,
+      start: 7.7,
+      end: 9.6,
     },
     {
       id: 'a1-pulse',
@@ -147,8 +190,8 @@ function createDefaultClips(): TimelineClip[] {
       shortLabel: '脉冲底鼓',
       kind: 'subpulse',
       theme: 'emerald',
-      start: 0.4,
-      end: 4.8,
+      start: 0.3,
+      end: 4.5,
     },
     {
       id: 'a1-arp',
@@ -157,8 +200,8 @@ function createDefaultClips(): TimelineClip[] {
       shortLabel: '星尘琶音',
       kind: 'syntharp',
       theme: 'cyan',
-      start: 5.1,
-      end: 9.5,
+      start: 4.9,
+      end: 9.4,
     },
   ];
 }
@@ -190,6 +233,132 @@ function clipEnvelope(t: number, start: number, end: number): number {
   return Math.min(fadeIn, fadeOut);
 }
 
+function getTrackBounds(
+  clips: ReadonlyArray<TimelineClip>,
+  track: TrackId,
+  clipId: string,
+  clipStart: number,
+  clipEnd: number,
+): { minBound: number; maxBound: number; prevClip: TimelineClip | null; nextClip: TimelineClip | null } {
+  const siblings = clips
+    .filter((c) => c.track === track && c.id !== clipId)
+    .sort((a, b) => a.start - b.start);
+
+  let minBound = 0;
+  let maxBound = TOTAL_DURATION;
+  let prevClip: TimelineClip | null = null;
+  let nextClip: TimelineClip | null = null;
+
+  for (let i = 0; i < siblings.length; i += 1) {
+    const s = siblings[i];
+    if (s.end <= clipStart + 0.01) {
+      if (s.end >= minBound) {
+        minBound = s.end;
+        prevClip = s;
+      }
+    } else if (s.start >= clipEnd - 0.01) {
+      if (s.start < maxBound) {
+        maxBound = s.start;
+        nextClip = s;
+      }
+    }
+  }
+  return { minBound, maxBound, prevClip, nextClip };
+}
+
+/**
+ * Cleanly swaps two adjacent clips on the same track without overlap or out-of-bounds overflow.
+ */
+function swapAdjacentClips(
+  allClips: ReadonlyArray<TimelineClip>,
+  track: TrackId,
+  idA: string,
+  idB: string,
+): TimelineClip[] {
+  const ordered = allClips
+    .filter((c) => c.track === track)
+    .sort((a, b) => a.start - b.start);
+
+  const idxA = ordered.findIndex((c) => c.id === idA);
+  const idxB = ordered.findIndex((c) => c.id === idB);
+  if (idxA === -1 || idxB === -1 || Math.abs(idxA - idxB) !== 1) return [...allClips];
+
+  const leftIdx = Math.min(idxA, idxB);
+  const rightIdx = leftIdx + 1;
+  const leftClip = ordered[leftIdx];
+  const rightClip = ordered[rightIdx];
+
+  const leftLimit = leftIdx > 0 ? ordered[leftIdx - 1].end : 0;
+  const rightLimit = rightIdx + 1 < ordered.length ? ordered[rightIdx + 1].start : TOTAL_DURATION;
+
+  const durLeft = leftClip.end - leftClip.start;
+  const durRight = rightClip.end - rightClip.start;
+  const avail = Math.max(0, rightLimit - leftLimit);
+  const origGap = Math.max(0, rightClip.start - leftClip.end);
+  const gap = Math.min(origGap, Math.max(0, avail - durLeft - durRight));
+
+  const blockStart = clamp(
+    leftClip.start,
+    leftLimit,
+    Math.max(leftLimit, rightLimit - durLeft - durRight - gap),
+  );
+
+  // After swap: rightClip moves to blockStart, leftClip moves immediately after it
+  const newRightStart = roundTime(blockStart);
+  const newRightEnd = roundTime(Math.min(rightLimit, newRightStart + durRight));
+  const newLeftStart = roundTime(Math.min(rightLimit - MIN_CLIP_DURATION, newRightEnd + gap));
+  const newLeftEnd = roundTime(Math.min(rightLimit, newLeftStart + durLeft));
+
+  return allClips.map((c) => {
+    if (c.id === rightClip.id) return { ...c, start: newRightStart, end: newRightEnd };
+    if (c.id === leftClip.id) return { ...c, start: newLeftStart, end: newLeftEnd };
+    return c;
+  });
+}
+
+/**
+ * Finds the best available open slot on a track: prefers playhead cursor, then largest gap.
+ */
+function findOpenSlot(
+  allClips: ReadonlyArray<TimelineClip>,
+  track: TrackId,
+  preferredTime: number,
+  desiredDuration: number,
+): { start: number; end: number } | null {
+  const ordered = allClips
+    .filter((c) => c.track === track)
+    .sort((a, b) => a.start - b.start);
+
+  const gaps: Array<{ start: number; end: number }> = [];
+  let cursor = 0;
+  for (let i = 0; i < ordered.length; i += 1) {
+    if (ordered[i].start - cursor >= MIN_CLIP_DURATION) {
+      gaps.push({ start: cursor, end: ordered[i].start });
+    }
+    cursor = Math.max(cursor, ordered[i].end);
+  }
+  if (TOTAL_DURATION - cursor >= MIN_CLIP_DURATION) {
+    gaps.push({ start: cursor, end: TOTAL_DURATION });
+  }
+
+  if (gaps.length === 0) return null;
+
+  // Prefer gap containing preferredTime
+  const atCursor = gaps.find((g) => preferredTime >= g.start - 0.05 && preferredTime <= g.end + 0.05);
+  if (atCursor) {
+    const gapLen = atCursor.end - atCursor.start;
+    const dur = Math.min(desiredDuration, gapLen);
+    const start = clamp(preferredTime, atCursor.start, atCursor.end - dur);
+    return { start: roundTime(start), end: roundTime(start + dur) };
+  }
+
+  // Otherwise pick the largest open gap
+  gaps.sort((a, b) => b.end - b.start - (a.end - a.start));
+  const best = gaps[0];
+  const dur = Math.min(desiredDuration, best.end - best.start);
+  return { start: roundTime(best.start), end: roundTime(best.start + dur) };
+}
+
 function getActiveClipsAt(clips: ReadonlyArray<TimelineClip>, t: number): {
   v1: TimelineClip | null;
   fx: TimelineClip | null;
@@ -219,7 +388,6 @@ function renderPreviewMonitor(
 ): { vuLeft: number; vuRight: number } {
   const active = getActiveClipsAt(clips, t);
 
-  // Audio energy drives subtle monitor pulse & stereo VU meters
   let audioEnergy = 0;
   let vuLeft = 0.05;
   let vuRight = 0.05;
@@ -234,6 +402,11 @@ function renderPreviewMonitor(
       audioEnergy = clamp((kick * 0.78 + groove) * envA, 0, 1);
       vuLeft = clamp(0.14 + audioEnergy * 0.84, 0.06, 0.98);
       vuRight = clamp(0.12 + audioEnergy * 0.78 + Math.sin(localA * 14) * 0.06, 0.06, 0.96);
+    } else if (active.a1.kind === 'crystal') {
+      const bell = Math.pow(Math.max(0, 1 - ((localA * 1.4) % 1)), 1.6);
+      audioEnergy = clamp((bell * 0.75 + 0.2) * envA, 0, 1);
+      vuLeft = clamp(0.16 + audioEnergy * 0.78, 0.06, 0.95);
+      vuRight = clamp(0.16 + audioEnergy * 0.82, 0.06, 0.96);
     } else {
       const shimmer = 0.42 + 0.34 * Math.sin(localA * 7.2) * Math.cos(localA * 3.1);
       const ping = 0.22 * Math.pow(Math.abs(Math.sin(localA * 4.5)), 3);
@@ -243,12 +416,10 @@ function renderPreviewMonitor(
     }
   }
 
-  // Clear stage
   ctx.save();
   ctx.fillStyle = '#050608';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle camera bass scale pump when audio pulse is active
   if (audioEnergy > 0.02) {
     const pump = 1 + audioEnergy * 0.018;
     ctx.translate(w * 0.5, h * 0.5);
@@ -258,7 +429,6 @@ function renderPreviewMonitor(
 
   // 1. V1 Base Video Track
   if (!active.v1) {
-    // Authentic broadcast black / no-signal calibration grid
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.lineWidth = 1;
     const step = 32;
@@ -284,7 +454,7 @@ function renderPreviewMonitor(
     ctx.fillStyle = 'rgba(152, 160, 174, 0.55)';
     ctx.font = '600 11px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('NO V1 SIGNAL · 黑场间隙', w * 0.5, h * 0.5 + 34);
+    ctx.fillText('NO V1 SIGNAL · 黑场间隙（可从下方素材库添加画面）', w * 0.5, h * 0.5 + 34);
   } else {
     const vClip = active.v1;
     const localT = t - vClip.start;
@@ -293,7 +463,6 @@ function renderPreviewMonitor(
     ctx.globalAlpha = alpha;
 
     if (vClip.kind === 'nebula') {
-      // Flowing vermilion-amber volumetric gradient + rotating orbital rings
       const cx = w * (0.46 + Math.sin(localT * 0.85) * 0.1);
       const cy = h * (0.48 + Math.cos(localT * 0.7) * 0.08);
       const g1 = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * 0.72);
@@ -304,24 +473,18 @@ function renderPreviewMonitor(
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, w, h);
 
-      // Rotating nested elliptical halo rings
       ctx.save();
       ctx.translate(w * 0.5, h * 0.5);
       for (let i = 0; i < 4; i += 1) {
         ctx.save();
         ctx.rotate(localT * (0.35 + i * 0.14) * (i % 2 === 0 ? 1 : -1));
-        ctx.strokeStyle =
-          i === 0
-            ? 'rgba(255, 145, 108, 0.65)'
-            : `rgba(245, 158, 11, ${0.42 - i * 0.07})`;
+        ctx.strokeStyle = i === 0 ? 'rgba(255, 145, 108, 0.65)' : `rgba(245, 158, 11, ${0.42 - i * 0.07})`;
         ctx.lineWidth = i === 0 ? 2 : 1.2;
         ctx.beginPath();
         ctx.ellipse(0, 0, 56 + i * 28, 22 + i * 15, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
-
-      // Luminous core sphere
       const coreGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, 34 + audioEnergy * 10);
       coreGrad.addColorStop(0, '#fff7ed');
       coreGrad.addColorStop(0.4, 'rgba(255, 91, 55, 0.85)');
@@ -331,20 +494,7 @@ function renderPreviewMonitor(
       ctx.arc(0, 0, 34 + audioEnergy * 10, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
-
-      // Floating ember particles
-      for (let i = 0; i < 22; i += 1) {
-        const seed = i * 1.73;
-        const px = ((seed * 97 + localT * (28 + (i % 5) * 9)) % (w + 40)) - 20;
-        const py = h * (0.2 + ((Math.sin(seed + localT * 1.1) + 1) * 0.3));
-        const r = 1.2 + (i % 3) * 0.8;
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 178, 125, 0.72)' : 'rgba(255, 91, 55, 0.6)';
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
     } else if (vClip.kind === 'grid') {
-      // 3D receding architectural cyan cyber grid + rotating wireframe octahedron
       const horizonY = h * 0.48;
       const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
       skyGrad.addColorStop(0, '#040914');
@@ -354,7 +504,6 @@ function renderPreviewMonitor(
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Glowing horizon line
       const hGlow = ctx.createLinearGradient(0, horizonY - 26, 0, horizonY + 26);
       hGlow.addColorStop(0, 'rgba(56, 189, 248, 0)');
       hGlow.addColorStop(0.5, 'rgba(56, 189, 248, 0.42)');
@@ -362,7 +511,6 @@ function renderPreviewMonitor(
       ctx.fillStyle = hGlow;
       ctx.fillRect(0, horizonY - 26, w, 52);
 
-      // Perspective ground lines
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.36)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -379,7 +527,6 @@ function renderPreviewMonitor(
       }
       ctx.stroke();
 
-      // Rotating 3D wireframe octahedron above horizon
       const cx = w * 0.5;
       const cy = horizonY - 46 + Math.sin(localT * 2.2) * 8;
       const rad = 38 + audioEnergy * 8;
@@ -406,7 +553,6 @@ function renderPreviewMonitor(
       }
       ctx.stroke();
     } else if (vClip.kind === 'prism') {
-      // Sweeping emerald-teal volumetric light beams + crystalline diamond
       const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 8, w * 0.5, h * 0.5, w * 0.7);
       bg.addColorStop(0, 'rgba(16, 185, 129, 0.34)');
       bg.addColorStop(0.55, 'rgba(14, 116, 144, 0.15)');
@@ -414,7 +560,6 @@ function renderPreviewMonitor(
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Sweeping diagonal prism shafts
       for (let i = 0; i < 5; i += 1) {
         const sweepX = w * (0.15 + i * 0.18 + Math.sin(localT * 1.1 + i) * 0.08);
         const beamGrad = ctx.createLinearGradient(sweepX - 50, 0, sweepX + 70, h);
@@ -431,7 +576,6 @@ function renderPreviewMonitor(
         ctx.fill();
       }
 
-      // Central crystal prism diamond
       ctx.save();
       ctx.translate(w * 0.5, h * 0.5);
       ctx.rotate(Math.sin(localT * 1.3) * 0.18);
@@ -447,13 +591,38 @@ function renderPreviewMonitor(
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+      ctx.restore();
+    } else if (vClip.kind === 'eclipse') {
+      // Solar Eclipse corona + radial golden rays
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const corona = ctx.createRadialGradient(cx, cy, 42, cx, cy, 155 + audioEnergy * 24);
+      corona.addColorStop(0, 'rgba(255, 240, 195, 0.92)');
+      corona.addColorStop(0.28, 'rgba(245, 158, 11, 0.45)');
+      corona.addColorStop(0.62, 'rgba(255, 91, 55, 0.14)');
+      corona.addColorStop(1, 'rgba(5, 6, 8, 0)');
+      ctx.fillStyle = corona;
+      ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(localT * 0.35);
+      for (let i = 0; i < 16; i += 1) {
+        const a = (i / 16) * Math.PI * 2;
+        const len = 85 + Math.sin(localT * 2.8 + i * 1.3) * 26 + audioEnergy * 22;
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.24)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 44, Math.sin(a) * 44);
+        ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#050608';
       ctx.beginPath();
-      ctx.moveTo(0, -sz);
-      ctx.lineTo(0, sz);
-      ctx.moveTo(-sz * 0.72, 0);
-      ctx.lineTo(sz * 0.72, 0);
+      ctx.arc(0, 0, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(254, 240, 138, 0.95)';
+      ctx.lineWidth = 2;
       ctx.stroke();
       ctx.restore();
     }
@@ -469,11 +638,8 @@ function renderPreviewMonitor(
     ctx.globalAlpha = fxAlpha;
 
     if (fxClip.kind === 'glitch') {
-      // Chromatic RGB split horizontal interference slices + scanlines
       ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-      for (let y = 0; y < h; y += 4) {
-        ctx.fillRect(0, y, w, 1.5);
-      }
+      for (let y = 0; y < h; y += 4) ctx.fillRect(0, y, w, 1.5);
       for (let i = 0; i < 7; i += 1) {
         const phase = Math.sin(localFx * 19 + i * 3.7);
         if (Math.abs(phase) > 0.35) {
@@ -486,19 +652,16 @@ function renderPreviewMonitor(
           ctx.fillRect(Math.max(0, w * 0.28 - shift), sy + 2, w * 0.6, sh * 0.8);
         }
       }
-
       ctx.fillStyle = 'rgba(252, 211, 77, 0.88)';
       ctx.font = '600 10.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
       ctx.fillText('FX // RGB CHROMATIC GLITCH', 14, 24);
     } else if (fxClip.kind === 'anamorphic') {
-      // Cinema 2.39:1 animated letterbox bars + golden horizontal lens flare
       const barH = h * 0.135 * fxAlpha;
       ctx.fillStyle = '#030406';
       ctx.fillRect(0, 0, w, barH);
       ctx.fillRect(0, h - barH, w, barH);
 
-      // Sweeping anamorphic horizontal flare streak
       const flareY = h * 0.5 + Math.sin(localFx * 1.2) * 14;
       const flareGrad = ctx.createLinearGradient(0, flareY, w, flareY);
       flareGrad.addColorStop(0, 'rgba(245, 158, 11, 0)');
@@ -509,20 +672,11 @@ function renderPreviewMonitor(
       ctx.fillStyle = flareGrad;
       ctx.fillRect(0, flareY - 2, w, 4);
 
-      const bloom = ctx.createRadialGradient(w * 0.5, flareY, 2, w * 0.5, flareY, 85);
-      bloom.addColorStop(0, 'rgba(255, 245, 210, 0.42)');
-      bloom.addColorStop(1, 'rgba(245, 158, 11, 0)');
-      ctx.fillStyle = bloom;
-      ctx.beginPath();
-      ctx.arc(w * 0.5, flareY, 85, 0, Math.PI * 2);
-      ctx.fill();
-
       ctx.fillStyle = 'rgba(226, 232, 240, 0.78)';
       ctx.font = '600 10.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
       ctx.fillText('FX // 2.39:1 ANAMORPHIC FLARE', 14, barH + 18);
     } else if (fxClip.kind === 'reticle') {
-      // Sweeping laser scanline + precision rotating HUD reticle
       const scanX = ((localFx * 0.55) % 1) * w;
       const scanGrad = ctx.createLinearGradient(scanX - 54, 0, scanX + 4, 0);
       scanGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
@@ -538,28 +692,9 @@ function renderPreviewMonitor(
       ctx.beginPath();
       ctx.arc(0, 0, 54, localFx * 1.4, localFx * 1.4 + Math.PI * 1.25);
       ctx.stroke();
-
       ctx.strokeStyle = 'rgba(255, 91, 55, 0.72)';
       ctx.beginPath();
       ctx.arc(0, 0, 68, -localFx * 0.9, -localFx * 0.9 + Math.PI * 0.7);
-      ctx.stroke();
-
-      // Corner bracket ticks
-      const b = 22;
-      ctx.strokeStyle = 'rgba(244, 245, 247, 0.75)';
-      ctx.beginPath();
-      ctx.moveTo(-b, -8);
-      ctx.lineTo(-b, -b);
-      ctx.lineTo(-8, -b);
-      ctx.moveTo(b, -8);
-      ctx.lineTo(b, -b);
-      ctx.lineTo(8, -b);
-      ctx.moveTo(-b, 8);
-      ctx.lineTo(-b, b);
-      ctx.lineTo(-8, b);
-      ctx.moveTo(b, 8);
-      ctx.lineTo(b, b);
-      ctx.lineTo(8, b);
       ctx.stroke();
       ctx.restore();
 
@@ -567,6 +702,22 @@ function renderPreviewMonitor(
       ctx.font = '600 10.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
       ctx.fillText(`FX // LASER SCAN X:${Math.round(scanX)}`, 14, 24);
+    } else if (fxClip.kind === 'vignette') {
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, h * 0.2, w * 0.5, h * 0.5, w * 0.62);
+      vig.addColorStop(0, 'rgba(255, 214, 150, 0.06)');
+      vig.addColorStop(0.65, 'rgba(20, 12, 8, 0.35)');
+      vig.addColorStop(1, 'rgba(4, 4, 6, 0.82)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle vertical film scratch + warm grain flicker
+      const scratchX = ((Math.sin(localFx * 17.3) * 0.5 + 0.5) * w) | 0;
+      ctx.fillStyle = 'rgba(255, 232, 198, 0.14)';
+      ctx.fillRect(scratchX, 0, 1.2, h);
+      ctx.fillStyle = 'rgba(255, 178, 125, 0.86)';
+      ctx.font = '600 10.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('FX // 35MM FILM GRAIN & VIGNETTE', 14, 24);
     }
     ctx.restore();
   }
@@ -580,27 +731,32 @@ function renderPreviewMonitor(
     ctx.globalAlpha = aAlpha;
 
     if (aClip.kind === 'subpulse') {
-      // Symmetrical studio frequency equalizer bars across lower edge
       const barCount = 36;
       const spanW = Math.min(w * 0.62, 420);
       const startX = (w - spanW) * 0.5;
       const barW = spanW / barCount - 3;
       const baseY = h - 18;
-
       for (let i = 0; i < barCount; i += 1) {
         const distFromCenter = Math.abs((i - (barCount - 1) * 0.5) / (barCount * 0.5));
         const wave = 0.5 + 0.5 * Math.sin(localA * 9.5 + i * 0.55);
-        const barH = (8 + (1 - distFromCenter * 0.65) * (16 + audioEnergy * 42) * wave);
-        ctx.fillStyle =
-          i % 3 === 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(56, 189, 248, 0.68)';
+        const barH = 8 + (1 - distFromCenter * 0.65) * (16 + audioEnergy * 42) * wave;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(56, 189, 248, 0.68)';
         ctx.fillRect(startX + i * (barW + 3), baseY - barH, Math.max(2, barW), barH);
       }
+    } else if (aClip.kind === 'crystal') {
+      const phase = (localA * 1.4) % 1;
+      for (let ring = 0; ring < 3; ring += 1) {
+        const p = (phase + ring * 0.33) % 1;
+        ctx.strokeStyle = `rgba(186, 230, 253, ${((1 - p) * 0.65).toFixed(2)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, 22 + p * 110, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     } else {
-      // Dual harmonic oscilloscope ribbons
       const baseY = h - 38;
       for (let layer = 0; layer < 2; layer += 1) {
-        ctx.strokeStyle =
-          layer === 0 ? 'rgba(56, 189, 248, 0.82)' : 'rgba(16, 185, 129, 0.62)';
+        ctx.strokeStyle = layer === 0 ? 'rgba(56, 189, 248, 0.82)' : 'rgba(16, 185, 129, 0.62)';
         ctx.lineWidth = layer === 0 ? 2 : 1.3;
         ctx.beginPath();
         const steps = 64;
@@ -622,7 +778,6 @@ function renderPreviewMonitor(
     ctx.restore();
   }
 
-  // Subtle safe-area corner guides
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
   ctx.lineWidth = 1;
   const pad = 12;
@@ -658,6 +813,9 @@ export function TimelineScrub() {
   const resumeLoopRef = useRef<() => void>(() => {});
 
   const [clips, setClips] = useState<TimelineClip[]>(() => createDefaultClips());
+  const [history, setHistory] = useState<TimelineClip[][]>([]);
+  const [selectedClipId, setSelectedClipId] = useState<string | null>('v1-grid');
+  const [statusMsg, setStatusMsg] = useState<string>('');
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [loopEnabled, setLoopEnabled] = useState<boolean>(true);
   const [draggingClipId, setDraggingClipId] = useState<string | null>(null);
@@ -673,6 +831,7 @@ export function TimelineScrub() {
   });
 
   const clipsRef = useRef<TimelineClip[]>(clips);
+  const selectedIdRef = useRef<string | null>(selectedClipId);
   const playheadRef = useRef<number>(2.2);
   const isPlayingRef = useRef<boolean>(isPlaying);
   const loopRef = useRef<boolean>(loopEnabled);
@@ -681,27 +840,37 @@ export function TimelineScrub() {
   const dragRef = useRef<ActiveDragState | null>(null);
   const lastIdsKeyRef = useRef<string>(activeLayers.idsKey);
   const canvasSizeRef = useRef<{ w: number; h: number }>({ w: 800, h: 280 });
+  const statusTimerRef = useRef<number | null>(null);
 
   clipsRef.current = clips;
+  selectedIdRef.current = selectedClipId;
   isPlayingRef.current = isPlaying;
   loopRef.current = loopEnabled;
 
+  const flashStatus = useCallback((msg: string) => {
+    setStatusMsg(msg);
+    if (statusTimerRef.current !== null) window.clearTimeout(statusTimerRef.current);
+    statusTimerRef.current = window.setTimeout(() => {
+      setStatusMsg('');
+      statusTimerRef.current = null;
+    }, 2400);
+  }, []);
+
+  const commitClips = useCallback((nextClips: TimelineClip[], snapshot?: TimelineClip[]) => {
+    const prevSnapshot = snapshot ?? clipsRef.current;
+    setHistory((h) => [...h.slice(-24), prevSnapshot]);
+    clipsRef.current = nextClips;
+    setClips(nextClips);
+  }, []);
+
   const paintAtTime = useCallback((t: number) => {
     const pct = `${(clamp(t, 0, TOTAL_DURATION) / TOTAL_DURATION) * 100}%`;
-    if (playheadLineRef.current) {
-      playheadLineRef.current.style.left = pct;
-    }
-    if (playheadHandleRef.current) {
-      playheadHandleRef.current.style.left = pct;
-    }
+    if (playheadLineRef.current) playheadLineRef.current.style.left = pct;
+    if (playheadHandleRef.current) playheadHandleRef.current.style.left = pct;
 
     const tc = formatTimecode(t);
-    if (transportTcRef.current) {
-      transportTcRef.current.textContent = tc;
-    }
-    if (monitorTcRef.current) {
-      monitorTcRef.current.textContent = `${tc} / 00:10.00`;
-    }
+    if (transportTcRef.current) transportTcRef.current.textContent = tc;
+    if (monitorTcRef.current) monitorTcRef.current.textContent = `${tc} / 00:10.00`;
 
     const active = getActiveClipsAt(clipsRef.current, t);
     const idsKey = [active.v1?.id, active.fx?.id, active.a1?.id].filter(Boolean).join('|');
@@ -723,13 +892,133 @@ export function TimelineScrub() {
     const { w, h } = canvasSizeRef.current;
     const { vuLeft, vuRight } = renderPreviewMonitor(ctx, w, h, t, clipsRef.current);
 
-    if (vuLeftRef.current) {
-      vuLeftRef.current.style.transform = `scaleY(${vuLeft.toFixed(3)})`;
-    }
-    if (vuRightRef.current) {
-      vuRightRef.current.style.transform = `scaleY(${vuRight.toFixed(3)})`;
-    }
+    if (vuLeftRef.current) vuLeftRef.current.style.transform = `scaleY(${vuLeft.toFixed(3)})`;
+    if (vuRightRef.current) vuRightRef.current.style.transform = `scaleY(${vuRight.toFixed(3)})`;
   }, []);
+
+  // Clip Editing Actions: Add / Delete / Split / Duplicate / Swap / Undo
+  const handleAddPreset = useCallback(
+    (preset: ClipPreset) => {
+      const slot = findOpenSlot(clipsRef.current, preset.track, playheadRef.current, preset.defaultDuration);
+      if (!slot) {
+        flashStatus(`${preset.track.toUpperCase()} 轨道已满，先删减或缩短一个片段再添加`);
+        return;
+      }
+      const newClip: TimelineClip = {
+        id: nextClipId(preset.track),
+        track: preset.track,
+        title: preset.title,
+        shortLabel: preset.shortLabel,
+        kind: preset.kind,
+        theme: preset.theme,
+        start: slot.start,
+        end: slot.end,
+      };
+      commitClips([...clipsRef.current, newClip]);
+      setSelectedClipId(newClip.id);
+      flashStatus(`已添加「${preset.shortLabel}」到 ${slot.start.toFixed(2)}s`);
+    },
+    [commitClips, flashStatus],
+  );
+
+  const handleDeleteClip = useCallback(
+    (targetId?: string | null) => {
+      const id = targetId ?? selectedIdRef.current;
+      if (!id) return;
+      const victim = clipsRef.current.find((c) => c.id === id);
+      if (!victim) return;
+      const next = clipsRef.current.filter((c) => c.id !== id);
+      commitClips(next);
+      if (selectedIdRef.current === id) setSelectedClipId(null);
+      flashStatus(`已删除片段「${victim.shortLabel}」`);
+    },
+    [commitClips, flashStatus],
+  );
+
+  const handleSplitAtPlayhead = useCallback(() => {
+    const t = roundTime(playheadRef.current);
+    const list = clipsRef.current;
+    // Prefer selected clip if playhead is inside it, else pick topmost clip under playhead
+    let target = list.find(
+      (c) => c.id === selectedIdRef.current && t - c.start >= 0.45 && c.end - t >= 0.45,
+    );
+    if (!target) {
+      const order: TrackId[] = ['v1', 'fx', 'a1'];
+      for (const tr of order) {
+        const hit = list.find((c) => c.track === tr && t - c.start >= 0.45 && c.end - t >= 0.45);
+        if (hit) {
+          target = hit;
+          break;
+        }
+      }
+    }
+    if (!target) {
+      flashStatus('请先将红线播放头拖到某片段中间再按剪刀分割');
+      return;
+    }
+
+    const leftPart: TimelineClip = { ...target, end: t };
+    const rightPart: TimelineClip = {
+      ...target,
+      id: nextClipId(target.track),
+      start: t,
+    };
+    const next = list.flatMap((c) => (c.id === target!.id ? [leftPart, rightPart] : [c]));
+    commitClips(next);
+    setSelectedClipId(rightPart.id);
+    flashStatus(`已在 ${t.toFixed(2)}s 将「${target.shortLabel}」一刀分成两段`);
+  }, [commitClips, flashStatus]);
+
+  const handleDuplicateSelected = useCallback(() => {
+    const sel = clipsRef.current.find((c) => c.id === selectedIdRef.current);
+    if (!sel) return;
+    const dur = Math.max(MIN_CLIP_DURATION, sel.end - sel.start);
+    const slot = findOpenSlot(clipsRef.current, sel.track, sel.end + 0.1, dur);
+    if (!slot) {
+      flashStatus(`${sel.track.toUpperCase()} 轨道空隙不足，无法复制`);
+      return;
+    }
+    const copy: TimelineClip = {
+      ...sel,
+      id: nextClipId(sel.track),
+      start: slot.start,
+      end: slot.end,
+    };
+    commitClips([...clipsRef.current, copy]);
+    setSelectedClipId(copy.id);
+    flashStatus(`已复制「${sel.shortLabel}」到 ${slot.start.toFixed(2)}s`);
+  }, [commitClips, flashStatus]);
+
+  const handleSwapSelected = useCallback(
+    (dir: -1 | 1) => {
+      const sel = clipsRef.current.find((c) => c.id === selectedIdRef.current);
+      if (!sel) return;
+      const ordered = clipsRef.current
+        .filter((c) => c.track === sel.track)
+        .sort((a, b) => a.start - b.start);
+      const idx = ordered.findIndex((c) => c.id === sel.id);
+      const neighbor = ordered[idx + dir];
+      if (!neighbor) {
+        flashStatus(dir < 0 ? '已经是该轨最左侧片段啦' : '已经是该轨最右侧片段啦');
+        return;
+      }
+      const next = swapAdjacentClips(clipsRef.current, sel.track, sel.id, neighbor.id);
+      commitClips(next);
+      flashStatus(`已将「${sel.shortLabel}」与「${neighbor.shortLabel}」互换位置`);
+    },
+    [commitClips, flashStatus],
+  );
+
+  const handleUndo = useCallback(() => {
+    setHistory((prev) => {
+      if (prev.length === 0) return prev;
+      const last = prev[prev.length - 1];
+      clipsRef.current = last;
+      setClips(last);
+      flashStatus('已撤销上一步时间轴编辑');
+      return prev.slice(0, -1);
+    });
+  }, [flashStatus]);
 
   // Size HiDPI canvas responsively
   useEffect(() => {
@@ -745,21 +1034,16 @@ export function TimelineScrub() {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       canvasSizeRef.current = { w, h };
       paintAtTime(playheadRef.current);
     };
 
     syncCanvasSize();
-
     if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(syncCanvasSize);
     ro.observe(viewport);
-    return () => {
-      ro.disconnect();
-    };
+    return () => ro.disconnect();
   }, [paintAtTime]);
 
   // IntersectionObserver auto-pause + playback rAF loop
@@ -774,7 +1058,6 @@ export function TimelineScrub() {
         lastTs = 0;
         return;
       }
-
       if (lastTs === 0) lastTs = ts;
       const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
       lastTs = ts;
@@ -793,7 +1076,6 @@ export function TimelineScrub() {
           return;
         }
       }
-
       playheadRef.current = nextTime;
       paintAtTime(nextTime);
       rafId = window.requestAnimationFrame(tick);
@@ -805,7 +1087,6 @@ export function TimelineScrub() {
         rafId = window.requestAnimationFrame(tick);
       }
     };
-
     resumeLoopRef.current = startIfReady;
 
     const stopLoop = () => {
@@ -845,50 +1126,53 @@ export function TimelineScrub() {
     };
   }, [isPlaying, paintAtTime]);
 
-  // Repaint immediately when clips are dragged, trimmed, or reset
   useEffect(() => {
     paintAtTime(playheadRef.current);
   }, [clips, paintAtTime]);
 
-  // Spacebar play/pause when timeline is actively in viewport center
+  // Keyboard shortcuts when timeline is in viewport center: Space, S (split), Delete/Backspace, Ctrl+Z
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code !== 'Space' || e.repeat) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
-          target.tagName === 'BUTTON' ||
-          target.tagName === 'A' ||
           target.isContentEditable)
       ) {
         return;
       }
-
       const section = sectionRef.current;
       if (!section || !inViewRef.current) return;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
       const isFocusedInSection =
-        section.contains(document.activeElement) ||
-        (rect.top < vh * 0.65 && rect.bottom > vh * 0.35);
+        section.contains(document.activeElement) || (rect.top < vh * 0.65 && rect.bottom > vh * 0.35);
       if (!isFocusedInSection) return;
 
-      e.preventDefault();
-      if (!isPlayingRef.current && playheadRef.current >= TOTAL_DURATION - 0.02) {
-        playheadRef.current = 0;
-        paintAtTime(0);
+      if (e.code === 'Space' && !e.repeat && target?.tagName !== 'BUTTON') {
+        e.preventDefault();
+        if (!isPlayingRef.current && playheadRef.current >= TOTAL_DURATION - 0.02) {
+          playheadRef.current = 0;
+          paintAtTime(0);
+        }
+        setIsPlaying((prev) => !prev);
+      } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedIdRef.current) {
+        e.preventDefault();
+        handleDeleteClip(selectedIdRef.current);
+      } else if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey && !e.repeat) {
+        e.preventDefault();
+        handleSplitAtPlayhead();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        handleUndo();
       }
-      setIsPlaying((prev) => !prev);
     };
 
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [paintAtTime]);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [paintAtTime, handleDeleteClip, handleSplitAtPlayhead, handleUndo]);
 
   const timeFromClientX = (clientX: number): number => {
     const col = lanesColRef.current;
@@ -898,7 +1182,6 @@ export function TimelineScrub() {
     return roundTime(ratio * TOTAL_DURATION);
   };
 
-  // Playhead ruler / handle scrubbing
   const handleScrubPointerDown = (e: ReactPointerEvent<HTMLElement>) => {
     e.preventDefault();
     e.stopPropagation();
@@ -925,7 +1208,7 @@ export function TimelineScrub() {
     resumeLoopRef.current();
   };
 
-  // Clip drag & left/right trim via setPointerCapture
+  // Clip drag (with live magnetic drag-to-swap!) & trim via setPointerCapture
   const startClipInteraction = (
     e: ReactPointerEvent<HTMLElement>,
     clip: TimelineClip,
@@ -934,22 +1217,15 @@ export function TimelineScrub() {
     e.preventDefault();
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
+    setSelectedClipId(clip.id);
 
-    const siblings = clipsRef.current
-      .filter((c) => c.track === clip.track && c.id !== clip.id)
-      .sort((a, b) => a.start - b.start);
-
-    let minBound = 0;
-    let maxBound = TOTAL_DURATION;
-    for (let i = 0; i < siblings.length; i += 1) {
-      const s = siblings[i];
-      if (s.end <= clip.start + 0.001) {
-        minBound = Math.max(minBound, s.end);
-      }
-      if (s.start >= clip.end - 0.001) {
-        maxBound = Math.min(maxBound, s.start);
-      }
-    }
+    const { minBound, maxBound } = getTrackBounds(
+      clipsRef.current,
+      clip.track,
+      clip.id,
+      clip.start,
+      clip.end,
+    );
 
     dragRef.current = {
       clipId: clip.id,
@@ -961,6 +1237,8 @@ export function TimelineScrub() {
       origEnd: clip.end,
       minBound,
       maxBound,
+      snapshotBeforeDrag: clipsRef.current,
+      didMutate: false,
     };
     setDraggingClipId(clip.id);
   };
@@ -975,45 +1253,104 @@ export function TimelineScrub() {
     const deltaSec = ((e.clientX - drag.startClientX) / width) * TOTAL_DURATION;
     const origDur = drag.origEnd - drag.origStart;
 
+    if (drag.mode === 'move') {
+      const rawStart = drag.origStart + deltaSec;
+      const rawCenter = rawStart + origDur * 0.5;
+      const currentClip = clipsRef.current.find((c) => c.id === drag.clipId);
+      if (!currentClip) return;
+
+      const { minBound, maxBound, prevClip, nextClip } = getTrackBounds(
+        clipsRef.current,
+        drag.track,
+        drag.clipId,
+        currentClip.start,
+        currentClip.end,
+      );
+
+      // Magnetic drag-to-swap when dragged center crosses an adjacent sibling's midpoint!
+      if (nextClip && rawCenter > (nextClip.start + nextClip.end) * 0.5) {
+        const swapped = swapAdjacentClips(clipsRef.current, drag.track, drag.clipId, nextClip.id);
+        const updatedSelf = swapped.find((c) => c.id === drag.clipId);
+        if (updatedSelf) {
+          clipsRef.current = swapped;
+          setClips(swapped);
+          const nextBounds = getTrackBounds(
+            swapped,
+            drag.track,
+            drag.clipId,
+            updatedSelf.start,
+            updatedSelf.end,
+          );
+          drag.origStart = updatedSelf.start;
+          drag.origEnd = updatedSelf.end;
+          drag.startClientX = e.clientX;
+          drag.minBound = nextBounds.minBound;
+          drag.maxBound = nextBounds.maxBound;
+          drag.didMutate = true;
+          flashStatus(`⇄ 已与「${nextClip.shortLabel}」互换位置`);
+          return;
+        }
+      } else if (prevClip && rawCenter < (prevClip.start + prevClip.end) * 0.5) {
+        const swapped = swapAdjacentClips(clipsRef.current, drag.track, drag.clipId, prevClip.id);
+        const updatedSelf = swapped.find((c) => c.id === drag.clipId);
+        if (updatedSelf) {
+          clipsRef.current = swapped;
+          setClips(swapped);
+          const nextBounds = getTrackBounds(
+            swapped,
+            drag.track,
+            drag.clipId,
+            updatedSelf.start,
+            updatedSelf.end,
+          );
+          drag.origStart = updatedSelf.start;
+          drag.origEnd = updatedSelf.end;
+          drag.startClientX = e.clientX;
+          drag.minBound = nextBounds.minBound;
+          drag.maxBound = nextBounds.maxBound;
+          drag.didMutate = true;
+          flashStatus(`⇄ 已与「${prevClip.shortLabel}」互换位置`);
+          return;
+        }
+      }
+
+      let nextStart = clamp(rawStart, minBound, Math.max(minBound, maxBound - origDur));
+      if (Math.abs(nextStart - playheadRef.current) < 0.12) {
+        nextStart = clamp(playheadRef.current, minBound, Math.max(minBound, maxBound - origDur));
+      } else if (Math.abs(nextStart + origDur - playheadRef.current) < 0.12) {
+        nextStart = clamp(playheadRef.current - origDur, minBound, Math.max(minBound, maxBound - origDur));
+      }
+      nextStart = roundTime(nextStart);
+      const nextEnd = roundTime(nextStart + origDur);
+      if (nextStart !== currentClip.start || nextEnd !== currentClip.end) {
+        drag.didMutate = true;
+        setClips((prev) =>
+          prev.map((c) => (c.id === drag.clipId ? { ...c, start: nextStart, end: nextEnd } : c)),
+        );
+      }
+      return;
+    }
+
     let nextStart = drag.origStart;
     let nextEnd = drag.origEnd;
 
-    if (drag.mode === 'move') {
-      nextStart = clamp(drag.origStart + deltaSec, drag.minBound, drag.maxBound - origDur);
-      // Gentle magnetic snap to playhead when within 0.12s
-      if (Math.abs(nextStart - playheadRef.current) < 0.12) {
-        nextStart = clamp(playheadRef.current, drag.minBound, drag.maxBound - origDur);
-      } else if (Math.abs(nextStart + origDur - playheadRef.current) < 0.12) {
-        nextStart = clamp(playheadRef.current - origDur, drag.minBound, drag.maxBound - origDur);
-      }
-      nextStart = roundTime(nextStart);
-      nextEnd = roundTime(nextStart + origDur);
-    } else if (drag.mode === 'trim-left') {
-      nextStart = clamp(
-        drag.origStart + deltaSec,
-        drag.minBound,
-        drag.origEnd - MIN_CLIP_DURATION,
-      );
+    if (drag.mode === 'trim-left') {
+      nextStart = clamp(drag.origStart + deltaSec, drag.minBound, drag.origEnd - MIN_CLIP_DURATION);
       if (Math.abs(nextStart - playheadRef.current) < 0.12) {
         nextStart = clamp(playheadRef.current, drag.minBound, drag.origEnd - MIN_CLIP_DURATION);
       }
       nextStart = roundTime(nextStart);
     } else {
-      nextEnd = clamp(
-        drag.origEnd + deltaSec,
-        drag.origStart + MIN_CLIP_DURATION,
-        drag.maxBound,
-      );
+      nextEnd = clamp(drag.origEnd + deltaSec, drag.origStart + MIN_CLIP_DURATION, drag.maxBound);
       if (Math.abs(nextEnd - playheadRef.current) < 0.12) {
         nextEnd = clamp(playheadRef.current, drag.origStart + MIN_CLIP_DURATION, drag.maxBound);
       }
       nextEnd = roundTime(nextEnd);
     }
 
+    drag.didMutate = true;
     setClips((prev) =>
-      prev.map((c) =>
-        c.id === drag.clipId ? { ...c, start: nextStart, end: nextEnd } : c,
-      ),
+      prev.map((c) => (c.id === drag.clipId ? { ...c, start: nextStart, end: nextEnd } : c)),
     );
   };
 
@@ -1022,6 +1359,9 @@ export function TimelineScrub() {
     if (!drag || drag.pointerId !== e.pointerId) return;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    if (drag.didMutate) {
+      setHistory((h) => [...h.slice(-24), drag.snapshotBeforeDrag]);
     }
     dragRef.current = null;
     setDraggingClipId(null);
@@ -1042,13 +1382,15 @@ export function TimelineScrub() {
 
   const handleResetTracks = () => {
     const fresh = createDefaultClips();
-    clipsRef.current = fresh;
-    setClips(fresh);
+    commitClips(fresh);
+    setSelectedClipId('v1-grid');
     playheadRef.current = 0;
     paintAtTime(0);
+    flashStatus('已重置为默认三轨编排');
   };
 
   const activeIdSet = new Set(activeLayers.idsKey ? activeLayers.idsKey.split('|') : []);
+  const selectedClip = clips.find((c) => c.id === selectedClipId) ?? null;
 
   return (
     <section ref={sectionRef} id="timeline" className="timeline-section">
@@ -1063,7 +1405,7 @@ export function TimelineScrub() {
             </h2>
           </div>
           <p className="specimen-desc">
-            拖拽朱红播放头或按空格键实时合成三轨画面；直接水平拖动任意彩色片段改变入点，或拉伸片段左右裁切手柄实时重塑时长与叠加效果。
+            支持一键添加 V1/FX/A1 素材、剪刀分割、删除、复制与撤销；直接水平拖动片段越过相邻片段即可自动磁性互换位置，或拉伸左右手柄无级裁切时长。
           </p>
         </header>
 
@@ -1094,8 +1436,14 @@ export function TimelineScrub() {
               </div>
 
               <div className="nle-monitor-meta">
-                <Volume2 size={13} />
-                <span>PROGRAM MONITOR · 60 FPS</span>
+                {statusMsg ? (
+                  <span className="nle-status-toast">{statusMsg}</span>
+                ) : (
+                  <>
+                    <Volume2 size={13} />
+                    <span>PROGRAM MONITOR · 60 FPS</span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -1128,8 +1476,8 @@ export function TimelineScrub() {
             </div>
           </div>
 
-          {/* Transport Controls Bar */}
-          <div className="nle-transport-bar" role="toolbar" aria-label="时间轴播放控制栏">
+          {/* Transport + Clip Edit Actions Bar */}
+          <div className="nle-transport-bar" role="toolbar" aria-label="时间轴播放与剪辑控制栏">
             <div className="nle-transport-group">
               <button
                 type="button"
@@ -1141,9 +1489,8 @@ export function TimelineScrub() {
                 <span>播放 / 暂停</span>
               </button>
 
-              <button type="button" className="nle-btn" onClick={handleJumpStart}>
+              <button type="button" className="nle-btn" onClick={handleJumpStart} title="回到开头">
                 <SkipBack size={14} />
-                <span>回到开头</span>
               </button>
 
               <button
@@ -1153,12 +1500,78 @@ export function TimelineScrub() {
                 aria-pressed={loopEnabled}
               >
                 <Repeat size={14} />
-                <span>循环播放：{loopEnabled ? '开' : '关'}</span>
+                <span>循环：{loopEnabled ? '开' : '关'}</span>
               </button>
 
-              <button type="button" className="nle-btn" onClick={handleResetTracks}>
-                <RotateCcw size={14} />
-                <span>重置默认轨道</span>
+              <span className="nle-toolbar-sep" aria-hidden="true" />
+
+              <button
+                type="button"
+                className="nle-btn"
+                onClick={handleSplitAtPlayhead}
+                title="在红线播放头处一刀分割片段 (快捷键 S)"
+              >
+                <Scissors size={14} />
+                <span>分割 (S)</span>
+              </button>
+
+              <button
+                type="button"
+                className="nle-btn"
+                onClick={() => handleSwapSelected(-1)}
+                disabled={!selectedClip}
+                title="将选中片段与左侧相邻片段互换位置"
+              >
+                <ArrowLeftRight size={13} />
+                <span>← 左互换</span>
+              </button>
+
+              <button
+                type="button"
+                className="nle-btn"
+                onClick={() => handleSwapSelected(1)}
+                disabled={!selectedClip}
+                title="将选中片段与右侧相邻片段互换位置"
+              >
+                <span>右互换 →</span>
+              </button>
+
+              <button
+                type="button"
+                className="nle-btn"
+                onClick={handleDuplicateSelected}
+                disabled={!selectedClip}
+                title="在同轨空位复制当前选中片段"
+              >
+                <Copy size={13} />
+                <span>复制</span>
+              </button>
+
+              <button
+                type="button"
+                className="nle-btn danger"
+                onClick={() => handleDeleteClip()}
+                disabled={!selectedClip}
+                title="删除当前选中片段 (快捷键 Delete)"
+              >
+                <Trash2 size={13} />
+                <span>删除</span>
+              </button>
+
+              <button
+                type="button"
+                className="nle-btn"
+                onClick={handleUndo}
+                disabled={history.length === 0}
+                title="撤销上一步操作 (Ctrl+Z)"
+              >
+                <Undo2 size={13} />
+                <span>撤销</span>
+              </button>
+
+              <button type="button" className="nle-btn" onClick={handleResetTracks} title="恢复默认三轨编排">
+                <RotateCcw size={13} />
+                <span>重置</span>
               </button>
             </div>
 
@@ -1170,17 +1583,35 @@ export function TimelineScrub() {
                 <span className="nle-tc-sep">/</span>
                 <span className="nle-tc-total">00:10.00</span>
               </div>
+            </div>
+          </div>
 
-              <span className="nle-kbd-hint">
-                <kbd>Space</kbd>
-                <span>播放/暂停</span>
-              </span>
+          {/* Media Bin: One-click Add Clips to V1 / FX / A1 */}
+          <div className="nle-media-bin" aria-label="素材库一键添加到轨道">
+            <span className="nle-media-bin-label mono">素材库 + 添加</span>
+            <div className="nle-media-bin-groups">
+              {(['v1', 'fx', 'a1'] as TrackId[]).map((trackId) => (
+                <div key={trackId} className="nle-media-group">
+                  <span className={`nle-media-tag ${trackId}`}>{trackId.toUpperCase()}</span>
+                  {CLIP_LIBRARY.filter((p) => p.track === trackId).map((preset) => (
+                    <button
+                      key={preset.kind}
+                      type="button"
+                      className={`nle-add-chip theme-${preset.theme}`}
+                      onClick={() => handleAddPreset(preset)}
+                      title={`将「${preset.title}」添加到 ${trackId.toUpperCase()} 轨`}
+                    >
+                      <Plus size={11} />
+                      <span>{preset.shortLabel}</span>
+                    </button>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
 
           {/* 3-Track Timeline Sequencer */}
           <div className="nle-sequencer">
-            {/* Track Headers Column */}
             <div className="nle-headers-col">
               <div className="nle-ruler-corner">
                 <span>TIMECODE</span>
@@ -1197,7 +1628,6 @@ export function TimelineScrub() {
               ))}
             </div>
 
-            {/* Ruler + Track Lanes + Glowing Vermilion Playhead */}
             <div ref={lanesColRef} className="nle-lanes-col">
               <div
                 className="nle-ruler"
@@ -1237,7 +1667,10 @@ export function TimelineScrub() {
                   <div
                     key={track.id}
                     className="nle-track-lane"
-                    onPointerDown={handleScrubPointerDown}
+                    onPointerDown={(e) => {
+                      setSelectedClipId(null);
+                      handleScrubPointerDown(e);
+                    }}
                     onPointerMove={handleScrubPointerMove}
                     onPointerUp={handleScrubPointerUp}
                     onPointerCancel={handleScrubPointerUp}
@@ -1247,13 +1680,14 @@ export function TimelineScrub() {
                       const widthPct = ((clip.end - clip.start) / TOTAL_DURATION) * 100;
                       const dur = clip.end - clip.start;
                       const isDragging = draggingClipId === clip.id;
+                      const isSelected = selectedClipId === clip.id;
                       const isActiveUnder = activeIdSet.has(clip.id);
 
                       return (
                         <div
                           key={clip.id}
-                          className={`nle-clip theme-${clip.theme} ${
-                            isDragging ? 'dragging' : ''
+                          className={`nle-clip theme-${clip.theme} ${isDragging ? 'dragging' : ''} ${
+                            isSelected ? 'selected' : ''
                           } ${isActiveUnder ? 'under-playhead' : ''}`}
                           style={{
                             left: `${leftPct}%`,
@@ -1269,6 +1703,20 @@ export function TimelineScrub() {
                               {clip.start.toFixed(2)}s → {clip.end.toFixed(2)}s · {dur.toFixed(2)}s
                             </div>
                           )}
+
+                          <button
+                            type="button"
+                            className="nle-clip-del-btn"
+                            title={`删除「${clip.shortLabel}」`}
+                            aria-label={`删除 ${clip.shortLabel}`}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteClip(clip.id);
+                            }}
+                          >
+                            <X size={10} />
+                          </button>
 
                           <div
                             className="nle-trim-handle left"
@@ -1317,13 +1765,8 @@ export function TimelineScrub() {
                 );
               })}
 
-              {/* Glowing Vermilion Playhead Scrubber Overlay */}
               <div className="nle-playhead-overlay">
-                <div
-                  ref={playheadLineRef}
-                  className="nle-playhead-line"
-                  style={{ left: '22%' }}
-                />
+                <div ref={playheadLineRef} className="nle-playhead-line" style={{ left: '22%' }} />
                 <div
                   ref={playheadHandleRef}
                   className="nle-playhead-handle"
@@ -1343,9 +1786,13 @@ export function TimelineScrub() {
           <div className="nle-footer-strip">
             <span className="nle-footer-tip">
               <Scissors size={13} />
-              <span>拖拽彩色片段重排入点 · 拖拉左右边缘手柄无级裁切时长 · 自动吸附播放头</span>
+              <span>
+                {selectedClip
+                  ? `已选中「${selectedClip.shortLabel}」(${selectedClip.start.toFixed(2)}s–${selectedClip.end.toFixed(2)}s) · 拖过相邻片段可自动互换 · 按 S 分割 / Del 删除 / Ctrl+Z 撤销`
+                  : '点击任意片段选中 · 从上方素材库一键添加 · 拖过相邻片段可磁性互换位置'}
+              </span>
             </span>
-            <span>3-TRACK NLE COMPOSITOR · POINTER CAPTURE · AUTO-PAUSE</span>
+            <span>SPACE 播放 · S 分割 · DEL 删除 · CTRL+Z 撤销</span>
           </div>
         </div>
       </div>
