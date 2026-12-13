@@ -92,6 +92,66 @@ import ProChartLabCss from '../components/ProChartLab.css?raw';
 import OrbitalGlobeTsx from '../components/OrbitalGlobe.tsx?raw';
 import OrbitalGlobeCss from '../components/OrbitalGlobe.css?raw';
 
+import QuantumWaveTsx from '../components/QuantumWave.tsx?raw';
+import QuantumWaveCss from '../components/QuantumWave.css?raw';
+
+import FourierDrawTsx from '../components/FourierDraw.tsx?raw';
+import FourierDrawCss from '../components/FourierDraw.css?raw';
+
+import PendulumChaosTsx from '../components/PendulumChaos.tsx?raw';
+import PendulumChaosCss from '../components/PendulumChaos.css?raw';
+
+import OrigamiFoldTsx from '../components/OrigamiFold.tsx?raw';
+import OrigamiFoldCss from '../components/OrigamiFold.css?raw';
+
+import PlasmaLightningTsx from '../components/PlasmaLightning.tsx?raw';
+import PlasmaLightningCss from '../components/PlasmaLightning.css?raw';
+
+import MagneticFieldTsx from '../components/MagneticField.tsx?raw';
+import MagneticFieldCss from '../components/MagneticField.css?raw';
+
+import LiquidProgressTsx from '../components/LiquidProgress.tsx?raw';
+import LiquidProgressCss from '../components/LiquidProgress.css?raw';
+
+import RadialMenuTsx from '../components/RadialMenu.tsx?raw';
+import RadialMenuCss from '../components/RadialMenu.css?raw';
+
+import FractalTreeTsx from '../components/FractalTree.tsx?raw';
+import FractalTreeCss from '../components/FractalTree.css?raw';
+
+import PixelDitherTsx from '../components/PixelDither.tsx?raw';
+import PixelDitherCss from '../components/PixelDither.css?raw';
+
+import VoronoiGlassTsx from '../components/VoronoiGlass.tsx?raw';
+import VoronoiGlassCss from '../components/VoronoiGlass.css?raw';
+
+import StarConstellationTsx from '../components/StarConstellation.tsx?raw';
+import StarConstellationCss from '../components/StarConstellation.css?raw';
+
+import GravityOrbitsTsx from '../components/GravityOrbits.tsx?raw';
+import GravityOrbitsCss from '../components/GravityOrbits.css?raw';
+
+import WavePool2DTsx from '../components/WavePool2D.tsx?raw';
+import WavePool2DCss from '../components/WavePool2D.css?raw';
+
+import TextScrambleTsx from '../components/TextScramble.tsx?raw';
+import TextScrambleCss from '../components/TextScramble.css?raw';
+
+import MorphBlobHeroTsx from '../components/MorphBlobHero.tsx?raw';
+import MorphBlobHeroCss from '../components/MorphBlobHero.css?raw';
+
+import SmartPricingTsx from '../components/SmartPricing.tsx?raw';
+import SmartPricingCss from '../components/SmartPricing.css?raw';
+
+import TimelineScrubTsx from '../components/TimelineScrub.tsx?raw';
+import TimelineScrubCss from '../components/TimelineScrub.css?raw';
+
+import MazePathfinderTsx from '../components/MazePathfinder.tsx?raw';
+import MazePathfinderCss from '../components/MazePathfinder.css?raw';
+
+import FireworksShowTsx from '../components/FireworksShow.tsx?raw';
+import FireworksShowCss from '../components/FireworksShow.css?raw';
+
 export interface SpecimenSourceBundle {
   componentName: string;
   fileName: string;
@@ -365,6 +425,166 @@ export const SPECIMEN_SOURCES: Record<string, SpecimenSourceBundle> = {
     dependencies: ['react', 'lucide-react'],
     tsx: OrbitalGlobeTsx,
     css: OrbitalGlobeCss,
+  },
+  quantum: {
+    componentName: 'QuantumWave',
+    fileName: 'QuantumWave.tsx',
+    cssFileName: 'QuantumWave.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: QuantumWaveTsx,
+    css: QuantumWaveCss,
+  },
+  fourier: {
+    componentName: 'FourierDraw',
+    fileName: 'FourierDraw.tsx',
+    cssFileName: 'FourierDraw.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: FourierDrawTsx,
+    css: FourierDrawCss,
+  },
+  pendulum: {
+    componentName: 'PendulumChaos',
+    fileName: 'PendulumChaos.tsx',
+    cssFileName: 'PendulumChaos.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PendulumChaosTsx,
+    css: PendulumChaosCss,
+  },
+  origami: {
+    componentName: 'OrigamiFold',
+    fileName: 'OrigamiFold.tsx',
+    cssFileName: 'OrigamiFold.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: OrigamiFoldTsx,
+    css: OrigamiFoldCss,
+  },
+  lightning: {
+    componentName: 'PlasmaLightning',
+    fileName: 'PlasmaLightning.tsx',
+    cssFileName: 'PlasmaLightning.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PlasmaLightningTsx,
+    css: PlasmaLightningCss,
+  },
+  magnet: {
+    componentName: 'MagneticField',
+    fileName: 'MagneticField.tsx',
+    cssFileName: 'MagneticField.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: MagneticFieldTsx,
+    css: MagneticFieldCss,
+  },
+  liquidui: {
+    componentName: 'LiquidProgress',
+    fileName: 'LiquidProgress.tsx',
+    cssFileName: 'LiquidProgress.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: LiquidProgressTsx,
+    css: LiquidProgressCss,
+  },
+  radial: {
+    componentName: 'RadialMenu',
+    fileName: 'RadialMenu.tsx',
+    cssFileName: 'RadialMenu.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: RadialMenuTsx,
+    css: RadialMenuCss,
+  },
+  tree: {
+    componentName: 'FractalTree',
+    fileName: 'FractalTree.tsx',
+    cssFileName: 'FractalTree.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: FractalTreeTsx,
+    css: FractalTreeCss,
+  },
+  dither: {
+    componentName: 'PixelDither',
+    fileName: 'PixelDither.tsx',
+    cssFileName: 'PixelDither.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: PixelDitherTsx,
+    css: PixelDitherCss,
+  },
+  voronoi: {
+    componentName: 'VoronoiGlass',
+    fileName: 'VoronoiGlass.tsx',
+    cssFileName: 'VoronoiGlass.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: VoronoiGlassTsx,
+    css: VoronoiGlassCss,
+  },
+  constellation: {
+    componentName: 'StarConstellation',
+    fileName: 'StarConstellation.tsx',
+    cssFileName: 'StarConstellation.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: StarConstellationTsx,
+    css: StarConstellationCss,
+  },
+  orbits: {
+    componentName: 'GravityOrbits',
+    fileName: 'GravityOrbits.tsx',
+    cssFileName: 'GravityOrbits.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: GravityOrbitsTsx,
+    css: GravityOrbitsCss,
+  },
+  wavepool: {
+    componentName: 'WavePool2D',
+    fileName: 'WavePool2D.tsx',
+    cssFileName: 'WavePool2D.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: WavePool2DTsx,
+    css: WavePool2DCss,
+  },
+  textlab: {
+    componentName: 'TextScramble',
+    fileName: 'TextScramble.tsx',
+    cssFileName: 'TextScramble.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: TextScrambleTsx,
+    css: TextScrambleCss,
+  },
+  morphblob: {
+    componentName: 'MorphBlobHero',
+    fileName: 'MorphBlobHero.tsx',
+    cssFileName: 'MorphBlobHero.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: MorphBlobHeroTsx,
+    css: MorphBlobHeroCss,
+  },
+  pricing: {
+    componentName: 'SmartPricing',
+    fileName: 'SmartPricing.tsx',
+    cssFileName: 'SmartPricing.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: SmartPricingTsx,
+    css: SmartPricingCss,
+  },
+  timeline: {
+    componentName: 'TimelineScrub',
+    fileName: 'TimelineScrub.tsx',
+    cssFileName: 'TimelineScrub.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: TimelineScrubTsx,
+    css: TimelineScrubCss,
+  },
+  maze: {
+    componentName: 'MazePathfinder',
+    fileName: 'MazePathfinder.tsx',
+    cssFileName: 'MazePathfinder.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: MazePathfinderTsx,
+    css: MazePathfinderCss,
+  },
+  fireworks: {
+    componentName: 'FireworksShow',
+    fileName: 'FireworksShow.tsx',
+    cssFileName: 'FireworksShow.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: FireworksShowTsx,
+    css: FireworksShowCss,
   },
 };
 

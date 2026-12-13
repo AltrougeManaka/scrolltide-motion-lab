@@ -1,0 +1,785 @@
+.origami-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 132px);
+  background:
+    radial-gradient(circle at 14% 24%, rgba(255, 91, 55, 0.055), transparent 46%),
+    radial-gradient(circle at 86% 68%, rgba(245, 222, 185, 0.065), transparent 50%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.origami-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* =========================================================
+   WIDGET 1: MATTE OBSIDIAN HARDWARE · 3D SPLIT-FLAP BOARD
+   ========================================================= */
+
+.origami-hardware-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 2.6vw, 28px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background:
+    linear-gradient(175deg, #161920 0%, #0d0f14 55%, #090b0f 100%);
+  box-shadow:
+    0 30px 84px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.origami-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.origami-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.origami-status-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.origami-status-led.is-busy {
+  background: var(--accent-amber);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.9);
+}
+
+.origami-card-title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.origami-hardware-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.42);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+/* Recessed Solari Mechanical Housing */
+.splitflap-bezel {
+  position: relative;
+  padding: 16px 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #07080b 0%, #0b0d12 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 6px 18px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.splitflap-rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.35), #272b35 65%, #07080a 100%);
+  pointer-events: none;
+}
+
+.splitflap-rivet--tl { top: 7px; left: 8px; }
+.splitflap-rivet--tr { top: 7px; right: 8px; }
+.splitflap-rivet--bl { bottom: 7px; left: 8px; }
+.splitflap-rivet--br { bottom: 7px; right: 8px; }
+
+.splitflap-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-inline: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.splitflap-meta-strip strong {
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+
+.splitflap-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3px, 0.45vw, 6px);
+  perspective: 900px;
+}
+
+/* Single Mechanical Split-Flap Cell */
+.flap-cell {
+  --flap-h: clamp(54px, 6.2vw, 76px);
+  --flap-font: clamp(20px, 2.3vw, 31px);
+
+  position: relative;
+  height: var(--flap-h);
+  border-radius: 6px;
+  background: #0d1015;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  perspective: 360px;
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+/* Side hinge pins */
+.flap-cell::before,
+.flap-cell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 7px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #525866 0%, #1c1f27 100%);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.flap-cell::before {
+  left: -1px;
+  border-radius: 0 2px 2px 0;
+}
+
+.flap-cell::after {
+  right: -1px;
+  border-radius: 2px 0 0 2px;
+}
+
+.flap-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-half--top {
+  top: 0;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #242833 0%, #1a1d26 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.72);
+}
+
+.flap-half--bottom {
+  bottom: 0;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #161921 0%, #1f232d 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.flap-glyph {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--flap-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--flap-font);
+  font-weight: 700;
+  line-height: 1;
+  color: #f6f2e8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.flap-half--top .flap-glyph {
+  top: 0;
+}
+
+.flap-half--bottom .flap-glyph {
+  top: -100%;
+}
+
+/* Center mechanical split shadow line */
+.flap-hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: #050608;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* Animated Falling Top Leaf */
+.flap-leaf-top {
+  z-index: 5;
+  transform-origin: 50% 100%;
+  animation: splitflap-top-fold 72ms cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+
+.flap-leaf-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: splitflap-top-shade 72ms linear forwards;
+  pointer-events: none;
+}
+
+/* Animated Snapping Bottom Leaf */
+.flap-leaf-bottom {
+  z-index: 6;
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+  animation: splitflap-bottom-unfold 76ms cubic-bezier(0.22, 0.61, 0.36, 1) 70ms forwards;
+}
+
+.flap-leaf-bottom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(255, 255, 255, 0.12) 100%);
+  opacity: 0.75;
+  animation: splitflap-bottom-shade 76ms ease-out 70ms forwards;
+  pointer-events: none;
+}
+
+@keyframes splitflap-top-fold {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes splitflap-top-shade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes splitflap-bottom-unfold {
+  0% {
+    transform: rotateX(90deg);
+  }
+  84% {
+    transform: rotateX(-3deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes splitflap-bottom-shade {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Presets & Custom Input Row */
+.splitflap-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.splitflap-preset-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.splitflap-preset-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .splitflap-preset-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-medium);
+    background: rgba(255, 255, 255, 0.075);
+  }
+}
+
+.splitflap-preset-btn.is-active {
+  color: #fff6e8;
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.splitflap-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.splitflap-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(5, 6, 9, 0.8);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.splitflap-input::placeholder {
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.splitflap-input:focus {
+  border-color: rgba(255, 91, 55, 0.65);
+  background: rgba(10, 12, 18, 0.95);
+}
+
+.splitflap-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-vermilion);
+  color: #08090c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(255, 91, 55, 0.28);
+  transition:
+    transform 150ms var(--ease-out),
+    filter 160ms ease;
+}
+
+.splitflap-submit-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .splitflap-submit-btn:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.splitflap-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   WIDGET 2: WARM ARCHITECTURAL PAPER · 3D TRI-FOLD BROCHURE
+   ========================================================= */
+
+.origami-paper-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(20px, 2.6vw, 28px);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(232, 220, 200, 0.42);
+  background:
+    radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.65), transparent 55%),
+    linear-gradient(165deg, #f3ece0 0%, #e9dfd0 58%, #dfd3c0 100%);
+  color: #211d18;
+  box-shadow:
+    0 30px 84px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  overflow: hidden;
+}
+
+.origami-paper-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(33, 29, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 29, 24, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+}
+
+.origami-paper-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.origami-paper-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c6f5e;
+}
+
+.origami-paper-title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1c1915;
+}
+
+.origami-paper-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(33, 29, 24, 0.16);
+  background: rgba(255, 252, 246, 0.62);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #4f463b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Perspective Origami Stage */
+.trifold-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 296px;
+  padding: 16px 8px;
+  perspective: 1350px;
+  perspective-origin: 50% 48%;
+  user-select: none;
+}
+
+.trifold-shadow {
+  position: absolute;
+  bottom: 18px;
+  width: 68%;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(45, 34, 21, 0.24) 0%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.trifold-rig {
+  --panel-w: clamp(104px, 11.4vw, 138px);
+  --panel-h: clamp(204px, 21vw, 240px);
+
+  position: relative;
+  width: var(--panel-w);
+  height: var(--panel-h);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Center Panel (B) */
+.trifold-panel {
+  position: absolute;
+  top: 0;
+  width: var(--panel-w);
+  height: var(--panel-h);
+  transform-style: preserve-3d;
+}
+
+.trifold-panel--center {
+  left: 0;
+}
+
+/* Left Wing (A): hinged to center's left edge */
+.trifold-panel--left {
+  right: 100%;
+  transform-origin: right center;
+}
+
+/* Right Wing (C): hinged to center's right edge */
+.trifold-panel--right {
+  left: 100%;
+  transform-origin: left center;
+}
+
+.trifold-face {
+  position: absolute;
+  inset: 0;
+  padding: 13px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid rgba(56, 46, 35, 0.16);
+  background: linear-gradient(180deg, #fcf9f2 0%, #f5efe3 100%);
+  color: #1f1b16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.trifold-face--back {
+  transform: rotateY(180deg);
+}
+
+/* Warm embossed cover for Panel A back face */
+.trifold-face--cover {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 91, 55, 0.12), transparent 52%),
+    linear-gradient(165deg, #22201d 0%, #151412 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4eee3;
+}
+
+.trifold-face--colophon {
+  background: linear-gradient(170deg, #ebe2d2 0%, #dfd4c0 100%);
+  color: #4b4237;
+}
+
+/* Dynamic Crease Lighting Overlay */
+.trifold-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.trifold-panel--left .trifold-face--front::after,
+.trifold-panel--right .trifold-face--front::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  pointer-events: none;
+}
+
+.trifold-panel--left .trifold-face--front::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(48, 36, 22, 0.14), transparent);
+}
+
+.trifold-panel--right .trifold-face--front::after {
+  left: 0;
+  background: linear-gradient(90deg, rgba(48, 36, 22, 0.14), transparent);
+}
+
+.trifold-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.trifold-accent-mark {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-vermilion);
+}
+
+.trifold-heading {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.trifold-serif-display {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+.trifold-copy {
+  margin: 6px 0 0;
+  font-size: 9.5px;
+  line-height: 1.48;
+  opacity: 0.74;
+}
+
+.trifold-diagram {
+  width: 100%;
+  height: 66px;
+  margin-block: 6px;
+}
+
+.trifold-spec-foot {
+  padding-top: 7px;
+  border-top: 1px solid currentColor;
+  border-top-color: rgba(31, 27, 22, 0.14);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  opacity: 0.68;
+}
+
+.trifold-face--cover .trifold-spec-foot {
+  border-top-color: rgba(244, 238, 227, 0.18);
+}
+
+/* Origami Controls Bar (Warm Paper Palette) */
+.trifold-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(33, 29, 24, 0.12);
+}
+
+.trifold-slider-wrap {
+  flex: 1 1 180px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(33, 29, 24, 0.16);
+  background: rgba(255, 252, 246, 0.72);
+  font-size: 12px;
+  font-weight: 500;
+  color: #3a332b;
+}
+
+.trifold-slider-wrap input[type='range'] {
+  flex: 1;
+  min-width: 72px;
+  accent-color: #d94826;
+  cursor: pointer;
+}
+
+.trifold-angle-val {
+  min-width: 34px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #1c1915;
+  font-variant-numeric: tabular-nums;
+}
+
+.trifold-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: #1b1917;
+  color: #f6f0e4;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(27, 25, 23, 0.22);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms ease;
+}
+
+.trifold-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trifold-toggle-btn:hover {
+    background: #2f2a25;
+  }
+}
+
+@media (max-width: 1080px) {
+  .origami-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trifold-rig {
+    --panel-w: clamp(102px, 24vw, 152px);
+    --panel-h: clamp(200px, 34vw, 250px);
+  }
+}
+
+@media (max-width: 600px) {
+  .flap-cell {
+    --flap-h: 46px;
+    --flap-font: 17px;
+  }
+
+  .splitflap-row {
+    gap: 2px;
+  }
+}

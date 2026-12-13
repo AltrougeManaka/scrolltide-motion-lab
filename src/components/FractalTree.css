@@ -1,0 +1,348 @@
+.tree-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 183, 197, 0.055), transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.045), transparent 52%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.tree-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.tree-season-pills {
+  flex-wrap: wrap;
+  border-color: var(--border-medium);
+}
+
+.tree-season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.tree-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.tree-swatch-sakura {
+  background: linear-gradient(135deg, #fff1f5 25%, #ff8fa3 100%);
+  border-color: rgba(255, 143, 163, 0.65);
+  box-shadow: 0 0 8px rgba(255, 160, 180, 0.55);
+}
+
+.tree-swatch-summer {
+  background: linear-gradient(135deg, #d9f99d 20%, #10b981 100%);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+}
+
+.tree-swatch-autumn {
+  background: linear-gradient(135deg, #fbbf24 15%, #dc2626 100%);
+  box-shadow: 0 0 8px rgba(234, 88, 12, 0.6);
+}
+
+.tree-swatch-cyber {
+  background: linear-gradient(135deg, #38bdf8 25%, #ff5b37 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}
+
+.tree-actions-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tree-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.tree-action-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tree-action-btn:hover {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+  }
+}
+
+.tree-action-btn.is-primary {
+  background: rgba(255, 91, 55, 0.16);
+  border-color: rgba(255, 91, 55, 0.45);
+  color: #ffd7cd;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tree-action-btn.is-primary:hover {
+    background: rgba(255, 91, 55, 0.24);
+    border-color: rgba(255, 91, 55, 0.7);
+  }
+}
+
+/* Main Stage Frame */
+.tree-stage-frame {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: #f6f1ee;
+  overflow: hidden;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.58);
+  transition:
+    background-color 320ms var(--ease-out),
+    border-color 280ms var(--ease-out),
+    box-shadow 320ms var(--ease-out);
+}
+
+.tree-stage-frame.season-sakura {
+  background: #f6f1ee;
+  border-color: rgba(235, 165, 180, 0.38);
+  box-shadow:
+    0 32px 96px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 241, 245, 0.14);
+}
+
+.tree-stage-frame.season-summer {
+  background: #edf5ea;
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.tree-stage-frame.season-autumn {
+  background: #241414;
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.tree-stage-frame.season-cyber {
+  background: #06080f;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.tree-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 62vh, 620px);
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.tree-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tree-hud-top {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tree-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 16, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+}
+
+.tree-stage-frame.is-daylight .tree-chip {
+  background: rgba(255, 252, 249, 0.8);
+  border-color: rgba(74, 50, 40, 0.14);
+  color: #3a2720;
+}
+
+.tree-stage-frame.season-summer .tree-chip {
+  background: rgba(246, 252, 244, 0.82);
+  border-color: rgba(22, 83, 56, 0.16);
+  color: #153c2b;
+}
+
+.tree-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff7a96;
+  box-shadow: 0 0 8px rgba(255, 122, 150, 0.7);
+}
+
+.tree-stage-frame.season-summer .tree-chip-dot {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+
+.tree-stage-frame.season-autumn .tree-chip-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+}
+
+.tree-stage-frame.season-cyber .tree-chip-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+}
+
+/* Bottom control dock integrated inside stage frame */
+.tree-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 13px 18px;
+  background: rgba(10, 12, 16, 0.88);
+  border-top: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease;
+}
+
+.tree-stage-frame.season-sakura .tree-dock {
+  background: rgba(245, 236, 232, 0.94);
+  border-top-color: rgba(110, 76, 62, 0.14);
+  color: #422b23;
+}
+
+.tree-stage-frame.season-summer .tree-dock {
+  background: rgba(232, 244, 231, 0.94);
+  border-top-color: rgba(20, 83, 45, 0.14);
+  color: #163d2b;
+}
+
+.tree-dock-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.tree-slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.tree-stage-frame.is-daylight .tree-slider-label {
+  color: #5b4036;
+}
+
+.tree-stage-frame.season-summer .tree-slider-label {
+  color: #295641;
+}
+
+.tree-slider-label input[type='range'] {
+  width: 116px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.tree-stage-frame.season-sakura .tree-slider-label input[type='range'] {
+  accent-color: #e85d7c;
+}
+
+.tree-stage-frame.season-summer .tree-slider-label input[type='range'] {
+  accent-color: #059669;
+}
+
+.tree-stage-frame.season-autumn .tree-slider-label input[type='range'] {
+  accent-color: #f59e0b;
+}
+
+.tree-stage-frame.season-cyber .tree-slider-label input[type='range'] {
+  accent-color: #38bdf8;
+}
+
+.tree-slider-val {
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.tree-stage-frame.is-daylight .tree-slider-val {
+  color: #3a231b;
+}
+
+.tree-stage-frame.season-summer .tree-slider-val {
+  color: #0f3825;
+}
+
+.tree-dock-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  opacity: 0.85;
+}
+
+.tree-stage-frame.is-daylight .tree-dock-hint {
+  color: #6d4f44;
+}
+
+.tree-stage-frame.season-summer .tree-dock-hint {
+  color: #35604a;
+}
+
+@media (max-width: 760px) {
+  .tree-canvas-wrap {
+    height: clamp(380px, 52vh, 480px);
+  }
+
+  .tree-slider-label input[type='range'] {
+    width: 92px;
+  }
+}

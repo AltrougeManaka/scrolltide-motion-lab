@@ -1,0 +1,314 @@
+.lightning-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 24% 22%, rgba(56, 189, 248, 0.055), transparent 52%),
+    radial-gradient(circle at 78% 76%, rgba(245, 158, 11, 0.045), transparent 52%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.lightning-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lightning-palette-pills {
+  flex-wrap: wrap;
+  border-color: var(--border-medium);
+}
+
+.lightning-palette-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.lightning-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lightning-swatch-cyan {
+  background: linear-gradient(135deg, #e0f2fe, #38bdf8);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+
+.lightning-swatch-solar {
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+}
+
+.lightning-swatch-emerald {
+  background: linear-gradient(135deg, #a7f3d0, #10b981);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.lightning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lightning-burst-btn {
+  position: relative;
+  user-select: none;
+  touch-action: none;
+  padding: 8px 16px;
+  transition:
+    transform 150ms var(--ease-out),
+    filter 160ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.lightning-burst-btn.palette-cyan {
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+  color: #050a12;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.34);
+}
+
+.lightning-burst-btn.palette-solar {
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+  color: #120b03;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.34);
+}
+
+.lightning-burst-btn.palette-emerald {
+  background: linear-gradient(135deg, #6ee7b7 0%, #10b981 100%);
+  color: #04110c;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.34);
+}
+
+.lightning-burst-btn.firing {
+  transform: scale(0.96);
+  filter: brightness(1.18);
+}
+
+.lightning-toolbar .dock-icon-btn.paused {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+/* Main Tesla High-Voltage Chamber Stage */
+.lightning-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 640px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: #04060a;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.7);
+  transition:
+    border-color 200ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.lightning-stage.overloading.palette-cyan {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow:
+    0 0 46px rgba(56, 189, 248, 0.2),
+    0 32px 96px rgba(0, 0, 0, 0.74);
+}
+
+.lightning-stage.overloading.palette-solar {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow:
+    0 0 46px rgba(245, 158, 11, 0.2),
+    0 32px 96px rgba(0, 0, 0, 0.74);
+}
+
+.lightning-stage.overloading.palette-emerald {
+  border-color: rgba(16, 185, 129, 0.65);
+  box-shadow:
+    0 0 46px rgba(16, 185, 129, 0.2),
+    0 32px 96px rgba(0, 0, 0, 0.74);
+}
+
+.lightning-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lightning-hud-top,
+.lightning-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lightning-hud-top {
+  top: 14px;
+}
+
+.lightning-hud-bottom {
+  bottom: 14px;
+}
+
+.lightning-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 9, 14, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightning-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.lightning-chip-dot.cyan {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+}
+
+.lightning-chip-dot.solar {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.9);
+}
+
+.lightning-chip-dot.emerald {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+}
+
+.lightning-telemetry-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lightning-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 11px;
+  background: rgba(6, 9, 14, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightning-readout-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-secondary);
+}
+
+.lightning-readout-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.lightning-readout-val.hot {
+  color: #fde68a;
+}
+
+/* Bottom control bar */
+.lightning-controls-bar {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.lightning-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.lightning-section .slider-field {
+  gap: 10px;
+}
+
+.lightning-section .slider-field input[type='range'] {
+  width: 118px;
+}
+
+.lightning-slider-val {
+  min-width: 42px;
+  text-align: right;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightning-bar-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.lightning-hint-row {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 820px) {
+  .lightning-stage {
+    height: clamp(360px, 56vh, 480px);
+  }
+
+  .lightning-controls-bar {
+    padding: 14px;
+  }
+
+  .lightning-section .slider-field input[type='range'] {
+    width: 96px;
+  }
+}

@@ -240,7 +240,7 @@ export function ShaderHero({ onExplore }: { onExplore?: () => void } = {}) {
               className="tactile-btn hero-cta-primary"
               onClick={() => (onExplore ? onExplore() : scrollToSection('#particles'))}
             >
-              向下探索 30 大动效标本
+              向下探索 50 大动效标本
               <ArrowDown size={15} />
             </button>
             <button

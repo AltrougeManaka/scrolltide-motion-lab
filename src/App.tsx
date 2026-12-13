@@ -33,6 +33,26 @@ import { FallingSand } from './components/FallingSand';
 import { PhysicsStrings } from './components/PhysicsStrings';
 import { ProChartLab } from './components/ProChartLab';
 import { OrbitalGlobe } from './components/OrbitalGlobe';
+import { QuantumWave } from './components/QuantumWave';
+import { FourierDraw } from './components/FourierDraw';
+import { PendulumChaos } from './components/PendulumChaos';
+import { OrigamiFold } from './components/OrigamiFold';
+import { PlasmaLightning } from './components/PlasmaLightning';
+import { MagneticField } from './components/MagneticField';
+import { LiquidProgress } from './components/LiquidProgress';
+import { RadialMenu } from './components/RadialMenu';
+import { FractalTree } from './components/FractalTree';
+import { PixelDither } from './components/PixelDither';
+import { VoronoiGlass } from './components/VoronoiGlass';
+import { StarConstellation } from './components/StarConstellation';
+import { GravityOrbits } from './components/GravityOrbits';
+import { WavePool2D } from './components/WavePool2D';
+import { TextScramble } from './components/TextScramble';
+import { MorphBlobHero } from './components/MorphBlobHero';
+import { SmartPricing } from './components/SmartPricing';
+import { TimelineScrub } from './components/TimelineScrub';
+import { MazePathfinder } from './components/MazePathfinder';
+import { FireworksShow } from './components/FireworksShow';
 
 type ViewMode = 'gallery' | 'scroll';
 type FilterGroup = '全部' | 'WebGL与光学' | '物理与流体' | '实用UI' | '艺术与生成' | '音频与硬件' | '滚动与3D';
@@ -73,6 +93,26 @@ const ALL_SPECIMENS: SpecimenMeta[] = [
   { id: 'strings', code: '28', title: '可拨动弹性物理竖琴弦', subtitle: '10 根驻波发光琴弦 · 划过扫弦与竖琴音色', category: '弦乐物理', group: '音频与硬件', minHeight: 740 },
   { id: 'chart', code: '29', title: '金融级实时交互数据图表', subtitle: '流光面积图 / 蜡烛 K 线 / 磁吸十字准星', category: '数据可视化', group: '实用UI', minHeight: 760 },
   { id: 'globe', code: '30', title: '3D 全球航线点阵地球仪', subtitle: '1,360 斐波那契点阵 · 14 条大圆航线与城市聚焦', category: '3D 压轴', group: '滚动与3D', minHeight: 800 },
+  { id: 'quantum', code: '31', title: '量子双缝干涉与波函数坍缩', subtitle: '惠更斯干涉波场 · 观测器坍缩切换与光子直方图', category: '量子光学', group: 'WebGL与光学', minHeight: 780 },
+  { id: 'fourier', code: '32', title: '傅里叶本轮圆圈绘画机', subtitle: '手绘任意闭合图形 · 实时 DFT 谐波圆轨迹复现', category: '数学艺术', group: '艺术与生成', minHeight: 780 },
+  { id: 'pendulum', code: '33', title: 'RK4 双摆混沌动力学轨迹场', subtitle: '0.002 rad 蝴蝶效应三重对比 · 可拖拽释放角度', category: '混沌力学', group: '物理与流体', minHeight: 780 },
+  { id: 'origami', code: '34', title: '机场 3D 机械翻牌与折纸画册', subtitle: '12 位机场出发翻牌屏 + 3D 三折纸艺交互画册', category: '3D 工艺', group: '滚动与3D', minHeight: 780 },
+  { id: 'lightning', code: '35', title: '特斯拉分形高压电弧台', subtitle: '中点位移递归分支闪电 · 鼠标吸引与长按超载爆发', category: '高能视觉', group: 'WebGL与光学', minHeight: 780 },
+  { id: 'magnet', code: '36', title: '电磁铁屑力线与洛伦兹粒子场', subtitle: '900 根磁针铁屑实时定向 · 可拖拽 N/S 磁极', category: '电磁物理', group: '物理与流体', minHeight: 780 },
+  { id: 'liquidui', code: '37', title: '液态波浪进度球与发布状态机', subtitle: '双层正弦波玻璃进度球 + 4 步发布流水线微交互', category: '实用产品 UI', group: '实用UI', minHeight: 760 },
+  { id: 'radial', code: '38', title: 'Blender 级径向星盘快捷轮盘', subtitle: '任意处点击唤出 8 扇区磁吸轮盘与指令日志', category: '实用产品 UI', group: '实用UI', minHeight: 760 },
+  { id: 'tree', code: '39', title: '四季风动分形樱花树', subtitle: '春日晴空樱花 / 翠林 / 红枫 / 赛博霓虹落花摇曳', category: '亮色艺术', group: '艺术与生成', minHeight: 780 },
+  { id: 'dither', code: '40', title: '复古 1-Bit 抖动像素滤镜台', subtitle: 'Bayer / Atkinson / Floyd 误差扩散 · 鼠标控光', category: '复古像素', group: '艺术与生成', minHeight: 780 },
+  { id: 'voronoi', code: '41', title: '泰森多边形彩色琉璃万花窗', subtitle: '实时 Voronoi 建筑琉璃分割 · 点击新增流光碎片', category: '几何艺术', group: '艺术与生成', minHeight: 780 },
+  { id: 'constellation', code: '42', title: '交互式星座连线与引力星网', subtitle: '邻近三角面与引力星网 · 点击释放金色星震波纹', category: '星图网络', group: 'WebGL与光学', minHeight: 780 },
+  { id: 'orbits', code: '43', title: 'N 体引力弹弓与行星轨道沙盘', subtitle: '拖拽拉弓瞄准 · 60 步 RK2 预测轨道实时预览', category: '天体物理', group: '物理与流体', minHeight: 780 },
+  { id: 'wavepool', code: '44', title: '2D 波动方程光学泳池', subtitle: '亮色晴空泳池法线高光与池底折射焦散 + 自动雨滴', category: '亮色流体', group: '物理与流体', minHeight: 780 },
+  { id: 'textlab', code: '45', title: '电影级动态排版与文字解码台', subtitle: '自定义输入文字 · 矩阵解码 / 3D 滚筒 / 聚光灯显影', category: '动态排版', group: '实用UI', minHeight: 740 },
+  { id: 'morphblob', code: '46', title: '有机呼吸形变 SVG 液态雕塑', subtitle: 'Catmull-Rom 闭合样条果冻凹陷 + 一键复制 SVG', category: '矢量艺术', group: '艺术与生成', minHeight: 760 },
+  { id: 'pricing', code: '47', title: '数字滚动 SaaS 智能定价表', subtitle: '月付/年付滑动切换 + 席位滑条数字丝滑插值滚动', category: '实用产品 UI', group: '实用UI', minHeight: 760 },
+  { id: 'timeline', code: '48', title: '多轨非线性视频剪辑时间轴', subtitle: '3 轨拖拽裁切片段 + 同步实时预览监看屏与电平表', category: '专业工具 UI', group: '实用UI', minHeight: 780 },
+  { id: 'maze', code: '49', title: '迷宫生成与 A* / BFS 寻路实验室', subtitle: '递归回溯迷宫 · 手绘障碍墙与 A* 启发寻路光波', category: '算法可视化', group: '物理与流体', minHeight: 780 },
+  { id: 'fireworks', code: '50', title: '终极庆典 · 物理重力烟花秀', subtitle: '菊花球 / 金色垂柳 / 星环 / 心形礼花与十连齐射', category: '压轴庆典', group: 'WebGL与光学', minHeight: 800 },
 ];
 
 const GROUPS: FilterGroup[] = ['全部', 'WebGL与光学', '物理与流体', '实用UI', '艺术与生成', '音频与硬件', '滚动与3D'];
@@ -256,6 +296,46 @@ export function App() {
         return <ProChartLab />;
       case 'globe':
         return <OrbitalGlobe />;
+      case 'quantum':
+        return <QuantumWave />;
+      case 'fourier':
+        return <FourierDraw />;
+      case 'pendulum':
+        return <PendulumChaos />;
+      case 'origami':
+        return <OrigamiFold />;
+      case 'lightning':
+        return <PlasmaLightning />;
+      case 'magnet':
+        return <MagneticField />;
+      case 'liquidui':
+        return <LiquidProgress />;
+      case 'radial':
+        return <RadialMenu />;
+      case 'tree':
+        return <FractalTree />;
+      case 'dither':
+        return <PixelDither />;
+      case 'voronoi':
+        return <VoronoiGlass />;
+      case 'constellation':
+        return <StarConstellation />;
+      case 'orbits':
+        return <GravityOrbits />;
+      case 'wavepool':
+        return <WavePool2D />;
+      case 'textlab':
+        return <TextScramble />;
+      case 'morphblob':
+        return <MorphBlobHero />;
+      case 'pricing':
+        return <SmartPricing />;
+      case 'timeline':
+        return <TimelineScrub />;
+      case 'maze':
+        return <MazePathfinder />;
+      case 'fireworks':
+        return <FireworksShow />;
       default:
         return <ShaderHero onExplore={() => jumpToSpecimen('particles')} />;
     }
@@ -299,12 +379,36 @@ export function App() {
   }, [cmdQuery]);
 
   const activeItem = ALL_SPECIMENS.find((s) => s.id === selectedId) ?? ALL_SPECIMENS[0];
+  const inBlueWhale =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/motion-lab');
 
   return (
     <>
       <div id="lab-progress-bar" className="lab-progress-bar" aria-hidden="true" />
 
       <header className="lab-nav" aria-label="动效实验室主导航">
+        {inBlueWhale && (
+          <a
+            href="/"
+            className="lab-home-back"
+            aria-label="返回蓝鲸工具箱首页"
+            title="返回蓝鲸工具箱首页"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </a>
+        )}
         <button
           type="button"
           className="lab-nav-brand"
@@ -322,7 +426,7 @@ export function App() {
             aria-selected={viewMode === 'scroll'}
             className={`view-mode-btn ${viewMode === 'scroll' ? 'active' : ''}`}
             onClick={() => setViewMode('scroll')}
-            title="全馆 30 标本无缝滚动，离开视口自动卸载释放显存"
+            title="全馆 50 标本无缝滚动，离开视口自动卸载释放显存"
           >
             全馆长卷
           </button>
@@ -394,14 +498,14 @@ export function App() {
             setCmdIdx(0);
             setCmdOpen(true);
           }}
-          title="打开全部 30 个动效标本极速目录 (Ctrl+K)"
+          title="打开全部 50 个动效标本极速目录 (Ctrl+K)"
           style={{ cursor: 'pointer', color: 'var(--ink-primary)' }}
         >
           <Command size={11} color="#ff5b37" />
-          <span>全部 30 标本</span>
+          <span>全部 50 标本</span>
           <span style={{ opacity: 0.45 }}>|</span>
           <span>
-            活跃 {viewMode === 'gallery' ? 1 : mountedCount}/30 · {fps} FPS
+            活跃 {viewMode === 'gallery' ? 1 : mountedCount}/50 · {fps} FPS
           </span>
         </button>
       </header>
@@ -430,7 +534,7 @@ export function App() {
           <div className="gallery-cat-row">
             <div>
               <div className="specimen-eyebrow" style={{ marginBottom: 6 }}>
-                全馆 30 大标本快捷目录 · {viewMode === 'scroll' ? `智能视口虚拟化运行中（当前仅挂载 ${mountedCount} / 30 件，其余自动卸载释放显存）` : '当前为单展厅聚焦模式（仅挂载当前 1 件）'}
+                全馆 50 大标本快捷目录 · {viewMode === 'scroll' ? `智能视口虚拟化运行中（当前仅挂载 ${mountedCount} / 50 件，其余自动卸载释放显存）` : '当前为单展厅聚焦模式（仅挂载当前 1 件）'}
               </div>
               <div className="mode-pills" role="tablist" aria-label="标本分类筛选">
                 {GROUPS.map((g) => (
@@ -506,7 +610,7 @@ export function App() {
         <div className="wrap lab-footer-inner">
           <div>
             <strong style={{ color: 'var(--ink-primary)' }}>
-              Scrolltide 终极交互动效实验室 · 30 标本极速典藏版
+              Scrolltide 终极交互动效实验室 · 50 标本终极典藏版
             </strong>
             <span style={{ marginLeft: 12 }}>
               单展厅按需挂载 · 零后台显存堆积 · 任意处按 Ctrl+K 秒切标本
@@ -529,7 +633,7 @@ export function App() {
           className="quick-cmd-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label="30 大动效标本快速检索"
+          aria-label="50 大动效标本快速检索"
           onClick={() => setCmdOpen(false)}
         >
           <div className="quick-cmd-modal" onClick={(e) => e.stopPropagation()}>
@@ -556,7 +660,7 @@ export function App() {
                     jumpToSpecimen(cmdMatches[cmdIdx].id);
                   }
                 }}
-                placeholder="输入关键词秒搜 30 个动效标本（如：黑洞、水墨、布料、键盘、地球仪...）"
+                placeholder="输入关键词秒搜 50 个动效标本（如：黑洞、量子、樱花、时间轴、烟花、地球仪...）"
               />
               <button
                 type="button"

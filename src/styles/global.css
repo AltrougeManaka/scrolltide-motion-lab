@@ -102,10 +102,10 @@ input:focus-visible {
   gap: 6px;
   padding: 6px 8px 6px 14px;
   border-radius: var(--radius-pill);
-  background: rgba(10, 12, 16, 0.72);
+  background: rgba(10, 12, 16, 0.84);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   max-width: calc(100vw - 24px);
 }
@@ -120,6 +120,34 @@ input:focus-visible {
   padding-right: 10px;
   border-right: 1px solid var(--border-subtle);
   white-space: nowrap;
+}
+
+.lab-home-back {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-primary);
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms var(--ease-out);
+}
+
+.lab-home-back:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-home-back:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--border-medium);
+  }
 }
 
 .lab-nav-dot {

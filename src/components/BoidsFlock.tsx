@@ -48,7 +48,7 @@ interface ZenStone {
   ringCount: number;
 }
 
-const BOID_COUNT = 220;
+const BOID_COUNT = 135;
 const TRAIL_LEN = 9;
 const PERCEPTION_RADIUS = 56;
 const PERCEPTION_SQ = PERCEPTION_RADIUS * PERCEPTION_RADIUS;

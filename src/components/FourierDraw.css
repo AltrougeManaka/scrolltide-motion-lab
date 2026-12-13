@@ -1,0 +1,269 @@
+.fourier-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 76% 26%, rgba(245, 158, 11, 0.05), transparent 52%),
+    radial-gradient(circle at 24% 76%, rgba(56, 189, 248, 0.045), transparent 50%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.fourier-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fourier-preset-pills {
+  flex-wrap: wrap;
+  border-color: var(--border-medium);
+}
+
+.fourier-preset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.fourier-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fourier-section .dock-icon-btn.active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: var(--ink-primary);
+}
+
+.fourier-section .dock-icon-btn.paused {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #fde68a;
+}
+
+/* Main interactive epicycle & freehand stage */
+.fourier-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 620px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: #06080c;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  box-shadow:
+    0 32px 96px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 200ms ease;
+}
+
+.fourier-stage.drawing {
+  border-color: rgba(255, 91, 55, 0.58);
+}
+
+.fourier-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fourier-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fourier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 9, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fourier-chip-sep {
+  color: var(--ink-muted);
+}
+
+.fourier-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+}
+
+.fourier-live-dot.drawing {
+  background: var(--accent-vermilion);
+  box-shadow: 0 0 9px rgba(255, 91, 55, 0.95);
+}
+
+.fourier-live-dot.paused {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+}
+
+.fourier-empty-prompt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 24px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 10, 16, 0.84);
+  border: 1px dashed rgba(255, 91, 55, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: center;
+  max-width: calc(100% - 40px);
+}
+
+.fourier-empty-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.fourier-empty-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.fourier-draw-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 10, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.fourier-draw-badge.active {
+  border-color: rgba(255, 91, 55, 0.5);
+  color: #ffd7cb;
+}
+
+/* Bottom control bar */
+.fourier-controls-bar {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.fourier-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+}
+
+.fourier-section .slider-field {
+  gap: 10px;
+}
+
+.fourier-section .slider-field input[type='range'] {
+  width: 124px;
+}
+
+.fourier-slider-val {
+  min-width: 44px;
+  text-align: right;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fourier-control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fourier-hint-row {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 820px) {
+  .fourier-stage {
+    height: clamp(380px, 56vh, 490px);
+  }
+
+  .fourier-controls-bar {
+    padding: 14px;
+  }
+
+  .fourier-section .slider-field input[type='range'] {
+    width: 96px;
+  }
+
+  .fourier-draw-badge {
+    white-space: normal;
+    text-align: center;
+    max-width: calc(100% - 28px);
+  }
+}

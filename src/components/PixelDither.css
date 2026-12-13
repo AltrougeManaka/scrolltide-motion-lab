@@ -1,0 +1,271 @@
+.dither-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 22% 18%, rgba(242, 239, 230, 0.045), transparent 46%),
+    radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.04), transparent 50%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.dither-controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.dither-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.dither-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dither-group-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-right: 2px;
+}
+
+.dither-section .mode-pills {
+  flex-wrap: wrap;
+  border-color: var(--border-medium);
+}
+
+.dither-palette-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.dither-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.dither-swatch-mac {
+  background: linear-gradient(135deg, #f2efe6 50%, #111214 50%);
+}
+
+.dither-swatch-gameboy {
+  background: linear-gradient(135deg, #9bbc0f 50%, #0f380f 50%);
+}
+
+.dither-swatch-amber {
+  background: linear-gradient(135deg, #ffb838 50%, #170d04 50%);
+}
+
+.dither-swatch-blueprint {
+  background: linear-gradient(135deg, #d6f3ff 50%, #081b36 50%);
+}
+
+.dither-grain-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.dither-grain-box input[type='range'] {
+  width: 96px;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.dither-grain-val {
+  min-width: 58px;
+  text-align: right;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Retro 1-Bit CRT Monitor Frame */
+.dither-monitor {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: #0b0d11;
+  overflow: hidden;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.68);
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.dither-monitor.palette-mac {
+  border-color: rgba(242, 239, 230, 0.24);
+}
+
+.dither-monitor.palette-gameboy {
+  border-color: rgba(155, 188, 15, 0.34);
+  box-shadow:
+    0 32px 96px rgba(0, 0, 0, 0.68),
+    0 0 40px rgba(155, 188, 15, 0.08);
+}
+
+.dither-monitor.palette-amber {
+  border-color: rgba(255, 184, 56, 0.34);
+  box-shadow:
+    0 32px 96px rgba(0, 0, 0, 0.68),
+    0 0 40px rgba(255, 184, 56, 0.09);
+}
+
+.dither-monitor.palette-blueprint {
+  border-color: rgba(125, 211, 252, 0.34);
+  box-shadow:
+    0 32px 96px rgba(0, 0, 0, 0.68),
+    0 0 40px rgba(56, 189, 248, 0.09);
+}
+
+.dither-monitor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.028);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.dither-monitor-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-primary);
+}
+
+.dither-status-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f2efe6;
+  box-shadow: 0 0 8px rgba(242, 239, 230, 0.7);
+}
+
+.dither-monitor.palette-gameboy .dither-status-led {
+  background: #9bbc0f;
+  box-shadow: 0 0 8px rgba(155, 188, 15, 0.85);
+}
+
+.dither-monitor.palette-amber .dither-status-led {
+  background: #ffb838;
+  box-shadow: 0 0 8px rgba(255, 184, 56, 0.85);
+}
+
+.dither-monitor.palette-blueprint .dither-status-led {
+  background: #7dd3fc;
+  box-shadow: 0 0 8px rgba(125, 211, 252, 0.85);
+}
+
+.dither-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 240 / 140;
+  max-height: 600px;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: pan-y;
+  background: #111214;
+}
+
+/* Subtle CRT scanline sheen without blurring crisp 1-bit pixels */
+.dither-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.34) 100%);
+}
+
+.dither-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.dither-light-reticle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  mix-blend-mode: difference;
+  z-index: 2;
+}
+
+.dither-light-reticle.visible {
+  opacity: 0.9;
+}
+
+.dither-monitor-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dither-telemetry-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 760px) {
+  .dither-stage {
+    aspect-ratio: 16 / 10;
+  }
+
+  .dither-grain-box input[type='range'] {
+    width: 78px;
+  }
+}

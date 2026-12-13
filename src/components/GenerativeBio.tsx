@@ -32,7 +32,7 @@ const GRID_H = 110;
 const GRID_SIZE = GRID_W * GRID_H;
 const DA = 1.0;
 const DB = 0.5;
-const PREWARM_STEPS = 180;
+const PREWARM_STEPS = 100;
 
 const PRESETS: readonly BioPreset[] = [
   { id: 'coral', label: '珊瑚迷宫 · Coral', desc: '分叉珊瑚虫与迷宫褶皱', f: 0.0545, k: 0.062 },

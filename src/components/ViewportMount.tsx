@@ -10,12 +10,32 @@ interface ViewportMountProps {
 }
 
 /**
- * Zero-jump viewport virtualizer:
- * - Mounts a specimen smoothly ~380px before it enters the viewport.
- * - Tracks its exact rendered height via ResizeObserver while mounted.
- * - Unmounts the entire subtree (freeing WebGL, Canvas buffers & rAF loops)
- *   once scrolled >380px away, holding the exact measured height so the
- *   scrollbar & Lenis smooth scroll never jump by even 1px.
+ * Forces Chromium/Skia and WebGL drivers to immediately reclaim GPU backing
+ * textures and contexts instead of waiting for detached-canvas GC.
+ */
+function releaseSubtreeGpu(root: HTMLElement | null) {
+  if (!root) return;
+  const canvases = root.querySelectorAll('canvas');
+  canvases.forEach((canvas) => {
+    try {
+      const gl =
+        (canvas.getContext('webgl2') as WebGL2RenderingContext | null) ||
+        (canvas.getContext('webgl') as WebGLRenderingContext | null);
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch {
+      // Ignore if canvas already uses a 2d context
+    }
+    canvas.width = 0;
+    canvas.height = 0;
+  });
+}
+
+/**
+ * Zero-jump, zero-memory-leak viewport virtualizer:
+ * - Immediate unmount + explicit GPU/Canvas memory release when >80px away.
+ * - Brief 95ms debounce on mount so rapid flick-scrolling flies past intermediate
+ *   specimens at 120 FPS without triggering synchronous WebGL/PDE mount storms.
+ * - Locks exact measured rendered height so scrollbar & Lenis never jump.
  */
 export function ViewportMount({
   id,
@@ -28,6 +48,8 @@ export function ViewportMount({
   const hostRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(initialMounted);
   const [lockedHeight, setLockedHeight] = useState<number>(minHeight);
+  const mountedRef = useRef(initialMounted);
+  mountedRef.current = mounted;
 
   // Measure real height while mounted so unmounting preserves exact scroll geometry
   useEffect(() => {
@@ -54,47 +76,73 @@ export function ViewportMount({
     return () => onMountChange?.(id, false);
   }, [id, mounted, onMountChange]);
 
-  // Mount near viewport, cleanly unmount when scrolled far above or below
+  // Mount near viewport (debounced to skip fast-scroll flybys), unmount immediately with GPU reclaim
   useEffect(() => {
     const el = hostRef.current;
     if (!el) return;
+    let mountTimer: number | null = null;
+
     const io = new IntersectionObserver(
       (entries) => {
         const isNear = entries[0]?.isIntersecting ?? false;
-        setMounted(isNear);
+        if (isNear) {
+          if (mountedRef.current || mountTimer !== null) return;
+          mountTimer = window.setTimeout(() => {
+            mountTimer = null;
+            setMounted(true);
+          }, 95);
+        } else {
+          if (mountTimer !== null) {
+            window.clearTimeout(mountTimer);
+            mountTimer = null;
+          }
+          if (mountedRef.current) {
+            // Reclaim WebGL contexts and 2D Canvas GPU textures BEFORE unmounting
+            releaseSubtreeGpu(hostRef.current);
+            setMounted(false);
+          }
+        }
       },
-      { rootMargin: '380px 0px 380px 0px', threshold: 0.001 }
+      { rootMargin: '80px 0px 80px 0px', threshold: 0.001 }
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
-  if (mounted) {
-    return (
-      <div ref={hostRef} data-specimen-host={id}>
-        {children}
-      </div>
-    );
-  }
+    return () => {
+      if (mountTimer !== null) window.clearTimeout(mountTimer);
+      io.disconnect();
+    };
+  }, []);
 
   return (
     <div
       ref={hostRef}
-      id={id}
+      id={mounted ? undefined : id}
       data-specimen-host={id}
       style={{
-        height: lockedHeight,
-        display: 'grid',
-        placeItems: 'center',
-        borderTop: '1px solid var(--border-subtle)',
-        background: 'var(--bg-void)',
-        color: 'var(--ink-muted)',
-        fontFamily: 'var(--font-mono)',
-        fontSize: 12,
-        scrollMarginTop: 24,
+        contain: 'layout style',
+        minHeight: mounted ? undefined : lockedHeight,
+        height: mounted ? undefined : lockedHeight,
       }}
     >
-      <span>已自动卸载释放显存 · 滚近即瞬间唤醒：{title}</span>
+      {mounted ? (
+        children
+      ) : (
+        <div
+          style={{
+            height: '100%',
+            display: 'grid',
+            placeItems: 'center',
+            borderTop: '1px solid var(--border-subtle)',
+            background: 'var(--bg-void)',
+            color: 'var(--ink-muted)',
+            fontFamily: 'var(--font-mono)',
+            fontSize: 12,
+            scrollMarginTop: 24,
+          }}
+        >
+          <span>已释放显存休眠 · 停留即瞬间唤醒：{title}</span>
+        </div>
+      )}
     </div>
   );
 }

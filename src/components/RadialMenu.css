@@ -1,0 +1,672 @@
+.radial-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 78% 20%, rgba(255, 91, 55, 0.06), transparent 44%),
+    radial-gradient(circle at 20% 82%, rgba(56, 189, 248, 0.05), transparent 46%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.radial-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.radial-toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.radial-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 91, 55, 0.45);
+  background: rgba(255, 91, 55, 0.14);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.radial-demo-btn.active {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #07080a;
+  box-shadow: 0 8px 24px rgba(255, 91, 55, 0.34);
+}
+
+.radial-demo-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .radial-demo-btn:not(.active):hover {
+    background: rgba(255, 91, 55, 0.22);
+    border-color: rgba(255, 91, 55, 0.72);
+  }
+}
+
+.radial-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.radial-arena-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   Dark Dot-Grid Studio Arena
+   ========================================================================== */
+
+.radial-stage {
+  position: relative;
+  min-height: 496px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background-color: #080a0e;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.07), transparent 64%);
+  background-size: 24px 24px, 100% 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-image 240ms ease, border-color 200ms ease;
+}
+
+.radial-stage.is-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 65%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+.radial-stage.is-open {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.radial-stage-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.radial-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 11, 16, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+}
+
+.radial-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.radial-stage-empty-cue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+  text-align: center;
+  padding: 24px;
+  transition: opacity 220ms ease;
+}
+
+.radial-stage.is-open .radial-stage-empty-cue {
+  opacity: 0.16;
+}
+
+.radial-cue-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  color: var(--ink-secondary);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.radial-cue-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.radial-cue-sub {
+  max-width: 340px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.radial-stage-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Spatial Trigger Ripples
+   ========================================================================== */
+
+.radial-ripple-anchor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+}
+
+.radial-ripple-ring {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ripple-color, var(--accent-cyan));
+  box-shadow: 0 0 18px var(--ripple-color, var(--accent-cyan));
+  animation: radialSpatialRipple 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.radial-ripple-tag {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  transform: translate(-50%, -100%);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 18, 0.92);
+  border: 1px solid var(--ripple-color, var(--accent-cyan));
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  animation: radialTagFloat 760ms var(--ease-out) forwards;
+}
+
+@keyframes radialSpatialRipple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(4.8);
+    opacity: 0;
+  }
+}
+
+@keyframes radialTagFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -45%) scale(0.88);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -105%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -165%) scale(0.96);
+  }
+}
+
+/* ==========================================================================
+   8-Sector SVG + CSS Origin-Aware Radial Pie Menu
+   ========================================================================== */
+
+.radial-pie-anchor {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.radial-pie-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  animation: radialPieOpen 240ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+.radial-pie-shell.is-flash {
+  animation: radialPiePulse 240ms var(--ease-out);
+}
+
+@keyframes radialPieOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.62);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes radialPiePulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.radial-pie-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.72));
+}
+
+.radial-wedge-group {
+  transition: transform 220ms cubic-bezier(0.22, 1.35, 0.36, 1);
+  will-change: transform;
+}
+
+.radial-wedge-path {
+  fill: rgba(15, 18, 25, 0.88);
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.1;
+  transition:
+    fill 160ms ease,
+    stroke 160ms ease,
+    stroke-width 160ms ease;
+}
+
+.radial-wedge-group.is-active .radial-wedge-path {
+  fill: var(--wedge-fill-active, rgba(56, 189, 248, 0.24));
+  stroke: var(--wedge-accent, var(--accent-cyan));
+  stroke-width: 1.8;
+}
+
+.radial-wedge-arc-accent {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke 160ms ease;
+}
+
+.radial-wedge-group.is-active .radial-wedge-arc-accent {
+  stroke: var(--wedge-accent, var(--accent-cyan));
+}
+
+/* Crisp HTML sector labels synchronized to each wedge's spring transform */
+.radial-wedge-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.radial-wedge-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  color: var(--ink-secondary);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    color 150ms ease;
+  will-change: transform;
+}
+
+.radial-wedge-label.is-active {
+  color: #ffffff;
+}
+
+.radial-wedge-icon {
+  display: grid;
+  place-items: center;
+  color: var(--ink-secondary);
+  transition:
+    color 150ms ease,
+    transform 200ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.radial-wedge-label.is-active .radial-wedge-icon {
+  color: var(--wedge-accent, var(--accent-cyan));
+  transform: scale(1.16);
+}
+
+.radial-wedge-text {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Center Hub */
+.radial-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88px;
+  height: 88px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #1c212c 0%, #0b0d12 72%);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px;
+  text-align: center;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms var(--ease-out);
+}
+
+.radial-hub.is-active {
+  border-color: var(--hub-accent, var(--accent-cyan));
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.04),
+    0 14px 34px rgba(0, 0, 0, 0.8),
+    inset 0 0 16px rgba(255, 255, 255, 0.06);
+}
+
+.radial-hub-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.15;
+}
+
+.radial-hub-kbd {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Live Command Log Side Panel
+   ========================================================================== */
+
+.radial-log-panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 496px;
+}
+
+.radial-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.radial-log-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radial-log-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.radial-log-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.radial-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .radial-clear-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-medium);
+    color: var(--ink-primary);
+  }
+}
+
+.radial-log-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.radial-log-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 28px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-subtle);
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.radial-log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #0a0c10;
+  animation: radialLogSlideIn 220ms var(--ease-out) both;
+}
+
+@keyframes radialLogSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.radial-log-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.radial-log-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.radial-log-cmd {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radial-log-coords {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.radial-log-time {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.radial-log-footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .radial-arena-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .radial-stage {
+    min-height: 440px;
+  }
+
+  .radial-log-panel {
+    min-height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radial-pie-shell,
+  .radial-ripple-ring,
+  .radial-ripple-tag,
+  .radial-log-item {
+    animation: none !important;
+  }
+
+  .radial-wedge-group,
+  .radial-wedge-label {
+    transition-duration: 0.01ms !important;
+  }
+}

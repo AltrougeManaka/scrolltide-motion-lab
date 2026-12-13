@@ -1,0 +1,787 @@
+.liquidui-section {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(88px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.07), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(16, 185, 129, 0.05), transparent 44%),
+    var(--bg-void);
+  scroll-margin-top: 24px;
+}
+
+.liquidui-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.liquidui-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.liquidui-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.liquidui-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.liquidui-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.liquidui-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.liquidui-card-title {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.liquidui-card-sub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.liquidui-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.liquidui-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+}
+
+.liquidui-status-badge.is-done {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+}
+
+.liquidui-status-badge.is-done .liquidui-status-dot {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+}
+
+.liquidui-status-badge.is-error {
+  border-color: rgba(255, 91, 55, 0.45);
+  background: rgba(255, 91, 55, 0.12);
+  color: #ff9c85;
+}
+
+.liquidui-status-badge.is-error .liquidui-status-dot {
+  background: var(--accent-vermilion);
+  box-shadow: 0 0 10px rgba(255, 91, 55, 0.85);
+}
+
+/* ==========================================================================
+   1. Dual-Wave Liquid Glass Sphere
+   ========================================================================== */
+
+.liquidui-sphere-stage {
+  position: relative;
+  min-height: 292px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.12), transparent 62%),
+    linear-gradient(180deg, #090b10 0%, #06070a 100%);
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  overflow: hidden;
+}
+
+.liquidui-sphere-halo {
+  position: absolute;
+  width: 248px;
+  height: 248px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(26px);
+  opacity: 0.42;
+  transition: background 320ms ease, opacity 320ms ease;
+}
+
+.liquidui-sphere-shell {
+  position: relative;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  padding: 7px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 42%,
+    rgba(56, 189, 248, 0.18) 100%
+  );
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.liquidui-sphere-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 24%, #101622 0%, #070a10 72%, #05070b 100%);
+  box-shadow:
+    inset 0 12px 28px rgba(0, 0, 0, 0.72),
+    inset 0 -10px 24px rgba(56, 189, 248, 0.14);
+}
+
+.liquidui-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Specular glass dome reflections */
+.liquidui-glass-specular {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      64% 38% at 36% 16%,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.08) 46%,
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 90% at 50% 50%,
+      transparent 68%,
+      rgba(255, 255, 255, 0.16) 94%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
+  box-shadow: inset 0 -14px 24px rgba(0, 0, 0, 0.45);
+}
+
+.liquidui-readout {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.liquidui-percent-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 9, 13, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.liquidui-percent-value {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+.liquidui-percent-unit {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(244, 245, 247, 0.78);
+}
+
+.liquidui-readout-sub {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 247, 0.82);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Controls below sphere */
+.liquidui-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.liquidui-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.liquidui-slider-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.liquidui-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--accent-cyan) 0%,
+    var(--accent-emerald) var(--fill-pct, 64%),
+    rgba(255, 255, 255, 0.1) var(--fill-pct, 64%),
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.liquidui-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f4f5f7;
+  border: 2px solid #08090c;
+  box-shadow:
+    0 0 0 2px rgba(56, 189, 248, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: transform 150ms var(--ease-out);
+}
+
+.liquidui-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.liquidui-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f4f5f7;
+  border: 2px solid #08090c;
+  box-shadow:
+    0 0 0 2px rgba(56, 189, 248, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.liquidui-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.liquidui-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+  color: #06090d;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.24);
+  transition:
+    transform 160ms var(--ease-out),
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.liquidui-primary-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquidui-primary-btn:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 10px 28px rgba(56, 189, 248, 0.34);
+  }
+}
+
+.liquidui-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.liquidui-ghost-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquidui-ghost-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--border-strong);
+  }
+}
+
+.liquidui-ghost-btn.is-danger {
+  border-color: rgba(255, 91, 55, 0.38);
+  background: rgba(255, 91, 55, 0.1);
+  color: #ffb19f;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquidui-ghost-btn.is-danger:hover {
+    background: rgba(255, 91, 55, 0.18);
+    border-color: rgba(255, 91, 55, 0.62);
+  }
+}
+
+.liquidui-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.liquidui-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.liquidui-chip.active {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--ink-primary);
+}
+
+.liquidui-chip:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   2. 4-Step Deploy Pipeline State Machine
+   ========================================================================== */
+
+.liquidui-pipeline-box {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #080a0e;
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.liquidui-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.liquidui-track-rail {
+  position: absolute;
+  top: 21px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.liquidui-track-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  transition:
+    transform 460ms cubic-bezier(0.22, 1.12, 0.36, 1),
+    background 240ms ease;
+}
+
+.liquidui-track-fill.is-error {
+  background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-amber) 55%, var(--accent-vermilion) 100%);
+  box-shadow: 0 0 14px rgba(255, 91, 55, 0.6);
+}
+
+.liquidui-step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.liquidui-step-node {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: #0d1017;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  transition:
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.liquidui-step.is-active .liquidui-step-node {
+  border-color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-cyan);
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 5px rgba(56, 189, 248, 0.14),
+    0 8px 20px rgba(56, 189, 248, 0.25);
+}
+
+.liquidui-step.is-done .liquidui-step-node {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald);
+  color: #05080b;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  animation: liquidStepCheckPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquidui-step.is-error .liquidui-step-node {
+  border-color: var(--accent-vermilion);
+  background: rgba(255, 91, 55, 0.18);
+  color: var(--accent-vermilion);
+  box-shadow:
+    0 0 0 5px rgba(255, 91, 55, 0.16),
+    0 8px 22px rgba(255, 91, 55, 0.32);
+  animation: liquidStepShake 420ms ease-in-out;
+}
+
+@keyframes liquidStepCheckPop {
+  0% {
+    transform: scale(0.76);
+  }
+  58% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes liquidStepShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  42% {
+    transform: translateX(5px);
+  }
+  64% {
+    transform: translateX(-3px);
+  }
+  84% {
+    transform: translateX(3px);
+  }
+}
+
+.liquidui-spin {
+  animation: liquidSpin 1.05s linear infinite;
+}
+
+@keyframes liquidSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.liquidui-step-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: color 200ms ease;
+}
+
+.liquidui-step.is-active .liquidui-step-label,
+.liquidui-step.is-done .liquidui-step-label {
+  color: var(--ink-primary);
+}
+
+.liquidui-step.is-error .liquidui-step-label {
+  color: #ff9c85;
+}
+
+.liquidui-step-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.liquidui-deploy-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.liquidui-deploy-banner.is-error {
+  border-color: rgba(255, 91, 55, 0.42);
+  background: rgba(255, 91, 55, 0.1);
+  color: #ffb19f;
+}
+
+.liquidui-deploy-banner.is-done {
+  border-color: rgba(16, 185, 129, 0.36);
+  background: rgba(16, 185, 129, 0.09);
+  color: #86efac;
+}
+
+.liquidui-deploy-banner-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   3. Segmented Live Energy Bars
+   ========================================================================== */
+
+.liquidui-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.liquidui-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.liquidui-bar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.liquidui-bar-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.liquidui-bar-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.liquidui-segments {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: #080a0e;
+}
+
+.liquidui-seg {
+  height: 16px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  transform: scaleY(0.76);
+  transition:
+    background-color 220ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    box-shadow 240ms ease,
+    opacity 220ms ease;
+}
+
+.liquidui-seg.is-lit {
+  transform: scaleY(1);
+}
+
+.liquidui-seg.is-lit.tone-cyan {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.32);
+}
+
+.liquidui-seg.is-lit.tone-emerald {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.34);
+}
+
+.liquidui-seg.is-lit.tone-amber {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.36);
+}
+
+.liquidui-seg.is-lit.tone-vermilion {
+  background: var(--accent-vermilion);
+  box-shadow: 0 0 10px rgba(255, 91, 55, 0.45);
+}
+
+.liquidui-seg.is-frontier {
+  animation: liquidSegBreathe 1.45s ease-in-out infinite;
+}
+
+@keyframes liquidSegBreathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scaleY(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.08);
+  }
+}
+
+@media (max-width: 980px) {
+  .liquidui-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .liquidui-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .liquidui-track-rail {
+    display: none;
+  }
+
+  .liquidui-segments {
+    gap: 2.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquidui-seg.is-frontier,
+  .liquidui-spin,
+  .liquidui-step.is-done .liquidui-step-node,
+  .liquidui-step.is-error .liquidui-step-node {
+    animation: none !important;
+  }
+}
